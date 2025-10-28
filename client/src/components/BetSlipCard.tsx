@@ -1,10 +1,16 @@
+import { useState } from "react";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import SportIcon, { SportType } from "./SportIcon";
-import { ArrowRight, Star } from "lucide-react";
+import { ArrowRight, Star, Flame, Lock } from "lucide-react";
 import { Link } from "wouter";
+
+export interface Matchup {
+  event: string;
+  league?: string;
+}
 
 export interface BetSlip {
   id: string;
@@ -20,15 +26,28 @@ export interface BetSlip {
   };
   legsCount: number;
   startsIn?: string;
+  matchups?: Matchup[];
+  isTrending?: boolean;
+  salesCount?: number;
 }
 
 interface BetSlipCardProps {
   slip: BetSlip;
+  variant?: "default" | "trending";
 }
 
-export default function BetSlipCard({ slip }: BetSlipCardProps) {
+export default function BetSlipCard({ slip, variant = "default" }: BetSlipCardProps) {
+  const [showAllMatchups, setShowAllMatchups] = useState(false);
+  const isTrending = variant === "trending" || slip.isTrending;
+  const matchups = slip.matchups || [];
+  const displayMatchups = showAllMatchups ? matchups : matchups.slice(0, 3);
+  const hasMoreMatchups = matchups.length > 3;
+
   return (
-    <Card className="hover-elevate" data-testid={`card-slip-${slip.id}`}>
+    <Card 
+      className={`hover-elevate ${isTrending ? 'border-orange-500/50' : ''}`}
+      data-testid={`card-slip-${slip.id}`}
+    >
       <CardHeader className="space-y-3 pb-3">
         <div className="flex items-start justify-between gap-2">
           <div className="flex gap-1.5">
@@ -36,9 +55,17 @@ export default function BetSlipCard({ slip }: BetSlipCardProps) {
               <SportIcon key={idx} sport={sport} size="sm" />
             ))}
           </div>
-          <Badge variant="secondary" className="text-xs">
-            {slip.legsCount}-leg parlay
-          </Badge>
+          <div className="flex gap-1.5 items-center">
+            {isTrending && (
+              <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white gap-1">
+                <Flame className="h-3 w-3" />
+                Trending
+              </Badge>
+            )}
+            <Badge variant="secondary" className="text-xs">
+              {slip.legsCount}-leg
+            </Badge>
+          </div>
         </div>
         <h3 className="font-semibold text-base leading-tight" data-testid={`text-slip-title-${slip.id}`}>
           {slip.title}
@@ -46,17 +73,52 @@ export default function BetSlipCard({ slip }: BetSlipCardProps) {
       </CardHeader>
 
       <CardContent className="space-y-4 pb-4">
+        {matchups.length > 0 && (
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-semibold text-muted-foreground uppercase">Matchups</p>
+              <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                <Lock className="h-3 w-3" />
+                <span>Bets hidden</span>
+              </div>
+            </div>
+            <div className="space-y-1.5">
+              {displayMatchups.map((matchup, idx) => (
+                <div key={idx} className="text-sm bg-muted/50 rounded px-3 py-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-medium truncate">{matchup.event}</span>
+                    {matchup.league && (
+                      <Badge variant="outline" className="text-xs shrink-0">
+                        {matchup.league}
+                      </Badge>
+                    )}
+                  </div>
+                </div>
+              ))}
+              {hasMoreMatchups && !showAllMatchups && (
+                <button
+                  onClick={() => setShowAllMatchups(true)}
+                  className="text-sm text-primary hover:underline font-medium"
+                  data-testid={`button-show-more-${slip.id}`}
+                >
+                  +{matchups.length - 3} more matchups
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <p className="text-xs text-muted-foreground">Odds</p>
+            <p className="text-xs text-muted-foreground">Combined Odds</p>
             <p className="text-2xl font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
               {slip.odds}x
             </p>
           </div>
           <div>
-            <p className="text-xs text-muted-foreground">Potential</p>
-            <p className="text-lg font-semibold" data-testid={`text-payout-${slip.id}`}>
-              ${slip.price} → ${slip.potentialPayout}
+            <p className="text-xs text-muted-foreground">Price</p>
+            <p className="text-2xl font-bold" data-testid={`text-price-${slip.id}`}>
+              ${slip.price}
             </p>
           </div>
         </div>
@@ -79,16 +141,22 @@ export default function BetSlipCard({ slip }: BetSlipCardProps) {
             </div>
           </div>
         </div>
+
+        {isTrending && slip.salesCount !== undefined && (
+          <div className="flex items-center gap-1 text-sm text-orange-600 font-medium">
+            <Flame className="h-4 w-4" />
+            <span>{slip.salesCount} purchased today</span>
+          </div>
+        )}
       </CardContent>
 
       <CardFooter className="flex items-center justify-between gap-2 pt-0">
         <div>
-          <p className="text-lg font-bold" data-testid={`text-price-${slip.id}`}>${slip.price}</p>
-          <p className="text-xs text-muted-foreground">Only pay on win</p>
+          <p className="text-xs text-muted-foreground">Only pay if it wins</p>
         </div>
         <Link href={`/slip/${slip.id}`}>
           <Button data-testid={`button-view-${slip.id}`}>
-            View Details
+            Purchase
             <ArrowRight className="ml-1 h-4 w-4" />
           </Button>
         </Link>

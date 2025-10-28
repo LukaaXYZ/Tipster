@@ -14,12 +14,17 @@ export default function BetSlipCardExample() {
       rating: 4.8,
     },
     legsCount: 2,
-    startsIn: "2h 15m",
+    isTrending: true,
+    salesCount: 25,
+    matchups: [
+      { event: "Los Angeles Lakers vs Golden State Warriors", league: "NBA" },
+      { event: "Kansas City Chiefs vs Denver Broncos", league: "NFL" },
+    ],
   };
 
   return (
     <div className="max-w-sm">
-      <BetSlipCard slip={mockSlip} />
+      <BetSlipCard slip={mockSlip} variant="trending" />
     </div>
   );
 }
