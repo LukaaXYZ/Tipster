@@ -2,15 +2,13 @@ import { useState } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BetSlipCard, { BetSlip } from "@/components/BetSlipCard";
-import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
-import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from "recharts";
 import SportIcon from "@/components/SportIcon";
 
 const trendingSlips: BetSlip[] = [
@@ -268,32 +266,6 @@ export default function Explore() {
     }
   };
 
-  const getPointColor = (rank: number) => {
-    switch (rank) {
-      case 1: return "#eab308";
-      case 2: return "#9ca3af";
-      case 3: return "#f59e0b";
-      default: return "hsl(var(--primary))";
-    }
-  };
-
-  const CustomTooltip = ({ active, payload }: any) => {
-    if (active && payload && payload.length) {
-      const data = payload[0].payload;
-      return (
-        <div className="bg-card border rounded-lg p-3 shadow-lg">
-          <p className="font-semibold mb-2">#{data.rank} {data.username}</p>
-          <div className="space-y-1 text-sm">
-            <p className="text-green-600">Win Rate: {data.winRate}%</p>
-            <p className="text-primary">Avg Odds: {data.avgOdds}x</p>
-            <p className="text-muted-foreground">Profit: ${data.profit.toLocaleString()}</p>
-          </div>
-        </div>
-      );
-    }
-    return null;
-  };
-
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -456,163 +428,46 @@ export default function Explore() {
               </div>
             </div>
 
-            <Tabs defaultValue="grid" className="space-y-6">
-              <TabsList>
-                <TabsTrigger value="grid" data-testid="tab-grid">Grid View</TabsTrigger>
-                <TabsTrigger value="chart" data-testid="tab-chart">Performance Chart</TabsTrigger>
-              </TabsList>
-
-              <TabsContent value="grid" className="space-y-6">
-                {/* Top 3 Podium */}
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  {leaderboardData.slice(0, 3).map((tipster) => (
-                    <Card key={tipster.rank} className="hover-elevate">
-                      <CardContent className="p-4">
-                        <div className="flex items-center gap-3 mb-3">
-                          <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${getRankColor(tipster.rank)} flex items-center justify-center text-white font-bold shrink-0`}>
-                            #{tipster.rank}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h3 className="font-bold truncate" data-testid={`text-leader-${tipster.rank}`}>
-                              {tipster.username}
-                            </h3>
-                            <p className="text-xs text-muted-foreground">{tipster.totalSlips} slips</p>
-                          </div>
+            {/* Uniform Grid - All Users */}
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {leaderboardData.map((tipster) => (
+                <Link key={tipster.rank} href={`/profile/${tipster.username}`}>
+                  <Card className="hover-elevate h-full cursor-pointer">
+                    <CardContent className="p-4">
+                      <div className="flex items-center gap-3 mb-3">
+                        <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${getRankColor(tipster.rank)} flex items-center justify-center text-white font-bold text-sm shrink-0`}>
+                          #{tipster.rank}
                         </div>
-                        
-                        <div className="grid grid-cols-2 gap-2 mb-3">
-                          <div>
-                            <p className="text-xs text-muted-foreground">Win Rate</p>
-                            <p className="text-lg font-bold text-green-600">{tipster.winRate}%</p>
-                          </div>
-                          <div>
-                            <p className="text-xs text-muted-foreground">Avg Odds</p>
-                            <p className="text-lg font-bold text-primary">{tipster.avgOdds}x</p>
-                          </div>
+                        <div className="flex-1 min-w-0">
+                          <h4 className="font-semibold truncate" data-testid={`text-tipster-${tipster.rank}`}>
+                            {tipster.username}
+                          </h4>
+                          <p className="text-xs text-muted-foreground">{tipster.totalSlips} slips</p>
                         </div>
-                        
-                        <div className="flex items-center justify-between text-sm mb-3">
+                      </div>
+                      
+                      <div className="grid grid-cols-2 gap-2 text-sm mb-3">
+                        <div>
+                          <p className="text-xs text-muted-foreground">Win Rate</p>
+                          <p className="text-lg font-bold text-green-600">{tipster.winRate}%</p>
+                        </div>
+                        <div>
+                          <p className="text-xs text-muted-foreground">Avg Odds</p>
+                          <p className="text-lg font-bold text-primary">{tipster.avgOdds}x</p>
+                        </div>
+                      </div>
+                      
+                      <div className="text-xs">
+                        <div className="flex justify-between">
                           <span className="text-muted-foreground">Profit:</span>
-                          <span className="font-bold text-green-600">${tipster.profit.toLocaleString()}</span>
+                          <span className="font-semibold text-green-600">${tipster.profit.toLocaleString()}</span>
                         </div>
-                        
-                        <Link href={`/profile/${tipster.username}`}>
-                          <Button className="w-full" size="sm" variant="outline" data-testid={`button-view-profile-${tipster.rank}`}>
-                            View Profile
-                          </Button>
-                        </Link>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-
-                {/* Compact Grid for Ranks 4-8 */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {leaderboardData.slice(3).map((tipster) => (
-                    <Card key={tipster.rank} className="hover-elevate">
-                      <CardContent className="p-4">
-                        <div className="flex items-center gap-3 mb-3">
-                          <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${getRankColor(tipster.rank)} flex items-center justify-center text-white font-bold text-sm`}>
-                            #{tipster.rank}
-                          </div>
-                          <div className="flex-1 min-w-0">
-                            <h4 className="font-semibold truncate" data-testid={`text-tipster-${tipster.rank}`}>
-                              {tipster.username}
-                            </h4>
-                          </div>
-                        </div>
-                        
-                        <div className="grid grid-cols-2 gap-2 text-sm mb-3">
-                          <div>
-                            <p className="text-xs text-muted-foreground">Win Rate</p>
-                            <p className="text-lg font-bold text-green-600">{tipster.winRate}%</p>
-                          </div>
-                          <div>
-                            <p className="text-xs text-muted-foreground">Avg Odds</p>
-                            <p className="text-lg font-bold text-primary">{tipster.avgOdds}x</p>
-                          </div>
-                        </div>
-                        
-                        <div className="text-xs space-y-1">
-                          <div className="flex justify-between">
-                            <span className="text-muted-foreground">Profit:</span>
-                            <span className="font-semibold text-green-600">${tipster.profit.toLocaleString()}</span>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
-              </TabsContent>
-
-              <TabsContent value="chart">
-                <Card>
-                  <CardHeader>
-                    <h3 className="text-xl font-semibold">Win Rate vs Average Odds</h3>
-                    <p className="text-sm text-muted-foreground">
-                      Visual comparison of top tipsters' performance metrics
-                    </p>
-                  </CardHeader>
-                  <CardContent>
-                    <ResponsiveContainer width="100%" height={400}>
-                      <ScatterChart margin={{ top: 20, right: 20, bottom: 60, left: 20 }}>
-                        <CartesianGrid strokeDasharray="3 3" />
-                        <XAxis 
-                          dataKey="avgOdds" 
-                          type="number" 
-                          name="Avg Odds"
-                          label={{ value: 'Average Odds', position: 'bottom', offset: 40 }}
-                          domain={[3, 8]}
-                        />
-                        <YAxis 
-                          dataKey="winRate" 
-                          type="number" 
-                          name="Win Rate"
-                          label={{ value: 'Win Rate (%)', angle: -90, position: 'left', offset: 0 }}
-                          domain={[60, 80]}
-                        />
-                        <Tooltip content={<CustomTooltip />} />
-                        <Scatter 
-                          name="Tipsters" 
-                          data={leaderboardData} 
-                          fill="hsl(var(--primary))"
-                        >
-                          {leaderboardData.map((entry, index) => (
-                            <Cell key={`cell-${index}`} fill={getPointColor(entry.rank)} />
-                          ))}
-                        </Scatter>
-                      </ScatterChart>
-                    </ResponsiveContainer>
-                    
-                    <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
-                      {leaderboardData.map((tipster) => (
-                        <div key={tipster.rank} className="flex items-center gap-3 p-3 border rounded-md hover-elevate">
-                          <div 
-                            className="w-3 h-3 rounded-full" 
-                            style={{ backgroundColor: getPointColor(tipster.rank) }}
-                          />
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-center gap-2">
-                              <span className="font-semibold truncate">#{tipster.rank} {tipster.username}</span>
-                            </div>
-                            <div className="flex gap-4 text-xs text-muted-foreground">
-                              <span>{tipster.winRate}% win</span>
-                              <span>{tipster.avgOdds}x odds</span>
-                              <span className="text-green-600">${tipster.profit.toLocaleString()}</span>
-                            </div>
-                          </div>
-                          <Link href={`/profile/${tipster.username}`}>
-                            <Button size="sm" variant="ghost" data-testid={`button-profile-chart-${tipster.rank}`}>
-                              View
-                            </Button>
-                          </Link>
-                        </div>
-                      ))}
-                    </div>
-                  </CardContent>
-                </Card>
-              </TabsContent>
-            </Tabs>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
+              ))}
+            </div>
 
             <div className="text-center mt-8">
               <Link href="/leaderboard">
