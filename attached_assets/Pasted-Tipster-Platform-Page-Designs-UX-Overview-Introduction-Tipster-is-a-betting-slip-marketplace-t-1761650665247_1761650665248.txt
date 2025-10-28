@@ -1,0 +1,506 @@
+Tipster Platform – Page Designs & UX Overview
+
+Introduction: Tipster is a betting slip marketplace that lets users both create (sell) and buy bet slips. The platform is designed with a minimalist, mobile-friendly aesthetic to ensure a seamless experience whether a user is acting as a buyer or a creator. All pages are accessible with one account (no separate buyer/seller modes), and the navigation and layouts prioritize visual clarity, quick interactions, and engaging but simple UI elements. We follow modern trends of laconic, uncluttered design and intuitive workflows that minimize clicks or taps for key actions. Below is a detailed breakdown of each essential page, including its purpose, layout, main UI components, and the UX principles guiding its design.
+
+Landing Page
+
+Purpose: The landing page provides the first impression of Tipster, clearly conveying what the platform does and enticing visitors to sign up or explore. It caters to both potential buyers and creators by highlighting the win-win proposition (buyers only pay for winning slips, creators earn from successful tips).
+
+Layout: This page uses a clean, scrolling layout with plenty of white space and bold typography for key messages. At the top, a hero section features a concise tagline (e.g. “Never pay for a losing bet slip again”) that immediately communicates Tipster’s unique refund-if-lose model. A prominent call-to-action (CTA) button (“Get Started” or “Sign Up”) is placed here. Below the hero, sections are arranged in logical blocks:
+	•	How It Works: A brief 3-step or 1-2-3 illustration of the process (Create a slip, Buy a slip, Win or Refund) to show the concept. Each step has a simple icon and a one-sentence description for clarity.
+	•	Key Features/Benefits: A few columns or an icon grid summarizing benefits like “Only Pay if it Wins”, “Earn from Your Tips”, “Real-time Odds”, and “Top Tipsters Leaderboard”. Each feature has a minimal icon and a short blurb. For example, one card might read: “Risk-Free Tips” – Buyers are refunded on losses, so you only pay for profitable tips.
+	•	Social Proof: A section showing either testimonials or statistics (e.g. number of successful slips sold, total payouts) to build trust. A leaderboard teaser could be shown here, such as the top 3 tipsters with their win rate, to entice users to join and compete.
+	•	Footer: Contains navigation links (About, Contact, FAQ) and possibly app download links if applicable.
+
+Main UI Elements: A minimalist top navigation bar (or overlay menu) appears on the landing page with the Tipster logo and login/signup buttons. The hero has a striking background image (perhaps a subtle sports-related graphic) with overlaid text and the CTA button. Throughout the page, icons and illustrations are used to keep text blocks short and scannable, aligning with the goal of quick communication. Buttons are high-contrast and large enough for both desktop and touch devices. Any images or graphics are kept light to maintain fast loading and focus on content.
+
+UX Considerations: The landing page is designed for visual clarity and fast comprehension – headlines are punchy and the value proposition is immediately visible without scrolling. The use of short sections and bullet points avoids information overload, letting users grasp the concept in seconds. A mobile-first design ensures that on small screens the CTA and tagline appear first, with sections stacking vertically in a logical order. Navigation is minimal here to keep users focused on the primary action (signing up or learning basics). The tone is trust-building – phrases like “Only pay if the tip is profitable” emphasize security for buyers, and “Get paid when your tips win” highlights opportunity for creators. This messaging, combined with an uncluttered layout, establishes credibility and encourages engagement. Overall, the landing page uses engaging but simple interactions (e.g. subtle fade-in animations for feature icons as the user scrolls) to add polish without distracting from the core message.
+
+Explore Bet Slips Page
+
+Purpose: The Explore page is the marketplace where buyers browse available bet slips listed by creators. It’s designed to help users quickly find interesting slips to purchase by sport, league, or other criteria. Creators can also view this page to see trending or recent slips (promoting a fluid understanding of the market from both perspectives).
+
+Layout: The page uses a clean, content-forward layout with a focus on filtering and scanning. At the top, there’s a search bar and filter controls in a sticky horizontal menu or sidebar. Users can filter slips by sport (with icons for quick recognition), by date of the events (e.g. “Today’s games”, “This Week”), or sort by criteria like highest odds, most popular, or newest. The main content area displays a list or grid of bet slip cards. Each card presents the slip’s key info at a glance:
+	•	Slip Summary: A short title or the key teams/events (e.g. “Parlay: Lakers win & Chiefs win” or a custom title from the creator).
+	•	Sport/League Icons: Visual tags for the sports included (e.g. a basketball icon, a football icon) so users can identify the context instantly.
+	•	Odds and Potential Payout: The total odds of the slip (e.g. “Odds: 5.2x”). If the platform allows, it might also show an example payout (like “$10 → $52” to illustrate potential win). This info is clearly formatted to stand out.
+	•	Price: The cost to buy the tip (for example, “Price: $5” or a credit symbol). Alongside this, a small note or badge might indicate “Only pay on win” to remind users of the refund guarantee.
+	•	Creator Info: A small avatar or icon of the creator with their username and a shorthand performance metric (like a star rating or win percentage). This builds trust and allows buyers to quickly gauge the tipster’s reputation.
+	•	CTA: A “View Details” button (or tapping the card) opens the Bet Slip Detail page. Optionally, a quick-buy button could be present on each card (e.g. a cart or lightning icon) to allow one-click purchase directly from the list for experienced users – if pressed, it would still confirm the purchase but streamlines the flow.
+
+The layout is typically one or two columns of cards on mobile (stacked vertically), and a grid of cards on desktop (e.g. 3-column grid) to utilize wider screens.
+
+Main UI Elements:
+	•	Filter Bar: Contains dropdowns or pill buttons for each filter (Sport, League, Odds range, etc.) and a search field. For instance, tapping a sport icon filter will show only slips for that sport. These controls use clear labels and are easy to toggle. A “Reset Filters” option is provided to quickly clear selections.
+	•	Bet Slip Cards: As described, the cards use a minimalist card design with distinct sections for each piece of info. Important text (like odds or price) might be slightly emphasized with color or larger font. The card background is kept light with a subtle shadow or border to separate from the background.
+	•	Pagination/Scrolling: The page likely uses infinite scroll or “Load more” buttons instead of traditional pagination, to keep users engaged in browsing without heavy page loads. A loading spinner or skeleton cards appear while new slips load, maintaining responsiveness.
+	•	Empty State: If no slips match the filters (or if the marketplace is new), an empty-state illustration with a message like “No slips found. Try adjusting filters or check back later” appears, plus a link to explore all or create a new slip (for creators). This guides users rather than leaving a blank page.
+
+UX Considerations: The Explore page emphasizes fast navigation and personalization. Users can easily drill down to what they want without wading through irrelevant content. Using recognizable sport icons and concise info prevents information overload, ensuring bettors focus on what matters. For example, showing only the top 1-3 odds on a slip card (instead of listing every leg in detail) keeps it concise; full details are available on the detail page. The interface provides interactive filtering – selections update the list in real time, so the user sees results immediately, which feels responsive. The design also builds trust and engagement: each slip card subtly reminds the buyer of the risk-free nature (refund on loss), which can be done via an icon or footnote (a small “💰 Money-back if it loses” note) reinforcing the platform guarantee. Additionally, hovering or tapping on a card can reveal extra info in a tooltip or flip-card effect (e.g. showing the list of events in the parlay) without leaving the page, enhancing user engagement. The mobile design uses simple swipe and tap interactions – for example, swiping left/right on filter chips could navigate through sports categories quickly, making it touch-friendly. Overall, visual clarity is maintained by a consistent card format and logical grouping of elements, so users can scan many slips and compare them easily. The seamless filtering and search help users find desirable bets swiftly, aligning with the principle that bettors shouldn’t have to hunt for key information or struggle with navigation.
+
+Bet Slip Detail Page
+
+Purpose: The Bet Slip Detail page provides in-depth information about a specific bet slip and allows the user to purchase it. It serves as the conversion point where a buyer decides to commit to a tip. For creators, this page is also where they can review how their listed slip appears to others (ensuring transparency in what buyers see).
+
+Layout: The layout is focused on two primary columns (which may stack on mobile): Slip Details on the left, and a Purchase Summary on the right. This separation allows users to review the bet details and see the purchase info side by side (on larger screens).
+	•	Slip Details (Main Panel): This section lists all the legs/picks included in the bet slip. Each leg is displayed as a row or card with:
+	•	The event/match name (e.g. “Lakers vs Warriors” or “Premier League: Team A vs Team B”).
+	•	The specific bet selection and odds (e.g. “Lakers to win – 1.8x”, or “Over 210.5 points – 1.95x”). If multiple legs, the total combined odds are also shown at the top or bottom of this list (e.g. “Combined Odds: 3.51x” for a parlay).
+	•	Perhaps an icon or label for the sport/league next to each event for quick visual context.
+	•	If the slip has any special conditions (like it’s a parlay vs single, or any cash-out rules), those are indicated here.
+	•	Optionally, a timestamp or cut-off time for the slip purchase is shown (e.g. “Starts in 2h 15m” or a countdown until the earliest game begins, so the buyer knows how long this tip is valid).
+	•	Creator’s Note (if provided): The creator might have an optional text field to add analysis or reasoning for the bet. If so, it’s displayed below the picks, in a brief paragraph or collapsible section titled “Tipster’s Insight”. This engages users by giving more context and shows professionalism from the tipster.
+	•	Creator Info and Stats: Near the top of the detail, or in a sidebar, the tipster’s profile snippet is shown to establish credibility. This includes the creator’s username, profile picture (if any), and key stats like their overall win rate, total slips sold, and average odds or a rating. For example, “TipsterJoe – 65% win rate (50 slips), ⭐4.8/5”. A small “View Profile” or “More stats” link can lead to the Leaderboard or tipster’s analytics page for those who want to vet further. This gives buyers confidence by surfacing performance data.
+	•	Purchase Summary (Sidebar/Section): This is the transaction panel:
+	•	It reiterates the price of the slip (e.g. “Price: $5” or “5 Credits”).
+	•	It clearly states the payment condition: e.g. a line that says “You will only be charged if this tip wins (automatically refunded if it loses)”, possibly with a tooltip “?” explaining the policy in detail. This prominent note aligns with the platform’s promise that users “never pay for a losing tip”.
+	•	A “Buy Slip” button is the primary call-to-action, styled in a standout color. On desktop, this might be in the right sidebar; on mobile, it could be a fixed bottom bar button for visibility.
+	•	If the user doesn’t have sufficient balance or credits, the UI can indicate that (e.g. the button says “Add Funds to Buy” and leads to Wallet). Otherwise, clicking “Buy Slip” will initiate the purchase.
+	•	Confirmation Step: To prevent accidental purchases and build trust, the design includes a quick confirmation modal or screen after clicking Buy. This modal summarises: “Confirm Purchase – You are about to buy [Slip Name] for $5. You will only be charged if the slip wins.” with a final confirm button. This double-check is a UX safeguard to ensure the user intentionally wants to proceed, reflecting best practices in betting UIs to use confirmation pop-ups for critical actions.
+	•	If purchase is successful, an inline message or toast appears like “Success! Slip purchased. We’ll notify you of the result.” Because the user’s payment might be held until outcome, the UI should clarify current status (maybe “Payment pending outcome”).
+	•	Additional Info: If the slip is currently live (some games in progress for in-play bets) or if odds have changed since listing, the page might show a warning or update. For example, “Odds updated from 3.5x to 3.4x due to market changes” with an option to refresh or accept changes. However, since the platform likely locks odds at creation (snapshot), this situation may be rare. Still, indicating if any leg is void or changed is important for transparency.
+
+Main UI Elements:
+	•	Bet Leg List: Often presented in a card or list format with clear grouping. If it’s a parlay, there might be a small connector graphic or numbering (1,2,3) to indicate multiple legs. Wins/loss conditions are succinct (the interface doesn’t require the user to know complex jargon; it might say “Team A to win” instead of just “Moneyline” for newbies’ sake, following a user-friendly language approach).
+	•	Icons and Badges: Small badges might denote if a slip is a single bet or a parlay (e.g. a “2-leg parlay” badge), and sport icons next to each leg for at-a-glance context (a football for soccer, etc.).
+	•	Tipster Info Card: A compact card with avatar, name, and stats as described. It may be clickable.
+	•	Buy Button & Price: Emphasized with color. The price could also appear on the top of the page near the title, but repeated near the Buy button for clarity. If using an internal credit system, it might show balance as well like “Balance: 10 credits”.
+	•	Trust Indicators: Beside the price or buy section, a small lock icon and text like “Secure transaction” can reassure users. Also, a note “Refunded if it loses” acts as a trust signal and unique selling point.
+
+UX Considerations: The Bet Slip Detail page is all about clarity and conversion. The design ensures the user has all necessary info to make an informed decision without being overwhelmed. By grouping content (bet details vs. purchase action), the user can review the slip then smoothly complete the purchase. Important conditions are highlighted in plain language (avoiding confusing betting jargon for inclusivity of less experienced users). The refund guarantee is prominently displayed at the critical moment to reduce hesitation and build confidence in the purchase. The UI encourages quick action – for seasoned users, the “Buy” button is immediately visible, and with a pre-loaded wallet the purchase can be just one click + one confirmation (essentially a two-tap process on mobile, aligning with the ideal of effortless bet placement in a couple of taps). At the same time, safety nets (like the confirmation dialog) prevent mistakes, reflecting a balance between speed and caution. Visual design uses green/red highlights to indicate positive outcomes or warnings (for example, after the event, this page could update to show a green “Won” or red “Lost” label on each leg for the buyer’s reference). The page is also responsive: on smaller screens, the detail and purchase sections might collapse into accordion sections (“Bet Details” and “Purchase”) or stack, but the Buy button remains easily accessible (often as a sticky bottom element) to avoid users needing to scroll excessively. By prioritizing the key info (teams, odds, price) in a clean layout and by providing immediate feedback on actions, this page maximizes user engagement and trust at the point of purchase. It’s the linchpin of the seamless flow – from browsing to buying – and thus is kept straightforward and reassuring, eliminating any unnecessary hesitation points.
+
+Create Bet Slip Page (Tipster Interface)
+
+Purpose: The Create Bet Slip page is where users (as tipsters) construct a bet slip to sell. It provides an interface similar to a standard sportsbook bet builder so creators can easily select sports, events, and outcomes with real-time odds. The design is inspired by Stake.com’s intuitive betting interface, enabling efficient parlay building and odds viewing in one place. The goal is to let a creator seamlessly pick bets and publish a slip with minimal steps, while ensuring accuracy of odds and clarity of the slip being created.
+
+Example of a sportsbook-style interface with a left sidebar for sports categories, a center area for events and odds, and a right sidebar for the bet slip builder. The layout uses a three-panel structure on desktop (and a context-shift layout on mobile) for efficiency:
+	•	Left Panel – Sports/League Selection: A vertical menu lists all sports (Football, Basketball, Tennis, etc.), often with icons for quick identification. When a sport is selected, the panel can expand to show leagues or competitions (e.g. “NBA”, “EuroLeague” under Basketball). This panel lets creators filter the events by sport/league easily. The design mirrors Stake’s approach where on the left you have a navigation menu to quickly switch sports. The interface remains minimalist (likely a dark or light simple background) to match Stake’s modern style.
+	•	Center Panel – Events & Markets: This is the largest area, listing upcoming matches or games for the chosen sport/league. For each event, key betting markets and odds are displayed. For example, a football match listing might show a row with columns for Home win, Draw, Away win odds (3-column standard). There may be a “+” icon or dropdown to view more markets (spreads, totals, props). Creators can click on an odd to select that bet. When an odd is clicked, two things happen: the selection is highlighted or checked, and it gets added to the bet slip in the right panel. This real-time interaction is crucial – it gives immediate feedback. The odds data updates in real time, especially for live or dynamic markets; any odds changes might be indicated with a subtle highlight or arrow icon to denote upward/downward movement, ensuring real-time accuracy.
+	•	Right Panel – Bet Slip Builder: This works much like a betting slip on traditional sportsbooks. It lists all selections the user has chosen:
+	•	Each selection appears as a mini-line item (e.g. “NBA – Lakers vs Warriors – Lakers to Win @ 1.8”). There’s a remove (❌) button to delete a selection from the slip.
+	•	If multiple selections are present, the interface automatically computes the combined odds (parlay odds) and displays it clearly (“Total Odds: 4.32” for example). The user can see how each addition changes this total.
+	•	There’s a field for “Slip Title” or description – by default the platform might auto-generate a title (“2-leg NBA Parlay”) but the creator could edit it to something catchy if desired.
+	•	A field for price or commission: depending on the model, the tipster might set a price for their slip (e.g. $5). If the platform uses a fixed price or credit system (like each slip costs 1 credit), this field might be preset or not needed. Assuming flexibility, a simple input like “Set your price:” is present with guidance (perhaps a minimum or typical price suggestion).
+	•	A “Publish Slip” button (primary action) becomes enabled when there’s at least one selection. Clicking publish will create the listing for buyers to see.
+	•	Before finalizing, the creator might get a confirmation modal reviewing the slip summary: selections and set price, similar to how a bettor confirms a wager. This ensures no mistakes (like forgetting a selection or setting the wrong price).
+	•	If any selection becomes invalid (e.g., a game started or odds locked before publishing), the UI will warn the user and prevent publishing until it’s resolved (this uses validation to maintain slip integrity).
+	•	Mobile Adaptation: On mobile devices, showing three panels at once isn’t feasible, so the design flows in steps or uses collapsible drawers:
+	•	Initially, the user might see the sport list and a selected sport’s events. When they tap an odd, a small notification or the slip count updates (e.g. a badge on a “Slip (2)” button).
+	•	The bet slip might be accessible via a bottom-sheet or a dedicated icon. For instance, a fixed “My Slip (x selections)” bar at the bottom can slide up to show the slip contents. This way the user can toggle between browsing events and viewing their slip.
+	•	Alternatively, the app could use a step-by-step approach: select sport → select event & pick → option to “Add another selection” or “Next: Review Slip”.
+	•	In all cases, mobile-first thinking ensures buttons are tappable (large touch targets) and the flow can be done one-handed and in a few taps.
+
+Main UI Elements:
+	•	Sport Icons & Navigation: Using familiar pictograms (🏀, ⚽, etc.) speeds up recognition. Hover tooltips or labels appear for clarity (especially on desktop if using a collapsed sidebar). This visual navigation aligns with best practices to avoid text-heavy menus for multi-lingual or newbie users.
+	•	Odds Tables: Odds are usually presented in a grid or list. The UI uses contrast (e.g. colored background or border around the odds button) when an odd is selected. Also, to enhance scanning, the current date or “Live” tag might separate live events from upcoming ones.
+	•	Add to Slip Interaction: When an odd is clicked, perhaps a small animation (like the selection “flies” into the slip panel or a brief highlight on the slip panel) can draw the user’s eye to the right, confirming the addition. These micro-interactions make the interface feel responsive and satisfying.
+	•	Parlay Toggle or Options: If complex bet types are allowed (round robins, etc.), there might be controls in the slip panel to choose between a straight parlay or other combination types. However, to keep it simple, Tipster might only allow straight accumulators and singles. In a simple case, no extra toggle – any multiple selections = parlay.
+	•	Real-time Feedback: A refresh or lightning icon might be present to manually refresh odds, but ideally odds auto-update. If odds change while selected, the slip item could show an alert (e.g. the 1.8 odds text turns orange and maybe strikes out and updates to 1.75 with an up/down arrow).
+	•	Help & Tooltips: Since some creators may be less experienced, a subtle “?” help icon could be available. For example, next to “Combined Odds: 4.32” there might be a tooltip explaining “Combined odds multiply your selections’ odds. All picks must win for the slip to succeed.” Similarly, next to the Price field, a tooltip might explain pricing strategy or remind “You earn this amount if your tip wins for buyers.” These aids uphold UX clarity without cluttering the interface.
+	•	Validation Messages: If the user tries to publish with an empty slip or no price (if required), a friendly error message guides them (e.g. “Please add at least one pick to create a slip”). If everything is good, a success message appears after publishing.
+
+UX Principles: The Create Slip page is built for speed and accuracy. The multi-panel design on desktop means a tipster can go from browsing to adding picks to publishing without page reloads or complex navigation, reducing friction in the creative process. All necessary tools are on one screen, reflecting the principle that bettors (or in this case, tipsters) want immediate access and minimal clicks to execute decisions. By mirroring familiar sportsbook layouts, the learning curve is low – users who have placed bets online will find this interface intuitive. The use of real-time odds ensures tipsters trust the platform to provide up-to-date information, which is critical for decision making.
+
+Visual hierarchy is carefully managed: the center panel (events) is where the user spends most time, so it’s scrollable and can be searched; the slip panel is slightly highlighted (maybe a different background shade) to draw attention once something is added. This guides focus naturally between browsing and composing. Furthermore, mobile-first design considerations mean all these interactions can be done with just a few taps on a phone – for instance, selecting a bet and immediately seeing a “Publish” option could be one or two taps away, which aligns with fast-paced usage scenarios. Key actions like “Publish” are kept “above the fold” or easily accessible, so the user doesn’t have to scroll a lot to finalize.
+
+Finally, the page ensures seamless role transition: even if a user primarily came to buy, they can venture into this creation page and not feel lost. The interface might include subtle guidance like a one-time tooltip tour (e.g. “Step 1: Choose a sport, Step 2: Pick outcomes…”) to educate first-time creators, making the UX more welcoming. By recommending UI patterns like multi-column layout (on large screens) and progressive disclosure (on small screens), the design achieves a balance of power and simplicity – advanced enough for experienced tipsters to create complex parlays, yet straightforward enough for a novice to create their first single bet tip. In short, the Create Bet Slip page embodies efficient, clear, and engaging interaction, much like Stake.com’s interface which is praised for being intuitive and well-structured, with all functions accessible in a couple of clicks.
+
+Leaderboard Page
+
+Purpose: The Leaderboard page showcases top-performing users (tipsters) on the platform, introducing a gamified element that motivates creators and instills confidence in buyers. It ranks users based on performance metrics such as win rate, total winning slips, or earnings, allowing the community to see who the best tipsters are and follow or emulate them.
+
+Layout: The design is typically a ranked list or table of users. A clean, tabular layout works well, possibly with a card-based design on mobile for each rank. Key components of the leaderboard:
+	•	A header or tabs to switch between different leaderboards or timeframes. For example: “All-Time Leaders”, “Monthly Leaders”, and maybe filters for sport-specific leaders (e.g. “Top Football Tipsters”, “Top Basketball Tipsters”). This allows users to find top tipsters relevant to their interests. By default, it might show the overall all-time leaderboard.
+	•	The main content is a list of ranked entries:
+	•	Rank number: e.g. 1, 2, 3… possibly with special styling for the top 3 (gold/silver/bronze badges or highlighting). A trophy icon might adorn the #1 rank.
+	•	User info: the tipster’s username (and avatar if they have one) is displayed prominently. The username could be clickable to view more details or that user’s profile/analytics.
+	•	Performance stats: one or more columns with metrics. Common metrics might include Win Rate (percentage of their slips that won), Total Tips created, Total Wins (count of winning slips), Average Odds of their slips, and Earnings (how much they’ve earned from selling slips). The question specifically mentions ranking by win rate and odds, so likely Win Rate is the primary metric for ordering, and perhaps “Average Odds of wins” or similar is another displayed stat. For example, a row might read: 1. TipsterJoe – Win Rate: 65% – Avg. Odds: 2.5 – Slips Sold: 120.
+	•	Optionally, a Profit/Yield metric (like how much profit their followers would have made) could be included for a more betting-oriented crowd, but to keep it simple, win rate and count of tips might suffice.
+	•	Action buttons: for engagement, each row might include a small “Follow” or “Subscribe” button if the platform allows following tipsters. This would let buyers get notifications of new slips from tipsters they like. (Even if follow isn’t explicitly asked, it’s a likely feature with such a leaderboard.)
+	•	If the user viewing the page is on the list themselves, that entry might be highlighted (e.g. with a different background) or there might be a separate section like “Your Rank: 15 (Win rate 50%)” for personal context. This personal touch encourages creators to improve to climb the ranks, fueling friendly competition ￼.
+
+Main UI Elements:
+	•	Table/Grid: On desktop, a table with columns for each stat and rows for each user works well. Columns have clear labels (perhaps with tooltips explaining any computed metric like how win rate is calculated). The table may be sortable by clicking column headers (e.g. you could sort by total earnings or win rate, not just the default rank) to allow different perspectives.
+	•	Profile Avatars: showing a small avatar or icon next to names can humanize the list. If avatars are not used, perhaps the rank number itself is stylized (like a medal icon).
+	•	Badges and Icons: For top performers, icons like 🥇🥈🥉 can mark 1st, 2nd, 3rd. Also, a small upward or downward arrow next to a name could indicate if their rank changed since last period, making the board feel dynamic (this is an optional enhancement).
+	•	Filters/Tabs: A horizontal set of buttons or dropdown for filtering by sport or time as mentioned. On mobile this might be a dropdown at the top due to limited width.
+	•	Leaderboard Highlights: Possibly a banner at the top highlighting the current #1 tipster (“Tipster of the Month: TipsterJoe with 80% win rate!”) as an eye-catching highlight, including maybe their profile picture in a larger format. This adds an engaging element and recognition for the top user.
+
+UX Considerations: The leaderboard is inherently an engagement driver through gamification ￼. The design leverages this by making the information easily scannable and the competition aspect clear. Visual clarity is key: the layout avoids overly complex stats and focuses on meaningful, comparable metrics. If too many numbers are shown, it could overwhelm, so the selection of 2-3 key stats per user strikes a balance. For example, showing win rate and total wins might be more immediately understandable than showing a dozen different stats.
+
+The page encourages users to interact: buyers might click on a top tipster to see their slips or follow them; sellers might frequently check this page to gauge their progress. Thus, performance is important – the list should load quickly and be up-to-date. If it’s a long list, using infinite scroll or “Load more” after, say, 20 entries could be better than a paginated approach, to keep users scrolling (especially on mobile). Each user row can have a hover highlight on desktop, making it clear it’s clickable (if profile view is available).
+
+On mobile, each tipster could be displayed as a card: Rank and name at top, and the stats below on separate lines. Users could swipe through or scroll. The experience remains consistent across devices by using similar iconography and ordering of info.
+
+From a UX writing perspective, any abbreviations (like ROI or yield) are either avoided or explained to not confuse new users. We might simply use “Win Rate” rather than a gambling-specific term.
+
+The engaging but simple interaction here might include the ability to toggle timeframes – when the user switches from “All Time” to “This Month”, the list could animate or refresh smoothly, showing possibly different leaders. This dynamic encourages users to check back (“maybe I’m in the top 10 this month even if not all-time”).
+
+Finally, the leaderboard fosters a community feel, so the design could include a subtle link or message inviting tipsters: “Think you can make the top 10? Create bet slips and prove it!” with a link to the Create page. This cross-linking ensures a seamless flow between consuming this info and taking action (for a creator to improve or a buyer to follow someone). By combining competitive elements with a clean, digestible presentation, the leaderboard page keeps users engaged and provides social proof of success on Tipster.
+
+User Dashboard
+
+Purpose: The User Dashboard is a personalized home page for a logged-in user, providing an overview of their activity and quick access to important functions. It needs to accommodate both roles fluidly – showing key stats and shortcuts for a user as a buyer (punter) and as a creator (tipster). Essentially, it’s the control panel where users can see their performance, history, and navigate to detailed pages like purchase history or analytics.
+
+Layout: The dashboard is typically arranged in sections or panels, each highlighting a different aspect of the user’s data:
+	•	Header/Greeting: At the top, the dashboard might greet the user by name (or username) and perhaps display their account type/status (though all users are both, it might display something like “Tipster & Punter” to reinforce they can do both). A profile avatar and an edit-profile link may appear here as well.
+	•	Summary Stats: A set of summary cards or a brief stats bar that encapsulates the user’s key metrics. For instance:
+	•	“Slips Created:” X
+	•	“Slips Sold:” Y (this could be total number of purchases of their slips)
+	•	“Overall Win Rate:” Z% (for their tips)
+	•	“Earnings:” $E (from sales)
+	•	“Slips Purchased:” N
+	•	“Winning Bets Followed:” M (number of purchased slips that ended up winning for the user)
+	•	“Rating:” ⭐4.9 (if there’s a rating system from buyer feedback, or this could be their average win rate presented as a star-style metric).
+These might be shown as small cards with an icon and number. For example, a card with a dollar icon and “Earnings: $500”.
+	•	Recent Activity: A section that mixes both roles, showing the latest few items like a timeline. E.g. “You created a slip on Oct 27 (pending result)”, “You bought TipsterJane’s slip on Oct 26 (won)”, “Your slip ‘Premier League Parlay’ was purchased 3 times.” Each item might have a link to details (the slip detail or history page). This gives a quick pulse of what’s happening in their account.
+	•	Shortcuts/Actions: Perhaps a set of large buttons or banner links to key actions:
+	•	“👥 Explore Bet Slips” (for buying, maybe highlighting new or popular slips),
+	•	“➕ Create New Slip” (for selling, a prominent callout to encourage contribution),
+	•	“📈 View Analytics” (link to Creator Analytics page),
+	•	“🛒 Purchase History” (link to their list of bought slips).
+These could be visually represented with icons in a grid for easy access.
+	•	Performance Snapshot (Creator): This panel is specifically for tipsters. It could show a small chart or graph – e.g. a mini line chart of their win rate over the last 10 tips, or a gauge showing win percentage. It might also list “Current streak: 3 wins” or “Best streak: 5 wins” to gamify their personal progress. This drives engagement by encouraging them to maintain or improve stats.
+	•	Purchasing Snapshot (Buyer): Similarly, a buyer-focused snippet could show something like “Success rate of purchased slips: 70%” or “Money saved from refunds: $X” (indicating how much they would have lost if not for Tipster’s refund policy – reinforcing the value proposition). This is a possible metric to highlight the benefit they’ve gained as a punter using the platform.
+	•	Leader/Community Highlight: Optionally, the dashboard might show a small snippet like “You are #12 on the Leaderboard this month” if applicable, or “Top Tipster to watch: [User] with 80% win rate” as a suggestion to check leaderboard or follow others. This integrates a bit of community awareness.
+
+Main UI Elements:
+	•	Card Layout: The dashboard uses card UI to compartmentalize information. Each stat or action is in a card with a distinct icon/color. This modular approach improves readability—users can quickly identify “this is my earnings, this is my history, etc.”
+	•	Responsive Grid: On desktop, cards might sit in a 2-3 column grid. On mobile, they stack vertically in a single column. The design ensures key info (like summary stats) appears near the top on mobile.
+	•	Icons & Labels: Clear icons accompany text to make scanning easier (a history icon next to “Purchase History”, a trophy next to “Leaderboard rank”, etc.). According to UX best practices, using such familiar visual cues aids quick recognition.
+	•	Emphasis on Key Numbers: The most important numbers (like win rate, earnings) are styled larger or in a highlight color so they stand out. Supporting text (like “Win Rate”) is smaller. This hierarchy ensures at a glance the user sees the headline figures.
+	•	Buttons/CTAs: The “Create Slip” button might be styled prominently (e.g. a contrasting color or even a banner prompt like “Have an idea for a bet? Create a slip and earn!”). Similarly, an “Add Funds” button might appear if their wallet balance is low, anticipating the user’s needs.
+
+UX Considerations: The user dashboard aims for one-stop simplicity – the user should feel oriented and empowered from this single page. It follows the principle of not overwhelming the user: by surfacing only high-level info and using progressive disclosure for details (the user can click through to deeper pages for more info). For example, instead of listing all purchased slips here, it just shows a link or count that leads to the Purchase History page for details. This keeps the dashboard uncluttered and focused.
+
+The dashboard also plays a role in guiding the user. If the user has not yet engaged in one of the roles, the dashboard can gently encourage it. For instance:
+	•	If they have never created a slip, the “Create New Slip” card might be more prominent or have a tooltip: “Start selling your own tips – it’s easy!”.
+	•	If they haven’t bought anything yet, the purchase stats section might say “No purchases yet – explore slips to find winning tips!” with a direct link. These empty state prompts help users discover features and switch roles fluidly.
+
+Consistency in design (using the same colors for win/loss as elsewhere, same avatar image as profile, etc.) reinforces familiarity. The engagement factor comes from personal stats – many users enjoy tracking their own progress. By including a small chart or progress indicator, the dashboard gives a quick reward/insight every time they log in. It’s essentially the “home” of the logged-in experience, so it’s kept welcoming and not overly transactional.
+
+Finally, the dashboard ensures seamless navigation: from here, users can jump to any other major area (explore slips, create, history, analytics, settings) in one click, either via the provided buttons or the main navigation. This aligns with the idea that main functions should be reachable in 1-2 clicks from anywhere. By structuring information logically and providing clear next-step actions, the dashboard exemplifies fluid role accommodation – whether the user’s next step is to bet or to create, it’s immediately accessible.
+
+Purchase History Page
+
+Purpose: The Purchase History page lets users review all the bet slips they have bought, along with outcomes and refunds. This page is crucial for transparency and record-keeping, allowing buyers to track which tips paid off and which didn’t (and confirming that they were refunded for losses). It reinforces trust by providing a clear transaction history and helps users analyze their own buying patterns or favorite tipsters.
+
+Layout: The page is structured as a chronological list or table of purchases:
+	•	Typically sorted by date (most recent first). It may group entries by month or year for easier navigation if the list is long (e.g. “October 2025” heading, then list of purchases).
+	•	Each entry (row or card) contains:
+	•	Slip title or identifier: This could be the title given by the creator or a brief auto-generated description of the slip (like the teams or event names involved). It should be clickable, allowing the user to view the Bet Slip Detail page even after the event (to see full details of what they bought).
+	•	Purchase date/time: So the user knows when they bought it (and possibly which cycle it was in).
+	•	Price paid: The cost (in $ or credits). If a refund was issued, the entry can indicate that. For example, if the bet lost, it might show “$5 (Refunded)”, whereas a winning one might show “$5 (Paid to Tipster)”, clarifying the outcome of the transaction.
+	•	Outcome/Status: A clear label or color indicator of the result of that slip:
+	•	“Won” (if the slip won and thus the user presumably profited in their external bet – this could be green text or a checkmark icon),
+	•	“Lost – refunded” (if the slip lost; shown in neutral or red text but accompanied by a note that the purchase was refunded),
+	•	“Pending” (if the events in the slip haven’t concluded yet – maybe an orange dot or hourglass icon).
+	•	Possibly “Cancelled” if a slip was voided (though that scenario might not occur often unless an event is cancelled; in such a case, refund would also apply).
+	•	Optionally, the tipster’s name who sold it, if the user wants to recall who they bought from. For convenience, the entry might say “Slip by TipsterJoe” or include the tipster’s avatar, which could link to that tipster’s profile. This ties the history to the social aspect and lets users identify which tipsters they had success with.
+	•	Filters/Sorting: A control at the top might allow filtering history by outcome (won/lost), by tipster, or by sport, if the user is trying to analyze specific things (for instance, “show me all my NBA tip purchases”). Also, a date range filter could be present. Sorting by outcome or amount is also possible, though date is default.
+	•	If the user has a very extensive history, pagination or continuous scroll can be used. Likely a paginated table on desktop and a scrolling list on mobile.
+
+Main UI Elements:
+	•	History Table/List: On larger screens, a table with columns: Date – Slip – Tipster – Price – Outcome can neatly organize the info. On smaller screens, each purchase might be a card with those details stacked (date and tipster in small font, slip name bold, outcome badge aligned right or at bottom).
+	•	Outcome Badges: Using color and icons to denote outcome helps quick scanning. For example, a green circle with a check for wins, a red circle with an X for losses (with a tooltip “refunded”), and a gray or blue pending icon. Consistent symbols for win/lose as used across the site (for example, the same icons might appear on the bet slip detail once settled).
+	•	Refund Confirmation: For each lost bet, explicitly indicating the refund is key to user confidence. This might be a small label or an icon (like a reversed transaction symbol) with text “Refunded”. Since refunds are automatic in this model, it’s mostly informational. However, this information doubles as reassurance that “you didn’t lose money on this purchase”, highlighting the platform’s fairness.
+	•	Total Summary: Possibly at the top of the page, a summary line: “Total slips purchased: X – Win rate: Y% – Total spent: $A – Refunded: $B”. This could give the user a big-picture of their betting-through-tipster outcomes (for example, how much they’ve effectively invested and how many paid off). It’s a bit advanced, but can be insightful. If included, it would likely appear as a small stats bar or info panel separate from the table.
+	•	Navigation Links: A link back to the dashboard or explore page might be provided (like a breadcrumb or a sidebar highlight) to let users easily continue browsing after checking history.
+
+UX Considerations: The history page must be clear and trustworthy. Every piece of data (date, money, outcome) should be accurate and easy to cross-reference with the user’s wallet and notifications. In fact, an entry here likely corresponds with a notification (e.g. “Slip X settled as win/loss”). Ensuring consistency between these areas bolsters confidence. The design uses straightforward language: for instance, instead of a vague “status: refunded”, it explicitly states “Lost – refunded to you” so the user immediately understands what happened, even if they forgot the model.
+
+An important UX detail is handling long or complicated slip names – the design might truncate with ellipsis and allow the user to click to see full details.
+
+For mobile users, the list can be long, so using lazy loading and keeping each entry compact helps. Perhaps only a couple of lines per entry with intuitive symbols so users don’t have to tap each one to see outcome. If they do tap an entry, it could expand (accordion style) to show additional details like all legs of the slip or the exact date/time.
+
+Visual hierarchy is applied such that the slip name and outcome are most prominent (since the user primarily cares “what did I buy and did it win?”). Secondary info like date and tipster are in a lighter font or smaller size.
+
+The history page also plays a role in self-analysis – a user might scroll through and realize they have better luck in certain sports or with certain tipsters. We facilitate this by maybe allowing sorting by tipster or sport, as mentioned. For instance, a user could filter to see all purchases from TipsterJoe and count how many of those won. This kind of reflection can increase user engagement with the platform (they might decide to follow a consistently successful tipster, or be more selective).
+
+From a flow perspective, this page is typically reached from the dashboard or a profile menu. After viewing history, the user might want to do something like withdraw refunded money or find new slips to buy – thus a clear way back to exploring (like a “Find new slips” button if no current pending ones) can be included.
+
+Overall, the Purchase History page exemplifies transparency and user control: everything is laid out cleanly, which in a betting context is crucial for trust. It’s essentially the user’s personal ledger of Tipster activity, designed in a user-friendly way (as opposed to raw transaction logs). By focusing on clarity, it ensures the user feels confident that “nothing is hidden” – they can always verify that they were not charged for losing tips (the core promise of the platform). This fosters trust and satisfaction, which are key UX outcomes for any financial or betting-related history page.
+
+Creator Analytics Page
+
+Purpose: The Creator Analytics page (Tipster analytics) provides a deep dive into a tipster’s performance data. It’s a dedicated dashboard for users who create slips, allowing them to analyze their success, identify strengths/weaknesses, and see their earning trends. This page helps committed tipsters improve and also serves as a badge of credibility (they can see what others might see about their stats). It is essentially an advanced extension of the basic stats on the user dashboard, with more detail and visualization.
+
+Layout: This page likely contains multiple sections, using charts and detailed tables:
+	•	Overview Stats Header: At the top, a summary similar to the dashboard’s stat cards but more detailed:
+	•	Total Slips Created, Overall Win Rate, Total Earnings, Total Units Won (if applicable), Average Odds of Tips, Followers (if a following system exists).
+	•	Each metric could be a card or simply a list of figures. For example: “50 Slips | 60% Win Rate | $200 Earned | Avg Odds 2.1”. This immediate summary sets the stage.
+	•	Performance Over Time Chart: A prominent chart (line or bar graph) showing performance over time. This could be toggleable between different metrics:
+	•	A win rate over time line graph (e.g. each week or each batch of 10 tips).
+	•	A profit/earnings graph by month (how much they earned each month from sold tips).
+	•	A cumulative wins vs losses chart.
+There might be a small control to switch the view (e.g. a toggle between “Win Rate” and “Earnings”). The graph should be clearly labeled and possibly include goal lines or averages. For example, a line at 0% and 100% for win rate; or showing last month vs this month.
+	•	Slip History Table (Creator’s perspective): A table listing all slips they’ve created (or at least the recent ones, with a filter for range). Columns might include:
+	•	Date created,
+	•	Slip title,
+	•	Odds (total odds of the slip),
+	•	Result (Win/Loss/Pending),
+	•	Number of buyers who purchased it,
+	•	Earnings from that slip (e.g. “Earned $5” if it won and 5 people bought at $1 each, or “$0 (lost)” if not).
+This lets the tipster evaluate each tip’s performance and popularity. It’s essentially a mirror of the purchase history but for the seller side.
+	•	Breakdown by Category: Some analytics on their specialties:
+	•	A pie chart or bar chart showing win rate by sport. For instance, “Football tips: 70% win (7/10), Basketball: 50% (5/10), Tennis: 30% (3/10)”. This can highlight that the user is particularly good at one sport, which might encourage them to focus there (or brag about it).
+	•	Another chart could show distribution of odds of their slips (are they mostly giving long-shot high odds tips or safe low-odds tips?). This can be a histogram of odds or a stat like “Average odds of winning slips vs losing slips”. It ties to the platform’s mention of odds in ranking.
+	•	If a rating system (feedback from buyers) exists, show average rating and maybe a breakdown (e.g. how many 5-star reviews).
+	•	Feedback/Reviews (if applicable): Possibly a section where buyer feedback on their slips is summarized. For example, “Positive feedback: 90%” or a few testimonial quotes from buyers (“Great tips, very accurate!”). However, since the prompt doesn’t explicitly mention user ratings except “rating” in the dashboard, we can interpret “rating” as performance-based. We’ll assume a performance rating rather than user reviews to keep it simple.
+	•	Leaderboard Position: A small component might inform the tipster of their current rank: “You are currently #5 on the All-Time Leaderboard and #2 this month.” This ties analytics to the competitive aspect and can be motivational.
+	•	Tips for Improvement (maybe): Though not a common feature, the platform could include a snippet like “Tip: Your win rate is highest in football. Consider focusing more on football slips.” – basically data-driven suggestions. This is more a nice-to-have and would appear as a highlighted note or callout box.
+
+Main UI Elements:
+	•	Charts & Graphs: Use simple, readable chart styles (line, bar, pie) with legends and tooltips. E.g., hovering on a line graph point shows “Week 10: 63% win (5/8 won)”. Use distinct colors (perhaps Tipster’s brand colors) to differentiate lines or sections. Ensure charts are not cluttered – if too many data points, provide filters (like view last 3 months, 6 months, 1 year).
+	•	Data Cards: Key figures might be in cards as mentioned, maybe with icons: a trophy icon for win rate, a dollar icon for earnings, a ticket icon for slips sold, etc. This makes the stats feel more engaging and less like a spreadsheet.
+	•	Tables: The slip history table can have sorting (sort by date, by result, by earnings). It might be paginated if the user has hundreds of slips. Each row might have a link to view that slip’s detail or result.
+	•	Toggle/Filters: If the user wants to filter analytics (say to a specific sport or timeframe), there could be a filter bar: “Filter stats by sport: [All/Football/Basketball…]” which then updates the charts and tables to only that subset. Similarly a date range filter (this month, last 30 days, all-time) to adjust the data.
+	•	Export/Share Options: A power-user feature might be a “Download stats” or “Export CSV” for their own record-keeping. Or even a “Share my profile” link if they want to show their stats to others (this could copy a URL to a public profile view). Not necessary, but a possible UI element if analytics are meant to be shareable.
+
+UX Considerations: This page aims to empower the creator with knowledge about their performance. UX should make complex data understandable at a glance. For instance, instead of just stating “Win rate: 60%”, showing context like a small up arrow if it’s an improvement over the previous period, or “60% (↑ from 55% last month)” to give meaning to the number. This comparative insight can be very engaging, as tipsters will try to continuously improve those numbers.
+
+The use of visual aids (charts) is to avoid forcing the user to parse raw numbers. For example, a line trending upward is an instant positive reinforcement. Color coding is consistent: wins are shown in a positive color, losses in a negative color, similar to the rest of the app.
+
+Interactivity on the analytics page can increase engagement – e.g., the user can hover or tap data points for details, or click on a segment of a pie chart to highlight the actual percentage. This makes the analytics feel like a tool rather than static info.
+
+For mobile, charts can be challenging in small screen. The design might simplify – perhaps showing one chart at a time with swipeable panels or a dropdown to choose which chart to view. The tables would switch to a vertical list format. Possibly, less crucial charts (like distribution of odds) might be hidden on mobile or shown in a simpler summary due to space.
+
+Because this is likely a page users visit to strategize, it should avoid any frustrating elements. That means it should load fairly quickly even with lots of data (perhaps by summarizing on server side) and allow the user to find specific info without hassle (hence filters/search in their slip history table). The information density is higher here by nature, so careful use of spacing, dividers, and maybe accordion sections helps manage it. For example, the breakdown charts might be in collapsible panels that the user can open if interested, thereby not overwhelming by default.
+
+Privacy or sharing settings might be worth noting: if some users don’t want their stats public, the settings page might allow opting out of public leaderboard, etc. But as a default, this analytics page is private to the user to inspect themselves.
+
+In summary, the Creator Analytics page follows UX principles of feedback and control – giving tipsters feedback on their actions in a clear way, and control through filters and data export. It uses visual clarity (charts, highlights) to turn raw data into insights. By doing so, it not only satisfies the user’s analytical needs but also motivates ongoing engagement: a tipster seeing an upward earnings trend will want to create more slips, and one seeing a weak area might challenge themselves to improve. The design patterns here (dashboards with charts and filters) are common in fintech and gaming, applied in a minimalist way to keep it from feeling like a complex analytics software. It’s comprehensive yet approachable, aligning with Tipster’s overall minimalist ethos while delivering depth for those who seek it.
+
+Wallet/Payout Page
+
+Purpose: The Wallet/Payout page manages the user’s funds on the platform – it’s where a user can see their current balance, add money (for buying slips), and withdraw earnings (from selling slips). This page needs to convey financial information in a clear and secure manner, as trust is paramount when handling money. It serves both buyers and sellers: buyers might use it to top-up funds or see refunds, and creators use it to track earnings and initiate payouts.
+
+Layout: The page is typically divided into two main parts: Balance & Transactions, and Deposit/Withdrawal actions.
+	•	Balance Overview: At the top, a prominent display of the user’s balance. If there are separate balances (e.g. “Available for buying” and “Earnings available for withdrawal”), those are shown distinctly. However, it might be simpler to have one unified balance currency. Example: “Account Balance: $50.00”. If relevant, it can break down “In tips purchases: $20 (for buying slips) | In earnings: $30” or similar, but likely a single balance with all funds since funds are fungible in the account.
+	•	Next to the balance, or just below it, there are action buttons:
+	•	Add Funds / Deposit – opens a form or dialog for adding money.
+	•	Withdraw – opens a form for taking money out to a bank or payment method.
+These might be presented as two equal buttons side by side for clarity.
+	•	Possibly a third button Transfer if needed (for example, if there were an internal separation of credit types, but again, likely not needed if unified).
+	•	Transaction History: Similar to a bank statement, a list of all transactions on the account:
+	•	Each entry has a date, description, and amount (with + or – indicating credit or debit).
+	•	Descriptions could include: “Deposit via Visa ****1234”, “Purchase: Slip #123 – TipsterJoe”, “Refund: Slip #123 lost”, “Payout to Bank Account”, “Commission earned: Slip #456 (won)”.
+	•	The amount is green or with a + sign when money comes in (refunds, earnings, deposits) and red or – when money goes out (purchases, withdrawals).
+	•	The running balance after each transaction might be shown as well, or at least the current balance is at top. Showing running balance is nice for transparency but can clutter; given clarity focus, might omit and just trust the user to see the net effect.
+	•	This list can be filtered (like show only deposits, or only refunds, etc.) and searchable so user can find a specific transaction. It’s similar to a mini ledger that aligns with what’s in purchase history plus any deposits/withdrawals.
+	•	Payment Methods & Payout Info: If the platform allows saving payment methods (cards, PayPal, crypto addresses, etc.), a section of the page might list “Saved Payment Methods” or “Linked Accounts”. For example, it might show last 4 digits of a saved card or a connected PayPal email. For payouts, it might show the bank account or crypto wallet on file. Alongside each, an “Edit” or “Add New” option should be available. This section ensures quick management of how money moves in/out, and gives the user confidence that their info is stored (with appropriate masking of sensitive data).
+	•	Fees and Limits Info: A small info box might be present describing any fees (e.g. “No fees on refunds or deposits. 2% withdrawal fee may apply.”) and processing times (“Withdrawals are processed within 2 business days”). This manages expectations and shows transparency regarding transactions.
+	•	Security reminders: Perhaps at the bottom or top, a note: “All transactions are secured with encryption”, possibly accompanied by a padlock icon or trust badges (SSL, PCI compliant, etc.) to reinforce safety.
+
+Main UI Elements:
+	•	Balance Display: Could be a large number with currency symbol, possibly in a card. If using a wallet metaphor, maybe an icon of a wallet and the amount.
+	•	Buttons (Deposit/Withdraw): Designed to stand out. Depositing is a primary action for buyers, withdrawing for sellers, but both visible to all users. These might trigger modals where the actual form is filled:
+	•	Deposit modal: choose amount, choose payment method, confirm. Possibly integration with payment gateway UI (redirect or embedded).
+	•	Withdraw modal: shows current withdrawable amount, allows entering amount (perhaps up to balance minus any holds), choose destination (like select a saved method or enter new details), then confirm.
+	•	Transaction List: Likely a vertical list. Each item might be one or two lines:
+	•	Line 1: Description (perhaps bold or regular text).
+	•	Line 2: Date and maybe time, in smaller font, and the amount aligned to the right, colored.
+	•	Alternatively, use a table format with columns for Date, Description, Amount. But on mobile, that stacks anyway, so a list might be more flexible.
+	•	Each entry could also have an icon representing type (e.g. an up-arrow for outgoing money, down-arrow for incoming, or specific icons: a shopping cart for purchase, a refund symbol for refund, a dollar with plus for deposit).
+	•	Notifications/Alerts: If a transaction is pending or failed, that entry might be highlighted or have a label. For instance, after initiating a withdrawal, the transaction might show “Withdrawal requested – Pending” until it’s processed, then update to “Withdrawal – Completed”. Such statuses should be clearly indicated to avoid user confusion.
+	•	Confirmation Dialogs: Especially for withdrawals, after the user fills the form and hits withdraw, a summary dialog like *“You are withdrawing $30 to Bank ***7890. Confirm?” might appear, given the importance of correctness. Deposits often are handled by payment gateways, but similarly, a check before redirecting to payment is good.
+	•	Visual Feedback: After a successful deposit or withdrawal, the page can show a success message (a green toast or banner saying “Deposit Successful” or “Withdrawal request submitted”). This immediate feedback ensures the user knows the action went through, addressing any anxiety around money transfer.
+
+UX Considerations: The wallet page must exude trust, security, and clarity. Following UI/UX principles:
+	•	Clarity: All amounts and transactions are clearly labeled. The user should never doubt what a line item is for. Using descriptors like “Refund” vs “Purchase” explicitly (instead of obscure codes) ensures that even non-expert users understand their financial records. If something is unclear, the user can click or hover for more info (maybe clicking a transaction expands details, such as which slip exactly or transaction ID if needed).
+	•	Security cues: Incorporating visual cues for security (lock icons, stating “Secure encryption” etc.) helps users feel safe entering payment info. Also, using the user’s name in parts (like “Account of [Name]”) can personalize and reassure them that they’re in the right place for their funds.
+	•	Error prevention: Forms for money should validate inputs (e.g. can’t withdraw more than available, can’t enter letters in a number field). If the user tries to deposit or withdraw but something’s wrong (like card declined or invalid account number), clear error messages should appear near the field or as a dialog, with guidance (not just “error”, but “Card was declined – please check details or try another method”). This is critical for good UX in fintech scenarios.
+	•	Responsive design: On mobile, the deposit/withdraw buttons might turn into a bottom fixed bar with two buttons for easy access. The transaction list might be scrollable beneath. If modals are used, they should be full-screen sheets on mobile for easier input. All text remains readable (financial figures often need slightly larger or monospaced font to read easily).
+	•	Connected experience: The wallet doesn’t exist in isolation; it ties into the rest of the user journey. For example, if a user attempts to buy a slip but has insufficient funds, the app should redirect or prompt them to this page or a quick deposit popup. After depositing, ideally it brings them back to the slip purchase flow seamlessly. This integration implies the wallet page might have context-aware messaging, like if it knows you came via a purchase, it might hint “Now that you’ve added funds, you can complete your purchase”.
+	•	Transparency: By providing a full transaction history, including refunds for lost bets, Tipster shows it’s transparent and fair, reinforcing trust. Users can cross-verify that every lost slip purchase indeed has a matching refund entry – this parity is crucial and should be easily spotted (perhaps the refund appears right after the purchase entry, possibly grouped or indented beneath it for clarity).
+	•	UX writing and design patterns: The language on this page is straightforward and formal (because money is serious). Yet, it avoids unnecessary jargon; for instance, say “Withdraw” instead of “Cash Out” if that might confuse. Also, using consistent date/time format and currency formatting is important for professionalism.
+
+In essence, the Wallet/Payout page is designed with a banking app level of clarity but an e-commerce level of ease. It should feel as easy as checking out on a shopping site (for deposits) and as reassuring as a bank statement for history. By keeping it minimalist, well-organized, and interspersed with trust signals, users are more likely to feel comfortable storing value on Tipster and transacting – which is key to the platform’s smooth operation.
+
+Login/Signup Page
+
+Purpose: The Login/Signup interface allows users to access their account or create a new one. It’s often the gateway for new users after they click “Get Started” on the landing page, and for returning users via “Login”. This page needs to be extremely user-friendly and quick, as users can drop off if sign-up is cumbersome. It also should emphasize security (for login) and ease (for signup).
+
+Layout: Typically, a simple form-centered design:
+	•	Toggle or Tabs for Login/Sign Up: One common approach is to have a single page with a toggle (e.g. “Already have an account? Log In” and “New here? Sign Up”) that switches the form fields. Alternatively, separate pages or modals can be used. To streamline, we might do a single form that intelligently handles both based on user action (with a link to switch).
+	•	Signup Form Fields: For a minimalist approach, only ask essential info:
+	•	Username (or full name, but perhaps username/nickname since this is a community platform – this will be their public handle visible on leaderboards).
+	•	Email address.
+	•	Password.
+	•	Possibly a checkbox for accepting Terms & Conditions (with a link to the T&C).
+	•	(We likely skip asking for role, because all users can be both buyer/seller, keeping one unified account).
+	•	We do not ask for excessive details at sign-up to reduce friction. Advanced details (like payment info, verification) can be done later in settings or when needed.
+	•	Login Form Fields: Just email/username and password. Plus a “Forgot Password?” link.
+	•	Social Login Options: To further simplify, offering “Sign up with Google/Facebook/Apple” can be helpful. These buttons would be placed prominently, as they allow one-click account creation without filling the form. Users who prefer convenience will appreciate this. It’s a common pattern to show social login options either above or below the main form.
+	•	Submit Button: A clearly labeled action button: “Sign Up” or “Log In” depending on mode. It should be full-width and high-contrast.
+	•	Visual Design: The page should remain clean and not distract. A minimalist background (maybe a subtle geometric pattern or a faint image related to sports betting blurred out) can add character without interfering. On desktop, sometimes a split-screen layout is used: left side a graphic or tagline, right side the form. On mobile, it’s just the form and maybe a small header image.
+	•	Branding: The Tipster logo is likely displayed at the top, reminding users of the brand. Perhaps a short tagline or welcome text like “Join Tipster – Sell your slips or find winning tips” can be at the top of the signup form to reinforce value.
+	•	Error messages and validation: When users input data, the form should validate in real-time if possible (e.g., password meets requirements, email format is correct). Any errors on submission (like “email already in use” or wrong password) should be clearly shown near the field or overall, in a friendly tone (e.g. “Incorrect password, please try again.”).
+	•	Success Handling: After signup, possibly redirect to an onboarding tutorial or directly to dashboard. After login, straight to dashboard. We might show a welcome message on first sign-in.
+
+Main UI Elements:
+	•	Form Fields: Styled with clear labels or placeholders. Labels like “Email” and “Password” outside or above the field (for clarity, as placeholders alone can vanish on typing). If using placeholders, ensure they are visible enough.
+	•	Visibility Toggle for Password: A small “show password” eye icon in the password field improves UX, letting users avoid frustration of mistyping a hidden password.
+	•	Remember Me (for login): A checkbox “Keep me logged in” or “Remember me” might be included. It’s optional but often expected.
+	•	Forgot Password Link: Clicking it could open a small modal or another page to enter email for reset. This link is typically below the password field on login.
+	•	Terms and Conditions (for signup): Usually a line like “By signing up, you agree to our Terms of Service and Privacy Policy” with links. This is to cover legal bases but also to be transparent. It’s placed near the signup button, in a smaller font.
+	•	Alternate Option Link: As mentioned, something like “Already have an account? Log In” or vice versa, which toggles the form. This is typically under the form.
+	•	Progress Indicators: If the sign-up might send a verification code or something (not stated, but if they do email verification), after submission, the UI might show a step like “Enter the 6-digit code we emailed you”. This would be a secondary step screen. If so, it should be presented cleanly with an option to resend code, etc. However, to reduce friction, Tipster might allow immediate use and only require verification at payout time (just speculating).
+
+UX Considerations: The login/signup process must be fast and painless. For sign-up:
+	•	We minimize fields as noted (maybe even allow skipping username creation by auto-assigning one based on email prefix to streamline, then letting them change later – but better to let them pick since it’s their public handle).
+	•	We avoid long forms or multi-step sign-ups unless necessary. If identity verification is needed eventually (because betting tips might involve real money, perhaps at withdrawal they might need KYC), we do not force it during initial sign-up. That would be handled later in settings or when first withdrawing, as to not scare off new users with a tedious process.
+	•	Clear distinction between login vs signup modes prevents confusion. A common mistake is users trying to log in on a sign-up form or vice versa, so our design highlights which mode is active (e.g. the tab is highlighted).
+	•	Mobile optimization: The form fields should be large enough to tap, with appropriate keyboard (email field brings email keyboard, password field brings normal keyboard with no auto-correct). On-screen, it should scroll properly to never hide the input behind the on-screen keyboard. We can use a slightly larger font for inputs to enhance readability.
+	•	Speed: The page itself should load quickly (no heavy assets) since often users come here directly. If using a social login, those should respond swiftly too.
+	•	Feedback: On login, if credentials fail, besides an error, we might implement a slight shake animation of the form or an error highlight to draw attention to the problem – a small touch that users recognize from modern login UIs.
+	•	Account creation success: Possibly after sign-up, an onboarding wizard could pop up guiding to create first slip or browse. However, that’s beyond the scope of this page’s static design; it’s more about initial sign-in. But a simple success state like “Account created! Redirecting…” could be given.
+	•	If the user came to a protected page and got redirected to login, after login we send them back to that page – this logic is behind the scenes, but ensures a seamless flow.
+
+In terms of design style, since it’s minimalist, we avoid any unnecessary distractions. It might even be just a nicely aligned center card with the fields. Many modern apps use an overlay modal for login (especially if the user triggers it from within the app environment). For instance, clicking login could overlay the form on whatever page they are on. That can be a nice experience as it feels lightweight. On mobile, that would just appear as a full-screen modal with perhaps an X to cancel back to browsing (if browsing is allowed while not logged in).
+
+Additionally, to underscore security on the login form, a line like “Protected by reCAPTCHA” or showing a small lock icon near the “Login” button (implying it’s secure) could reassure users. But since this is not a bank, usually just making sure we have HTTPS lock icon in browser and maybe trust text is enough.
+
+Seamless role accommodation: Sign-up messaging might subtly mention both roles, e.g., “Sign up to start buying and selling bet slips”. This tells users from the get-go they can do both without choosing a mode. Unlike some marketplaces where you choose “Sign up as buyer or seller”, Tipster’s approach is unified, which simplifies sign-up (one less decision to make).
+
+By focusing on simplicity, brevity, and clarity, the Login/Signup page supports the overall seamless experience – it gets users into the platform quickly, with minimal friction, while still establishing the necessary account security.
+
+Navigation System (Sidebar/Topbar)
+
+Purpose: The Navigation system is the consistent UI component that allows users to move around the Tipster platform easily. It must accommodate all major sections (for both buying and selling activities) and adapt to different screen sizes. A well-designed nav ensures that at any point, users can quickly find their way to key pages like Explore, Create, Dashboard, etc., usually in just one click.
+
+Layout & Components: Tipster likely uses a combination of a top bar and a sidebar (or a collapsible menu), to serve desktop and mobile in an optimal way:
+	•	Top Bar (Header): Visible on all pages at the top. It contains:
+	•	The Tipster logo on the left, which also functions as a “Home” link (probably taking the user to the Explore page or Dashboard).
+	•	Possibly the name of the current page in the middle (on mobile, apps often show the title of the current section in the header).
+	•	On the right side, quick-access icons: e.g. a bell icon for Notifications, a profile/avatar icon or username for account menu, and maybe a small wallet/balance indicator. For instance, showing a wallet icon with “$50” could let the user jump to Wallet or just inform them at a glance.
+	•	The top bar on mobile might also include a menu button (hamburger ☰) on the left if a sidebar is used, or bottom nav might replace the need for hamburger (discussed below).
+	•	Sidebar (Desktop): On a wider screen, a left sidebar can list all main sections with icons and labels. This could be a vertical menu that either expands or is always expanded (depending on how much space is needed). Sections to include:
+	•	Explore Slips (Marketplace home)
+	•	Create Slip
+	•	Leaderboard
+	•	Dashboard (or “My Profile”)
+	•	Notifications
+	•	Wallet
+	•	Settings (possibly under profile sub-menu instead of main menu)
+	•	(Logout could be under profile).
+The sidebar ensures everything is one click away, which aligns with intuitive navigation where users aren’t digging through sub-menus for core features. Each item is represented with a relevant icon (e.g. a list icon for Explore, a plus or edit icon for Create, a trophy for Leaderboard ￼, a dashboard/gauge icon for Dashboard, bell for notifications, wallet for wallet).
+The active page is highlighted (different background or an accent border). The design is minimalist: maybe just icons and a tooltip on hover if collapsed, or icons with text if there’s space.
+	•	Sidebar (Mobile): On mobile, a persistent sidebar isn’t feasible, so two patterns are possible:
+	•	Use a hamburger menu in the top bar that opens a side drawer with the same options. This is a common responsive approach. When opened, it might overlay or push the content, showing the nav items with icons + text that the user can tap.
+	•	Alternatively, use a bottom tab bar for the 4 or 5 primary sections. Many mobile apps use a bottom navigation for quick switching between major areas. For example: Home, Search/Explore, Create, Notifications, Profile. In Tipster’s case, perhaps: Home(Explore), Create, Leaderboard, and Profile (which could encompass dashboard/wallet via sub-screen). Bottom nav has the advantage of being always visible and one-tap, which suits an app experience. Given the requirement of seamless role switch, having both “Explore” and “Create” on bottom nav would emphasize both roles equally.
+It may be that Tipster’s web platform sticks to a more web-like approach (hamburger + drawer). But since mobile friendliness is key, either approach could be justified.
+	•	Profile Menu: Often, the profile or user avatar can be clicked to get a dropdown with Account, Dashboard, Settings, Logout. If using a sidebar on desktop, these could simply be additional items at bottom (like a small avatar icon and name, clicking it opens account sub-items). On mobile, that might be integrated into the hamburger menu or in a bottom nav “Profile” section that leads to profile/settings pages.
+	•	Notifications Access: If notifications aren’t their own page in nav, a bell icon might toggle a dropdown showing recent notifications (with “View all” linking to Notifications page). This saves a click for checking new alerts. On mobile, because space is limited, notifications might be one of the bottom nav icons or just inside the drawer.
+
+Main UI Elements:
+	•	Icons & Labels: Key to navigation clarity are intuitive icons. Tipster would use a consistent icon style (outline or solid) for all. Each icon likely has a text label either always visible (sidebar expanded or bottom nav) or as a tooltip (if collapsed sidebar). As recommended, the nav uses easily identifiable icons and logical labels to guide users effortlessly. E.g., a house or grid for Home/Explore, a pencil or plus for Create, a trophy for Leaderboard, a user or dashboard icon for Dashboard, gear for Settings.
+	•	Active State Indicator: Besides highlighting the current page’s icon, the nav might use an indicator line (a colored bar on the left of the icon in sidebar, or under the icon in bottom nav) to show active state. This visual cue helps orientation.
+	•	Responsive Behavior: On very small windows (or if user manually collapses), the sidebar might collapse to icons only (like a narrow strip with icons). There could be a toggle button to collapse/expand it on desktop.
+	•	Topbar elements: The logo in the topbar is an important navigation element (taking to main page). The notification icon might show a badge count (e.g., a red circle with number of new notifications) to draw attention. Similarly, if we show a balance, it updates real-time when funds change (like after a win or deposit).
+	•	Search (optional): If a search bar is included for finding slips or tipsters, it might be placed in the top bar for quick access. However, the Explore page itself might handle search. If the platform wants global search (for slips, users, sports), a small magnifying glass icon in nav or a search field in top bar could be present.
+
+UX Considerations: The nav is designed for consistency and speed. It appears in the same place on all pages, so users always know where to find it. On desktop, having a left sidebar means content area is to the right of it consistently (like how Stake’s site has left nav, center content, right slip). On mobile, the use of a bottom nav or hamburger ensures the content has as much screen space as possible when needed, but nav is still one tap away.
+
+Seamless buyer/seller role support: All relevant sections are visible; we do not hide “Create Slip” or “Analytics” behind a mode switch. This is important for fluid roles: a user might primarily come to buy, but seeing “Create” in the nav invites them to try selling as well (and vice versa). It’s about equal visibility. If there were a user mode toggle, it could complicate things, so Tipster avoids that by unified nav.
+
+We also ensure no redundant nav flows. For example, if “Dashboard” covers personal stuff, maybe “User Dashboard” directly has links to History, Analytics, etc., but we might not list History and Analytics separately in the main nav to avoid clutter. Those can be accessed via dashboard or profile menu. This keeps primary nav focused (likely 5-7 main items max).
+
+Mobile ease: If using bottom nav, that’s very thumb-accessible and modern. If hamburger, ensure the menu opens smoothly and covers the screen with clear options (maybe with slightly larger touch targets since it’s a list of text+icons). The user should be able to open menu and tap a section within one second.
+
+Transitions & feedback: Minor animations like a slide-out for the drawer, or a highlight ripple on icon tap, give polish. When switching pages, if content load might be slow, the nav remains to show context and maybe an active loading state can appear (like the active item blinking or a topbar progress bar) so user knows something is happening.
+
+The nav should also consider state awareness: if the user is not logged in, the nav likely only shows limited items (maybe just Login and maybe Explore in a read-only mode). After login, it shows all. Possibly, before login, the topbar might have “Log In” and “Sign Up” buttons instead of profile icon. Once logged in, those turn into profile and notifications. Handling these states cleanly is crucial (maybe two versions of the header).
+
+By implementing a clear, icon-guided navigation structure, Tipster’s nav ensures users (buyers or sellers) can quickly move between creating a bet slip, checking the leaderboard, or reviewing their stats with minimal clicks and without confusion. This consistent scaffolding around the content means even first-time users can learn the app’s structure quickly, as everything is logically placed and labeled. As a result, navigation ceases to be a barrier and instead becomes an unobtrusive facilitator of the user’s goals.
+
+Notifications Page
+
+Purpose: The Notifications page centralizes all alerts and updates for the user. This includes information like results of purchased slips, confirmation of refunds, when someone buys your slip, or general announcements. Having a dedicated page ensures users can catch up on anything they missed and manage/read their notifications easily, contributing to a smooth user experience where important events are communicated clearly.
+
+Layout: The page is typically a simple list of notification items, possibly grouped by date:
+	•	At the top, a title “Notifications” and perhaps an action like “Mark all as read” for convenience.
+	•	If notifications are categorized, there might be tabs or filters (e.g. All, Transactions, Bets, System). However, given a minimalist approach, a single chronological list might suffice, with maybe subtle labels or icons to denote type.
+	•	Each notification entry is usually one or two lines of text, possibly in a card or just separated by dividers. They should be sorted newest first.
+	•	Grouping by day: It can improve readability if notifications are numerous. For example, a small sub-header “Today”, “Yesterday”, “This Week” can break the list so users understand timeframe at a glance.
+	•	Unread vs Read: Unread notifications might be slightly highlighted (bold text or a colored dot on one side) to differentiate from read ones. Once the user views the page or specifically clicks them, they could mark as read (the highlighting is removed).
+	•	If a notification contains a call to action (like “Your withdrawal is ready, click to view”), then the whole item could be clickable or have a button inside.
+
+Main UI Elements:
+	•	Notification Item: Typically includes:
+	•	An icon or avatar: For example, a trophy icon if it’s about a leaderboard/milestone, a coin/refund icon for financial notifications, or the tipster’s avatar if someone you follow posted a new slip (if following is a feature).
+	•	The message text: concise and informative. Examples:
+	•	“✅ Your purchased slip ‘LA Lakers vs NY Knicks’ won! Creator paid, and you keep your winnings.”
+	•	“↩️ Slip ‘Premier League Parlay’ lost – your $5 refund has been issued.” (using an arrow or refund icon to symbolize money-back).
+	•	“💰 TipsterJane earned $10 from 10 sales of her slip ‘NFL Sunday’.” (if one’s own slip had a result, though the user would know that from other pages, a notification reinforces it).
+	•	“🎉 Congrats! You’ve made the Top 10 on the monthly leaderboard with a 75% win rate!” (gamification/achievement).
+	•	“🔔 TipsterJohn you follow just posted a new slip in NBA.” (if following).
+	•	“⚠️ Important: Update your payout info to withdraw your earnings.” (system reminders).
+	•	The timestamp: either “5 minutes ago” or a date/time format, usually in a lighter font after or below the message.
+	•	Possibly a context link: e.g. clicking the notification navigates to the relevant page (slip detail, leaderboard, wallet, etc.). The entire item could be clickable if it naturally maps to something (like result notifications open the slip detail, or a link “View slip” inline).
+	•	Mark as read/unread toggles: Perhaps each item has a small dot or a swipe action (on mobile) that can mark read/unread or delete. Some designs allow dismissing notifications, but often they’re kept for record until maybe they expire.
+	•	Empty State: If there are no notifications yet (e.g., new user or after clearing), show a friendly message like “No notifications yet. Your updates will appear here.” Possibly an illustration of an inbox or bell to make it visually appealing. And maybe a tip: “Create or purchase slips to get updates on their outcomes.”
+
+UX Principles: Notifications are meant to inform without being irritating:
+	•	Relevance & Clarity: Each notification’s text is straightforward about what happened, using clear terms (win, lose, refund, earned, etc.). They often mirror messages the user would expect – for example, explicitly saying a refund was issued on a loss, confirming that promise. This reinforcement builds trust by showing the platform did what was promised.
+	•	Timeliness: While the actual real-time push is beyond UI description, the page itself should reflect updates as soon as they’re available (maybe with a refresh or auto-update). A user might keep this page open, so possibly using live updates (WebSocket or periodic refresh) to show new notifs would be ideal. The design can handle that by maybe inserting a new item at top with a brief highlight flash.
+	•	Non-intrusiveness: We separate notifications page from the main interface so that the user chooses when to view them (apart from maybe a small icon badge). This page collects them to reduce cognitive load elsewhere.
+	•	Consistency: The style of messages should be consistent in tone and structure, so users quickly parse them. For example, perhaps all bet result notifications start with an emoji or icon followed by the slip name italicized, then the outcome.
+	•	Manageability: If the user has many notifications, features like “mark all as read” help reduce the clutter. We might also allow deletion of notifications (though sometimes it’s not needed if they auto-expire after some time or if read is enough). A clean-up function ensures the user can control the list.
+	•	Visual hierarchy: Unread items possibly appear at top or are highlighted until interacted with, ensuring important new info isn’t missed. Using bold text for unread makes them stand out at first glance.
+	•	Mobile design: On a small screen, each notification might be a card that can be tapped. We might allow swipe left/right to quickly mark read or delete (a common mobile pattern for notifications or emails). This makes managing them quick. The text on mobile should probably be limited to 2-3 lines for each to avoid massive paragraphs – brevity is key, or else truncated with ability to expand if necessary (though ideally not needed if written concisely).
+	•	Contextual navigation: If a notification is about a slip result, tapping it should bring the user to that slip’s detail, where they might see the result with more detail (like which leg lost). If it’s about a payout, maybe it goes to wallet. This reduces the effort for the user to follow up on a notification – one tap and they’re at the relevant info (ensuring a seamless flow from being notified to taking any action needed).
+	•	Feedback: Once a notification is clicked (marked read), its style changes (e.g., loses bold or the colored dot disappears). If the user returns to the page later, they can still see it (in case they need to recall what happened), but it’s visually known as already seen. This feedback is subtle but important for user orientation.
+
+By designing the Notifications page in an organized, easy-to-scan manner, Tipster ensures users remain informed about the outcomes and activities that matter to them, without feeling overwhelmed. The notifications complement other pages: for example, a user might see a notification of a win, then go to their wallet and see the corresponding refund or earning. This redundancy is intentional – key information is delivered proactively via notifications, and can be verified in the history sections, giving users multiple touchpoints to build confidence that the system is working as expected.
+
+Settings Page
+
+Purpose: The Settings page allows users to configure their account preferences and personal information. It’s essentially the control center for anything the user might want to adjust after initial setup – profile details, security settings, notification preferences, etc. This page ensures that users have full control and personalization of their Tipster experience, which enhances comfort and trust.
+
+Layout: Settings are usually divided into sections, each dealing with a specific category of settings. A common pattern is either a vertical list of settings categories (as submenus or simply as headings on one long page) or a tabbed interface. Given a minimalist and likely mobile-friendly approach, a single scrollable page with clear section headers can work:
+	•	Profile Information: Section where the user can update their public-facing details:
+	•	Username (handle) – possibly editable if we allow changes.
+	•	Email – may or may not be editable (if used for login, might allow change with verification).
+	•	Perhaps real name if collected, or location, but those aren’t mentioned specifically. Could skip if not needed.
+	•	Profile picture upload – if avatars are used in leaderboard or profile, allow uploading/changing the avatar here.
+	•	Security:
+	•	Change Password – clicking this might expand a mini-form for current password and new password.
+	•	Two-Factor Authentication (2FA) – a toggle or button to set up 2FA, e.g. via SMS or authenticator app. Not explicitly mentioned, but security best practices might include it for a betting-related account.
+	•	Devices or Sessions – maybe not needed unless extra security, but could list logged-in devices with option to log out all.
+	•	Notifications Preferences: A list of toggles to opt in/out of certain notifications:
+	•	e.g. “Notify me when a slip I bought wins or loses”, “Notify me when someone buys my slip”, “Weekly summary emails”, “Leaderboard rank changes”, etc. Users might appreciate control especially for email or push notifications. Each item could be a toggle switch. This section ensures the user isn’t overwhelmed with notifications they consider spammy, aligning with good UX that respects user’s communication preferences.
+	•	Privacy Options: If relevant, toggles like “Show my profile on leaderboards” or “Allow others to follow me”. If someone wants anonymity, they might turn off appearing on public rankings or hide certain stats. This depends on platform policy; if not provided, skip. But given some might want alias, note Tipr allowed pseudonyms. So possibly controlling what info is visible publicly (like hiding earnings or something) could be here.
+	•	Linked Accounts: If the platform supports social login or linking to external accounts (Google, Facebook), show which are connected and allow linking/unlinking.
+	•	Payment Settings: Though wallet covers immediate funds, settings might include stored payment methods for deposit or a default payout method. For example, *“Default Payout Method: Bank ***7890 (Change)”. Clicking change could take to Wallet or allow editing details. Alternatively, those are managed only in wallet page; to avoid duplication, perhaps in settings we just link to “Manage Payment Methods in Wallet”.
+	•	Responsible Gaming (if applicable): In some betting contexts, settings might include options like self-exclusion or deposit limits (responsible gambling features). Not asked, but worth noting as a design element for completeness: e.g., “Set monthly purchase limit” or “Self-exclude from buying slips for X period” to promote healthy use.
+	•	Miscellaneous:
+	•	Theme toggle (light/dark mode) if the app supports multiple themes, a nice-to-have.
+	•	Language selection if multi-lingual support (likely not needed initially).
+	•	Account actions: e.g. “Delete Account” or “Deactivate Account” – if provided, usually at bottom in a danger zone with a confirm dialogue to prevent accidents.
+	•	Support: Possibly a link or info on how to contact support or view FAQs, though that might be separate in a help section or footer. Could be included as a row like “📩 Contact Support” linking to a support form or email.
+
+Main UI Elements:
+	•	Form Inputs: Text fields for profile info, carefully labeled. For example, clicking the username field might allow editing with a “Save” button next to it or at page bottom. Alternatively, an edit icon by each field to change in-place.
+	•	Toggle switches: For boolean settings like notifications preferences or privacy options, modern toggle switches (sliding buttons) make it clear and mobile-friendly.
+	•	Buttons: Save/Submit buttons if using a single form for multiple settings. However, it’s often nicer UX to save each section independently (auto-save toggles on change, or have a save button per section) to avoid one giant “Save” at bottom. For instance, changing password might have its own mini-form with a “Change Password” submit, whereas toggles can auto-apply immediately on toggle (and perhaps show a tiny “Saved” confirmation).
+	•	Confirmation dialogs: For critical changes, like changing email (which might require re-verification) or deleting account, a confirmation modal will appear. These are standard “Are you sure? type your password to confirm deletion” flows.
+	•	Feedback indicators: After saving changes, some confirmation (either a small toast “Profile updated successfully” or inline tick marks) should reassure the user their changes took effect.
+
+UX Considerations:
+	•	Clarity and Organization: The settings are logically grouped and labeled with clear headings (Profile, Security, Notifications, etc.), so users can scan and find what they want without reading everything. Nothing feels hidden – part of good UX is making the user feel in control by easily finding the setting to change.
+	•	Simplicity: Only include settings that make sense for Tipster’s context; do not overload with every possible setting. A minimalist approach might leave out things until needed. For example, if no one requested language switching or themes, we might omit them to avoid confusion.
+	•	Safety: In settings related to money or identity, reassure the user. For example, if they change their email or password, send a notification or show a message that it was updated (and maybe an email alert in real life for security). Also, we might remind them in UI like “Your email is used for login and important updates” so they understand the impact of change.
+	•	Responsive design: On mobile, each section might collapse into accordions to avoid a very long scroll. Tapping a section header expands its content. This is a common mobile pattern for settings. On desktop, everything can be visible or each section clearly separated.
+	•	No accidental saves: Wherever possible, avoid risky defaults. For instance, don’t have a “Delete account” easily clickable without an extra step, maybe style it as a link in red text rather than a big button to avoid accidental taps. Use confirm pop-ups liberally for destructive actions, as recommended.
+	•	User guidance: Some fields might need explanation – like if username must be unique or limited in characters, show that info. If password requirements exist, list them (e.g., “8+ characters, including a number or symbol”). This prevents frustration from trial and error.
+	•	Consistency: The visual style should be consistent with other form elements in Tipster (buttons, font, etc.). Also, if there’s a profile view somewhere (like clicking on a username on leaderboard might show a public profile page), the info here corresponds to what’s seen there. For example, if “bio” or other info were part of profile, allow editing here.
+	•	Fluid roles consideration: Not much to toggle for roles since they’re unified, but possibly a user who doesn’t want to be seen as tipster could stop showing on leaderboard as noted – that caters to someone who only wants to buy and stay low-profile. This is optional but shows consideration of roles.
+
+The settings page, albeit not used daily, is crucial for user confidence in the platform: it shows that they can adjust things to their liking, fix mistakes (like change a username if they regret it), and maintain their account’s security. By making it user-friendly and logically laid out, Tipster’s settings page upholds the platform’s commitment to good UX and a user-centric design.
+
+⸻
+
+Conclusion: Across all these pages – from the public-facing landing page to the in-depth analytics – Tipster’s design focuses on minimalist aesthetics, responsive layouts, and intuitive controls. Every page accommodates the dual nature of the user (buyer and seller) without friction, using consistent navigation and clear CTAs to let users fluidly switch contexts. Visual clarity is maintained with clean typography, ample whitespace, and contextual icons/images, making the experience feel modern and professional. Subtle transitions (like modals for confirmations, slide-out panels on mobile, and hover highlights) enhance the feel without overwhelming. The end result is a cohesive platform where users can seamlessly explore, engage, and excel – whether they are hunting for the next great bet or crafting one themselves – with confidence and ease.
+
+Sources: The design decisions were informed by best practices in sportsbook UX (prioritizing speed and clarity), marketplace UI trends (minimalism and intuitive navigation), and the unique refund-based model of tip marketplaces like TIPR (ensuring users “never pay for a losing tip”, fostering a win-win environment). These principles guided the creation of an interface that is both engaging and user-friendly, encouraging trust and active use of the Tipster platform.
