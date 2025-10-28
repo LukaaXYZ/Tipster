@@ -73,13 +73,15 @@ export default function Landing() {
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
-            <Link href="/leaderboard">
+            <Link href="/create">
               <Button
                 size="lg"
                 variant="outline"
                 className="text-lg px-8 bg-background/10 backdrop-blur border-white/30 text-white hover:bg-background/20"
-                data-testid="button-view-leaderboard"
-              >Start selling</Button>
+                data-testid="button-create-slip"
+              >
+                Create Bet Slip
+              </Button>
             </Link>
           </div>
           
