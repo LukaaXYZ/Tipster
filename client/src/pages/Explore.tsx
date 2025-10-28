@@ -7,9 +7,11 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Flame, Trophy, TrendingUp, Star } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight } from "lucide-react";
 import { Link } from "wouter";
 import { ScatterChart, Scatter, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from "recharts";
+import SportIcon from "@/components/SportIcon";
 
 const trendingSlips: BetSlip[] = [
   {
@@ -82,6 +84,41 @@ const trendingSlips: BetSlip[] = [
       { event: "Tampa Bay Lightning vs Florida Panthers", league: "NHL" },
     ],
   },
+  {
+    id: "t5",
+    title: "NBA Triple Header",
+    sports: ["basketball"],
+    odds: 8.2,
+    price: 18,
+    potentialPayout: 147,
+    creator: { username: "HoopsExpert", winRate: 73, rating: 4.9 },
+    legsCount: 3,
+    isTrending: true,
+    salesCount: 31,
+    matchups: [
+      { event: "Milwaukee Bucks vs Brooklyn Nets", league: "NBA" },
+      { event: "Dallas Mavericks vs LA Clippers", league: "NBA" },
+      { event: "Miami Heat vs Philadelphia 76ers", league: "NBA" },
+    ],
+  },
+  {
+    id: "t6",
+    title: "College Football Parlay",
+    sports: ["football"],
+    odds: 9.5,
+    price: 16,
+    potentialPayout: 152,
+    creator: { username: "CollegePro", winRate: 69, rating: 4.7 },
+    legsCount: 4,
+    isTrending: true,
+    salesCount: 19,
+    matchups: [
+      { event: "Alabama vs Georgia", league: "NCAA" },
+      { event: "Ohio State vs Michigan", league: "NCAA" },
+      { event: "USC vs Notre Dame", league: "NCAA" },
+      { event: "Texas vs Oklahoma", league: "NCAA" },
+    ],
+  },
 ];
 
 const leaderboardData = [
@@ -151,7 +188,77 @@ const leaderboardData = [
   },
 ];
 
+function CompactSlipCard({ slip }: { slip: BetSlip }) {
+  return (
+    <Card 
+      className="hover-elevate border-orange-500/50 h-full"
+      data-testid={`card-slip-${slip.id}`}
+    >
+      <CardContent className="p-4 space-y-3">
+        <div className="flex items-start justify-between gap-2">
+          <div className="flex gap-1">
+            {slip.sports.slice(0, 2).map((sport, idx) => (
+              <SportIcon key={idx} sport={sport} size="sm" />
+            ))}
+            {slip.sports.length > 2 && (
+              <Badge variant="secondary" className="text-xs px-1.5">
+                +{slip.sports.length - 2}
+              </Badge>
+            )}
+          </div>
+          <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white gap-1 shrink-0">
+            <Flame className="h-3 w-3" />
+            Hot
+          </Badge>
+        </div>
+
+        <h3 className="font-semibold text-sm leading-tight line-clamp-2" data-testid={`text-slip-title-${slip.id}`}>
+          {slip.title}
+        </h3>
+
+        <div className="flex items-center gap-3">
+          <div>
+            <p className="text-xs text-muted-foreground">Odds</p>
+            <p className="text-lg font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
+              {slip.odds}x
+            </p>
+          </div>
+          <div>
+            <p className="text-xs text-muted-foreground">Price</p>
+            <p className="text-lg font-bold" data-testid={`text-price-${slip.id}`}>
+              ${slip.price}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2">
+          <Avatar className="h-6 w-6">
+            <AvatarFallback className="text-xs bg-primary text-primary-foreground">
+              {slip.creator.username.slice(0, 2).toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-medium truncate" data-testid={`text-creator-${slip.id}`}>
+              {slip.creator.username}
+            </p>
+            <p className="text-xs text-muted-foreground">{slip.creator.winRate}% win</p>
+          </div>
+        </div>
+
+        {slip.salesCount !== undefined && (
+          <div className="flex items-center gap-1 text-xs text-orange-600 font-medium">
+            <Flame className="h-3 w-3" />
+            <span>{slip.salesCount} sold</span>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
 export default function Explore() {
+  const [selectedSlip, setSelectedSlip] = useState<BetSlip | null>(null);
+
   const getRankColor = (rank: number) => {
     switch (rank) {
       case 1: return "from-yellow-400 to-yellow-600";
@@ -207,9 +314,128 @@ export default function Explore() {
               </div>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
               {trendingSlips.map((slip) => (
-                <BetSlipCard key={slip.id} slip={slip} variant="trending" />
+                <Dialog key={slip.id}>
+                  <DialogTrigger asChild>
+                    <button 
+                      className="text-left w-full"
+                      data-testid={`button-open-slip-${slip.id}`}
+                    >
+                      <CompactSlipCard slip={slip} />
+                    </button>
+                  </DialogTrigger>
+                  <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-slip-detail">
+                    <DialogHeader>
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1">
+                          <DialogTitle className="text-2xl mb-2">{slip.title}</DialogTitle>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            {slip.sports.map((sport, idx) => (
+                              <SportIcon key={idx} sport={sport} size="sm" />
+                            ))}
+                            <Badge variant="default" className="bg-orange-500 text-white gap-1">
+                              <Flame className="h-3 w-3" />
+                              Trending
+                            </Badge>
+                            <Badge variant="secondary">
+                              {slip.legsCount}-leg parlay
+                            </Badge>
+                          </div>
+                        </div>
+                      </div>
+                    </DialogHeader>
+
+                    <div className="space-y-6 pt-4">
+                      {/* Matchups */}
+                      {slip.matchups && slip.matchups.length > 0 && (
+                        <div className="space-y-3">
+                          <div className="flex items-center justify-between">
+                            <h3 className="font-semibold text-lg">Matchups</h3>
+                            <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                              <Lock className="h-4 w-4" />
+                              <span>Bets hidden until purchase</span>
+                            </div>
+                          </div>
+                          <div className="space-y-2">
+                            {slip.matchups.map((matchup, idx) => (
+                              <div key={idx} className="bg-muted/50 rounded-lg p-3">
+                                <div className="flex items-center justify-between gap-2">
+                                  <span className="font-medium">{matchup.event}</span>
+                                  {matchup.league && (
+                                    <Badge variant="outline" className="shrink-0">
+                                      {matchup.league}
+                                    </Badge>
+                                  )}
+                                </div>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Stats Grid */}
+                      <div className="grid grid-cols-3 gap-4">
+                        <div className="text-center p-4 bg-muted/30 rounded-lg">
+                          <p className="text-sm text-muted-foreground mb-1">Combined Odds</p>
+                          <p className="text-3xl font-bold text-primary">{slip.odds}x</p>
+                        </div>
+                        <div className="text-center p-4 bg-muted/30 rounded-lg">
+                          <p className="text-sm text-muted-foreground mb-1">Price</p>
+                          <p className="text-3xl font-bold">${slip.price}</p>
+                        </div>
+                        <div className="text-center p-4 bg-muted/30 rounded-lg">
+                          <p className="text-sm text-muted-foreground mb-1">Potential Win</p>
+                          <p className="text-3xl font-bold text-green-600">${slip.potentialPayout}</p>
+                        </div>
+                      </div>
+
+                      {/* Creator Info */}
+                      <div className="flex items-center gap-4 p-4 bg-muted/30 rounded-lg">
+                        <Avatar className="h-16 w-16">
+                          <AvatarFallback className="text-xl bg-primary text-primary-foreground">
+                            {slip.creator.username.slice(0, 2).toUpperCase()}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1">
+                          <p className="font-semibold text-lg mb-1">{slip.creator.username}</p>
+                          <div className="flex items-center gap-3 text-sm">
+                            <div className="flex items-center gap-1">
+                              <Star className="h-4 w-4 fill-yellow-500 text-yellow-500" />
+                              <span>{slip.creator.rating}</span>
+                            </div>
+                            <span className="text-muted-foreground">•</span>
+                            <span className="text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
+                          </div>
+                        </div>
+                        <Link href={`/profile/${slip.creator.username}`}>
+                          <Button variant="outline" size="sm">View Profile</Button>
+                        </Link>
+                      </div>
+
+                      {/* Sales Info */}
+                      {slip.salesCount !== undefined && (
+                        <div className="flex items-center justify-center gap-2 text-orange-600 font-medium p-3 bg-orange-50 dark:bg-orange-950/20 rounded-lg">
+                          <Flame className="h-5 w-5" />
+                          <span>{slip.salesCount} people purchased this slip today</span>
+                        </div>
+                      )}
+
+                      {/* Purchase Button */}
+                      <div className="space-y-2">
+                        <Link href={`/slip/${slip.id}`}>
+                          <Button className="w-full" size="lg" data-testid="button-purchase-dialog">
+                            Purchase for ${slip.price}
+                            <ArrowRight className="ml-2 h-5 w-5" />
+                          </Button>
+                        </Link>
+                        <p className="text-xs text-center text-muted-foreground">
+                          Only pay if all bets win
+                        </p>
+                      </div>
+                    </div>
+                  </DialogContent>
+                </Dialog>
               ))}
             </div>
           </div>

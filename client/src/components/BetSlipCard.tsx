@@ -33,15 +33,87 @@ export interface BetSlip {
 
 interface BetSlipCardProps {
   slip: BetSlip;
-  variant?: "default" | "trending";
+  variant?: "default" | "trending" | "compact";
+  onClick?: () => void;
 }
 
-export default function BetSlipCard({ slip, variant = "default" }: BetSlipCardProps) {
+export default function BetSlipCard({ slip, variant = "default", onClick }: BetSlipCardProps) {
   const [showAllMatchups, setShowAllMatchups] = useState(false);
   const isTrending = variant === "trending" || slip.isTrending;
+  const isCompact = variant === "compact";
   const matchups = slip.matchups || [];
   const displayMatchups = showAllMatchups ? matchups : matchups.slice(0, 3);
   const hasMoreMatchups = matchups.length > 3;
+
+  // Compact variant for trending section
+  if (isCompact) {
+    return (
+      <Card 
+        className="hover-elevate cursor-pointer border-orange-500/50"
+        onClick={onClick}
+        data-testid={`card-slip-${slip.id}`}
+      >
+        <CardContent className="p-4 space-y-3">
+          <div className="flex items-start justify-between gap-2">
+            <div className="flex gap-1">
+              {slip.sports.slice(0, 2).map((sport, idx) => (
+                <SportIcon key={idx} sport={sport} size="sm" />
+              ))}
+              {slip.sports.length > 2 && (
+                <Badge variant="secondary" className="text-xs px-1.5">
+                  +{slip.sports.length - 2}
+                </Badge>
+              )}
+            </div>
+            <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white gap-1 shrink-0">
+              <Flame className="h-3 w-3" />
+              Hot
+            </Badge>
+          </div>
+
+          <h3 className="font-semibold text-sm leading-tight line-clamp-2" data-testid={`text-slip-title-${slip.id}`}>
+            {slip.title}
+          </h3>
+
+          <div className="flex items-center gap-3">
+            <div>
+              <p className="text-xs text-muted-foreground">Odds</p>
+              <p className="text-lg font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
+                {slip.odds}x
+              </p>
+            </div>
+            <div>
+              <p className="text-xs text-muted-foreground">Price</p>
+              <p className="text-lg font-bold" data-testid={`text-price-${slip.id}`}>
+                ${slip.price}
+              </p>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <Avatar className="h-6 w-6">
+              <AvatarFallback className="text-xs bg-primary text-primary-foreground">
+                {slip.creator.username.slice(0, 2).toUpperCase()}
+              </AvatarFallback>
+            </Avatar>
+            <div className="flex-1 min-w-0">
+              <p className="text-xs font-medium truncate" data-testid={`text-creator-${slip.id}`}>
+                {slip.creator.username}
+              </p>
+              <p className="text-xs text-muted-foreground">{slip.creator.winRate}% win</p>
+            </div>
+          </div>
+
+          {slip.salesCount !== undefined && (
+            <div className="flex items-center gap-1 text-xs text-orange-600 font-medium">
+              <Flame className="h-3 w-3" />
+              <span>{slip.salesCount} sold</span>
+            </div>
+          )}
+        </CardContent>
+      </Card>
+    );
+  }
 
   return (
     <Card 
