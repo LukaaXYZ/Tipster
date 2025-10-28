@@ -16,8 +16,8 @@ import Wallet from "@/pages/Wallet";
 function Router() {
   return (
     <Switch>
-      <Route path="/" component={Explore} />
-      <Route path="/about" component={Landing} />
+      <Route path="/" component={Landing} />
+      <Route path="/explore" component={Explore} />
       <Route path="/slip/:id" component={SlipDetail} />
       <Route path="/create" component={CreateSlip} />
       <Route path="/dashboard" component={Dashboard} />

@@ -8,8 +8,8 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { path: "/", label: "Explore" },
-    { path: "/about", label: "About" },
+    { path: "/", label: "Home" },
+    { path: "/explore", label: "Explore" },
     { path: "/create", label: "Create Slip" },
     { path: "/leaderboard", label: "Leaderboard" },
     { path: "/dashboard", label: "Dashboard" },
