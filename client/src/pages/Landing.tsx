@@ -46,7 +46,6 @@ export default function Landing() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      
       <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center"
@@ -80,9 +79,7 @@ export default function Landing() {
                 variant="outline"
                 className="text-lg px-8 bg-background/10 backdrop-blur border-white/30 text-white hover:bg-background/20"
                 data-testid="button-view-leaderboard"
-              >
-                View Leaderboard
-              </Button>
+              >Start selling</Button>
             </Link>
           </div>
           
@@ -102,7 +99,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
@@ -127,7 +123,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       <section className="py-20 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
@@ -152,7 +147,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
@@ -199,7 +193,6 @@ export default function Landing() {
           </div>
         </div>
       </section>
-
       <section className="py-20 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
@@ -216,7 +209,6 @@ export default function Landing() {
           </Link>
         </div>
       </section>
-
       <Footer />
     </div>
   );
