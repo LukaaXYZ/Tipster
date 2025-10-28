@@ -184,6 +184,70 @@ const leaderboardData = [
     totalSlips: 156, 
     profit: 4890
   },
+  { 
+    rank: 9, 
+    username: "WinStreak", 
+    winRate: 66, 
+    avgOdds: 4.5,
+    totalSlips: 142, 
+    profit: 4320
+  },
+  { 
+    rank: 10, 
+    username: "BetBoss", 
+    winRate: 70, 
+    avgOdds: 5.8,
+    totalSlips: 178, 
+    profit: 4150
+  },
+  { 
+    rank: 11, 
+    username: "OddsKing", 
+    winRate: 63, 
+    avgOdds: 6.2,
+    totalSlips: 134, 
+    profit: 3890
+  },
+  { 
+    rank: 12, 
+    username: "SmartBets", 
+    winRate: 67, 
+    avgOdds: 4.9,
+    totalSlips: 165, 
+    profit: 3740
+  },
+  { 
+    rank: 13, 
+    username: "ParleyPro", 
+    winRate: 64, 
+    avgOdds: 5.6,
+    totalSlips: 147, 
+    profit: 3520
+  },
+  { 
+    rank: 14, 
+    username: "ChampTips", 
+    winRate: 69, 
+    avgOdds: 4.3,
+    totalSlips: 129, 
+    profit: 3390
+  },
+  { 
+    rank: 15, 
+    username: "GoldenPick", 
+    winRate: 62, 
+    avgOdds: 5.4,
+    totalSlips: 156, 
+    profit: 3210
+  },
+  { 
+    rank: 16, 
+    username: "AceTipper", 
+    winRate: 65, 
+    avgOdds: 4.7,
+    totalSlips: 138, 
+    profit: 3050
+  },
 ];
 
 function CompactSlipCard({ slip }: { slip: BetSlip }) {
@@ -266,6 +330,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
 
 export default function Explore() {
   const [selectedSlip, setSelectedSlip] = useState<BetSlip | null>(null);
+  const [showAllLeaders, setShowAllLeaders] = useState(false);
 
   const getRankColor = (rank: number) => {
     switch (rank) {
@@ -275,6 +340,8 @@ export default function Explore() {
       default: return "from-primary/20 to-primary/40";
     }
   };
+
+  const displayedLeaders = showAllLeaders ? leaderboardData : leaderboardData.slice(0, 8);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -449,7 +516,7 @@ export default function Explore() {
 
             {/* Uniform Grid - All Users */}
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
-              {leaderboardData.map((tipster) => (
+              {displayedLeaders.map((tipster) => (
                 <Link key={tipster.rank} href={`/profile/${tipster.username}`}>
                   <Card className="hover-elevate h-full cursor-pointer">
                     <CardContent className="p-3">
@@ -487,12 +554,15 @@ export default function Explore() {
             </div>
 
             <div className="text-center mt-8">
-              <Link href="/leaderboard">
-                <Button variant="outline" size="lg" data-testid="button-view-full-leaderboard">
-                  View Full Leaderboard
-                  <TrendingUp className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
+              <Button 
+                variant="outline" 
+                size="lg" 
+                onClick={() => setShowAllLeaders(!showAllLeaders)}
+                data-testid="button-view-full-leaderboard"
+              >
+                {showAllLeaders ? "Show Less" : "View Full Leaderboard"}
+                <TrendingUp className="ml-2 h-4 w-4" />
+              </Button>
             </div>
           </div>
         </section>
