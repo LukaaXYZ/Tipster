@@ -249,6 +249,16 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
             <span>{slip.salesCount} sold</span>
           </div>
         )}
+
+        <Link href={`/slip/${slip.id}`} onClick={(e) => e.stopPropagation()}>
+          <Button 
+            size="sm" 
+            className="w-full text-xs h-7" 
+            data-testid={`button-buy-${slip.id}`}
+          >
+            Buy ${slip.price}
+          </Button>
+        </Link>
       </CardContent>
     </Card>
   );
