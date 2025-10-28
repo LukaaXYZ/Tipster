@@ -192,8 +192,8 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
       className="hover-elevate border-orange-500/50 h-full"
       data-testid={`card-slip-${slip.id}`}
     >
-      <CardContent className="p-4 space-y-3">
-        <div className="flex items-start justify-between gap-2">
+      <CardContent className="p-3 space-y-2">
+        <div className="flex items-start justify-between gap-1.5">
           <div className="flex gap-1">
             {slip.sports.slice(0, 2).map((sport, idx) => (
               <SportIcon key={idx} sport={sport} size="sm" />
@@ -204,33 +204,33 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
               </Badge>
             )}
           </div>
-          <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white gap-1 shrink-0">
-            <Flame className="h-3 w-3" />
+          <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white gap-1 shrink-0 text-xs">
+            <Flame className="h-2.5 w-2.5" />
             Hot
           </Badge>
         </div>
 
-        <h3 className="font-semibold text-sm leading-tight line-clamp-2" data-testid={`text-slip-title-${slip.id}`}>
+        <h3 className="font-semibold text-xs leading-tight line-clamp-2" data-testid={`text-slip-title-${slip.id}`}>
           {slip.title}
         </h3>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <div>
             <p className="text-xs text-muted-foreground">Odds</p>
-            <p className="text-lg font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
+            <p className="text-sm font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
               {slip.odds}x
             </p>
           </div>
           <div>
             <p className="text-xs text-muted-foreground">Price</p>
-            <p className="text-lg font-bold" data-testid={`text-price-${slip.id}`}>
+            <p className="text-sm font-bold" data-testid={`text-price-${slip.id}`}>
               ${slip.price}
             </p>
           </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Avatar className="h-6 w-6">
+        <div className="flex items-center gap-1.5">
+          <Avatar className="h-5 w-5">
             <AvatarFallback className="text-xs bg-primary text-primary-foreground">
               {slip.creator.username.slice(0, 2).toUpperCase()}
             </AvatarFallback>
@@ -245,7 +245,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
 
         {slip.salesCount !== undefined && (
           <div className="flex items-center gap-1 text-xs text-orange-600 font-medium">
-            <Flame className="h-3 w-3" />
+            <Flame className="h-2.5 w-2.5" />
             <span>{slip.salesCount} sold</span>
           </div>
         )}
@@ -286,7 +286,7 @@ export default function Explore() {
               </div>
             </div>
             
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
               {trendingSlips.map((slip) => (
                 <Dialog key={slip.id}>
                   <DialogTrigger asChild>
@@ -409,6 +409,15 @@ export default function Explore() {
                   </DialogContent>
                 </Dialog>
               ))}
+            </div>
+
+            <div className="text-center mt-6">
+              <Link href="/marketplace">
+                <Button variant="outline" size="lg" data-testid="button-see-more-slips">
+                  See More Hot Slips
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
+              </Link>
             </div>
           </div>
         </section>
