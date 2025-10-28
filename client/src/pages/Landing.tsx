@@ -70,7 +70,7 @@ export default function Landing() {
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <Link href="/explore">
               <Button size="lg" className="text-lg px-8" data-testid="button-get-started">
-                Get Started
+                Marketplace
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Button>
             </Link>
