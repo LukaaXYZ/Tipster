@@ -117,6 +117,109 @@ const trendingSlips: BetSlip[] = [
       { event: "Texas vs Oklahoma", league: "NCAA" },
     ],
   },
+  {
+    id: "t7",
+    title: "MLB Power Picks",
+    sports: ["baseball"],
+    odds: 6.3,
+    price: 14,
+    potentialPayout: 88,
+    creator: { username: "BaseballKing", winRate: 71, rating: 4.8 },
+    legsCount: 3,
+    isTrending: true,
+    salesCount: 17,
+    matchups: [
+      { event: "Yankees vs Red Sox", league: "MLB" },
+      { event: "Dodgers vs Giants", league: "MLB" },
+      { event: "Astros vs Rangers", league: "MLB" },
+    ],
+  },
+  {
+    id: "t8",
+    title: "Tennis Grand Slam Picks",
+    sports: ["tennis"],
+    odds: 4.8,
+    price: 11,
+    potentialPayout: 52,
+    creator: { username: "TennisAce", winRate: 74, rating: 4.9 },
+    legsCount: 2,
+    isTrending: true,
+    salesCount: 15,
+    matchups: [
+      { event: "Djokovic vs Alcaraz", league: "ATP" },
+      { event: "Swiatek vs Sabalenka", league: "WTA" },
+    ],
+  },
+  {
+    id: "t9",
+    title: "NHL Weekend Special",
+    sports: ["hockey"],
+    odds: 7.1,
+    price: 13,
+    potentialPayout: 92,
+    creator: { username: "HockeyPro", winRate: 67, rating: 4.7 },
+    legsCount: 3,
+    isTrending: true,
+    salesCount: 14,
+    matchups: [
+      { event: "Avalanche vs Kraken", league: "NHL" },
+      { event: "Devils vs Islanders", league: "NHL" },
+      { event: "Stars vs Wild", league: "NHL" },
+    ],
+  },
+  {
+    id: "t10",
+    title: "European Soccer Combo",
+    sports: ["soccer"],
+    odds: 8.9,
+    price: 17,
+    potentialPayout: 151,
+    creator: { username: "FootballWiz", winRate: 70, rating: 4.8 },
+    legsCount: 4,
+    isTrending: true,
+    salesCount: 21,
+    matchups: [
+      { event: "Bayern Munich vs Dortmund", league: "Bundesliga" },
+      { event: "Juventus vs AC Milan", league: "Serie A" },
+      { event: "PSG vs Marseille", league: "Ligue 1" },
+      { event: "Barcelona vs Atletico Madrid", league: "La Liga" },
+    ],
+  },
+  {
+    id: "t11",
+    title: "NBA Monday Night Special",
+    sports: ["basketball"],
+    odds: 5.5,
+    price: 12,
+    potentialPayout: 66,
+    creator: { username: "BballGuru", winRate: 72, rating: 4.9 },
+    legsCount: 3,
+    isTrending: true,
+    salesCount: 18,
+    matchups: [
+      { event: "Warriors vs Suns", league: "NBA" },
+      { event: "Nuggets vs Lakers", league: "NBA" },
+      { event: "Celtics vs Heat", league: "NBA" },
+    ],
+  },
+  {
+    id: "t12",
+    title: "NFL Sunday Picks",
+    sports: ["football"],
+    odds: 6.9,
+    price: 15,
+    potentialPayout: 103,
+    creator: { username: "NFLInsider", winRate: 69, rating: 4.7 },
+    legsCount: 4,
+    isTrending: true,
+    salesCount: 16,
+    matchups: [
+      { event: "Cowboys vs Eagles", league: "NFL" },
+      { event: "49ers vs Seahawks", league: "NFL" },
+      { event: "Bills vs Dolphins", league: "NFL" },
+      { event: "Packers vs Vikings", league: "NFL" },
+    ],
+  },
 ];
 
 const leaderboardData = [
@@ -331,6 +434,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
 export default function Explore() {
   const [selectedSlip, setSelectedSlip] = useState<BetSlip | null>(null);
   const [showAllLeaders, setShowAllLeaders] = useState(false);
+  const [showAllSlips, setShowAllSlips] = useState(false);
 
   const getRankColor = (rank: number) => {
     switch (rank) {
@@ -342,6 +446,7 @@ export default function Explore() {
   };
 
   const displayedLeaders = showAllLeaders ? leaderboardData : leaderboardData.slice(0, 8);
+  const displayedSlips = showAllSlips ? trendingSlips : trendingSlips.slice(0, 6);
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -364,7 +469,7 @@ export default function Explore() {
             </div>
             
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-              {trendingSlips.map((slip) => (
+              {displayedSlips.map((slip) => (
                 <Dialog key={slip.id}>
                   <DialogTrigger asChild>
                     <button 
@@ -489,12 +594,15 @@ export default function Explore() {
             </div>
 
             <div className="text-center mt-6">
-              <Link href="/marketplace">
-                <Button variant="outline" size="lg" data-testid="button-see-more-slips">
-                  See More Hot Slips
-                  <ArrowRight className="ml-2 h-4 w-4" />
-                </Button>
-              </Link>
+              <Button 
+                variant="outline" 
+                size="lg" 
+                onClick={() => setShowAllSlips(!showAllSlips)}
+                data-testid="button-see-more-slips"
+              >
+                {showAllSlips ? "Show Less" : "See More Hot Slips"}
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Button>
             </div>
           </div>
         </section>
