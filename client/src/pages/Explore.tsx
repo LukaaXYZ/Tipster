@@ -429,39 +429,37 @@ export default function Explore() {
             </div>
 
             {/* Uniform Grid - All Users */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
               {leaderboardData.map((tipster) => (
                 <Link key={tipster.rank} href={`/profile/${tipster.username}`}>
                   <Card className="hover-elevate h-full cursor-pointer">
-                    <CardContent className="p-4">
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className={`w-10 h-10 rounded-full bg-gradient-to-br ${getRankColor(tipster.rank)} flex items-center justify-center text-white font-bold text-sm shrink-0`}>
+                    <CardContent className="p-3">
+                      <div className="flex items-center gap-2 mb-2">
+                        <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${getRankColor(tipster.rank)} flex items-center justify-center text-white font-bold text-xs shrink-0`}>
                           #{tipster.rank}
                         </div>
                         <div className="flex-1 min-w-0">
-                          <h4 className="font-semibold truncate" data-testid={`text-tipster-${tipster.rank}`}>
+                          <h4 className="text-sm font-semibold truncate" data-testid={`text-tipster-${tipster.rank}`}>
                             {tipster.username}
                           </h4>
                           <p className="text-xs text-muted-foreground">{tipster.totalSlips} slips</p>
                         </div>
                       </div>
                       
-                      <div className="grid grid-cols-2 gap-2 text-sm mb-3">
+                      <div className="grid grid-cols-2 gap-1.5 mb-2">
                         <div>
-                          <p className="text-xs text-muted-foreground">Win Rate</p>
-                          <p className="text-lg font-bold text-green-600">{tipster.winRate}%</p>
+                          <p className="text-xs text-muted-foreground">Win</p>
+                          <p className="text-sm font-bold text-green-600">{tipster.winRate}%</p>
                         </div>
                         <div>
-                          <p className="text-xs text-muted-foreground">Avg Odds</p>
-                          <p className="text-lg font-bold text-primary">{tipster.avgOdds}x</p>
+                          <p className="text-xs text-muted-foreground">Odds</p>
+                          <p className="text-sm font-bold text-primary">{tipster.avgOdds}x</p>
                         </div>
                       </div>
                       
-                      <div className="text-xs">
-                        <div className="flex justify-between">
-                          <span className="text-muted-foreground">Profit:</span>
-                          <span className="font-semibold text-green-600">${tipster.profit.toLocaleString()}</span>
-                        </div>
+                      <div className="text-xs flex justify-between">
+                        <span className="text-muted-foreground">Profit:</span>
+                        <span className="font-semibold text-green-600">${tipster.profit.toLocaleString()}</span>
                       </div>
                     </CardContent>
                   </Card>
