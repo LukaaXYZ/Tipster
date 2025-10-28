@@ -1,0 +1,194 @@
+import { useState } from "react";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Badge } from "@/components/ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import { Wallet as WalletIcon, Plus, ArrowUpRight, ArrowDownLeft, DollarSign } from "lucide-react";
+
+const transactions = [
+  { id: "1", type: "credit", amount: 50, description: "Funds added", date: "2025-01-20" },
+  { id: "2", type: "debit", amount: 10, description: "Purchased slip: Lakers Parlay", date: "2025-01-19" },
+  { id: "3", type: "credit", amount: 52, description: "Winning slip payout", date: "2025-01-18" },
+  { id: "4", type: "debit", amount: 15, description: "Purchased slip: Soccer Treble", date: "2025-01-17" },
+  { id: "5", type: "credit", amount: 100, description: "Funds added", date: "2025-01-15" },
+  { id: "6", type: "credit", amount: 120, description: "Slip sales earnings", date: "2025-01-14" },
+];
+
+export default function Wallet() {
+  const { toast } = useToast();
+  const [balance] = useState(245.50);
+  const [addAmount, setAddAmount] = useState("");
+
+  const handleAddFunds = () => {
+    if (!addAmount || parseFloat(addAmount) <= 0) {
+      toast({
+        title: "Invalid Amount",
+        description: "Please enter a valid amount to add",
+        variant: "destructive",
+      });
+      return;
+    }
+    
+    toast({
+      title: "Funds Added",
+      description: `$${addAmount} has been added to your wallet`,
+    });
+    setAddAmount("");
+    console.log("Added funds:", addAmount);
+  };
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      <Header />
+      
+      <main className="flex-1 container mx-auto px-4 py-8">
+        <div className="max-w-4xl mx-auto space-y-6">
+          <div className="flex items-center gap-3 mb-2">
+            <WalletIcon className="h-8 w-8 text-primary" />
+            <h1 className="text-3xl font-bold">Wallet</h1>
+          </div>
+
+          <Card className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
+            <CardContent className="p-8">
+              <div className="space-y-2">
+                <p className="text-primary-foreground/80">Available Balance</p>
+                <p className="text-5xl font-bold" data-testid="text-balance">
+                  ${balance.toFixed(2)}
+                </p>
+                <p className="text-sm text-primary-foreground/60">
+                  Funds available for betting and withdrawals
+                </p>
+              </div>
+              
+              <div className="grid grid-cols-2 gap-4 mt-8">
+                <div>
+                  <p className="text-primary-foreground/80 text-sm">This Month</p>
+                  <p className="text-2xl font-bold">+$342</p>
+                </div>
+                <div>
+                  <p className="text-primary-foreground/80 text-sm">Pending</p>
+                  <p className="text-2xl font-bold">$25</p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <h2 className="text-xl font-semibold">Add Funds</h2>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div className="space-y-2">
+                <Label htmlFor="amount">Amount</Label>
+                <div className="flex gap-2">
+                  <div className="relative flex-1">
+                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <Input
+                      id="amount"
+                      type="number"
+                      placeholder="50.00"
+                      className="pl-9"
+                      value={addAmount}
+                      onChange={(e) => setAddAmount(e.target.value)}
+                      data-testid="input-amount"
+                    />
+                  </div>
+                  <Button onClick={handleAddFunds} data-testid="button-add-funds">
+                    <Plus className="mr-2 h-4 w-4" />
+                    Add Funds
+                  </Button>
+                </div>
+              </div>
+              
+              <div className="flex gap-2">
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setAddAmount("25")}
+                  data-testid="button-preset-25"
+                >
+                  $25
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setAddAmount("50")}
+                  data-testid="button-preset-50"
+                >
+                  $50
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setAddAmount("100")}
+                  data-testid="button-preset-100"
+                >
+                  $100
+                </Button>
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setAddAmount("200")}
+                  data-testid="button-preset-200"
+                >
+                  $200
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+
+          <Card>
+            <CardHeader>
+              <h2 className="text-xl font-semibold">Transaction History</h2>
+            </CardHeader>
+            <CardContent>
+              <div className="space-y-3">
+                {transactions.map((transaction) => (
+                  <div
+                    key={transaction.id}
+                    className="flex items-center justify-between p-4 border rounded-md hover-elevate"
+                  >
+                    <div className="flex items-center gap-3">
+                      <div className={`rounded-full p-2 ${
+                        transaction.type === "credit"
+                          ? "bg-green-500/10"
+                          : "bg-red-500/10"
+                      }`}>
+                        {transaction.type === "credit" ? (
+                          <ArrowDownLeft className="h-4 w-4 text-green-600" />
+                        ) : (
+                          <ArrowUpRight className="h-4 w-4 text-red-600" />
+                        )}
+                      </div>
+                      <div>
+                        <p className="font-medium" data-testid={`text-transaction-${transaction.id}`}>
+                          {transaction.description}
+                        </p>
+                        <p className="text-sm text-muted-foreground">{transaction.date}</p>
+                      </div>
+                    </div>
+                    <div className="text-right">
+                      <p className={`text-lg font-bold ${
+                        transaction.type === "credit"
+                          ? "text-green-600"
+                          : "text-red-600"
+                      }`}>
+                        {transaction.type === "credit" ? "+" : "-"}${transaction.amount}
+                      </p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </main>
+      
+      <Footer />
+    </div>
+  );
+}
