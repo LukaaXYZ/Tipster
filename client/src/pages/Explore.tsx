@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight } from "lucide-react";
+import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight, ShoppingCart, CheckCircle, TrendingUpIcon } from "lucide-react";
 import { Link } from "wouter";
 import SportIcon from "@/components/SportIcon";
 
@@ -354,59 +354,83 @@ const leaderboardData = [
 ];
 
 function CompactSlipCard({ slip }: { slip: BetSlip }) {
+  const getSportLabel = (sports: string[]) => {
+    const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
+    if (sports.length === 1) {
+      return capitalize(sports[0]);
+    }
+    const counts: { [key: string]: number } = {};
+    sports.forEach(sport => {
+      counts[sport] = (counts[sport] || 0) + 1;
+    });
+    return Object.entries(counts)
+      .map(([sport, count]) => count > 1 ? `${capitalize(sport)} (${count})` : capitalize(sport))
+      .join(", ");
+  };
+
   return (
     <Card 
-      className="hover-elevate border-orange-500/50 h-full"
+      className="hover-elevate h-full"
       data-testid={`card-slip-${slip.id}`}
     >
-      <CardContent className="p-3 space-y-2">
-        <div className="flex items-start justify-between gap-1.5">
-          <div className="flex gap-1">
-            {slip.sports.slice(0, 2).map((sport, idx) => (
-              <SportIcon key={idx} sport={sport} size="sm" />
-            ))}
-            {slip.sports.length > 2 && (
-              <Badge variant="secondary" className="text-xs px-1.5">
-                +{slip.sports.length - 2}
-              </Badge>
-            )}
-          </div>
-          {slip.salesCount !== undefined && (
-            <div className="flex items-center gap-1 text-xs text-orange-600 font-medium shrink-0">
-              <Flame className="h-3 w-3" />
-              <span>{slip.salesCount} sold</span>
-            </div>
-          )}
-        </div>
-
-        <div className="text-center py-3">
-          <p className="text-xs text-muted-foreground mb-1">Odds</p>
-          <p className="text-3xl font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
-            {slip.odds}x
-          </p>
-        </div>
-
-        <div className="flex items-center gap-1.5">
-          <Avatar className="h-5 w-5">
-            <AvatarFallback className="text-xs bg-primary text-primary-foreground">
-              {slip.creator.username.slice(0, 2).toUpperCase()}
+      <CardContent className="p-4 space-y-3">
+        {/* Creator Header */}
+        <div className="flex items-center gap-2">
+          <Avatar className="h-10 w-10">
+            <AvatarFallback className="text-sm bg-muted text-foreground">
+              {slip.creator.username.slice(0, 1).toUpperCase()}
             </AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
-            <p className="text-xs font-medium truncate" data-testid={`text-creator-${slip.id}`}>
-              {slip.creator.username}
-            </p>
-            <p className="text-xs text-muted-foreground">{slip.creator.winRate}% win</p>
+            <div className="flex items-center gap-1.5">
+              <p className="text-sm font-semibold truncate" data-testid={`text-creator-${slip.id}`}>
+                {slip.creator.username}
+              </p>
+              <CheckCircle className="h-4 w-4 text-green-600 fill-green-600 shrink-0" />
+            </div>
           </div>
         </div>
 
+        {/* Dashed Box - Leg Info */}
+        <div className="border-2 border-dashed border-muted-foreground/30 rounded-lg p-4 text-center space-y-1">
+          <h3 className="text-lg font-semibold">
+            {slip.legsCount} Leg{slip.legsCount !== 1 ? 's' : ''}
+          </h3>
+          <p className="text-sm text-muted-foreground">
+            {getSportLabel(slip.sports)}
+          </p>
+          <p className="text-xs italic text-muted-foreground pt-1">
+            Purchase to reveal selections
+          </p>
+        </div>
+
+        {/* Stats Row */}
+        <div className="flex items-end justify-between">
+          <div>
+            <p className="text-xs text-muted-foreground mb-1">Combined Odds</p>
+            <div className="flex items-center gap-1">
+              <p className="text-2xl font-bold" data-testid={`text-odds-${slip.id}`}>
+                {slip.odds}
+              </p>
+              <TrendingUpIcon className="h-4 w-4 text-green-600" />
+            </div>
+          </div>
+          <div className="text-right">
+            <p className="text-xs text-muted-foreground mb-1">Price</p>
+            <p className="text-2xl font-bold" data-testid={`text-price-${slip.id}`}>
+              ${slip.price}
+            </p>
+          </div>
+        </div>
+
+        {/* Purchase Button */}
         <Link href={`/slip/${slip.id}`} onClick={(e) => e.stopPropagation()}>
           <Button 
-            size="sm" 
-            className="w-full text-xs h-7" 
+            className="w-full bg-green-600 hover:bg-green-700 text-white" 
             data-testid={`button-buy-${slip.id}`}
           >
-            Buy ${slip.price}
+            <ShoppingCart className="mr-2 h-4 w-4" />
+            Purchase
           </Button>
         </Link>
       </CardContent>
