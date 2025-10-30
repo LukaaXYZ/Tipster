@@ -199,7 +199,7 @@ export default function CreateSlip() {
           <div>
             <h3 className="text-sm font-semibold text-muted-foreground mb-3 px-3">Top Sports</h3>
             
-            <Accordion type="multiple" className="space-y-1">
+            <Accordion type="multiple" defaultValue={["soccer"]} className="space-y-1">
               {/* Soccer */}
               <AccordionItem value="soccer" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
@@ -210,13 +210,24 @@ export default function CreateSlip() {
                 </AccordionTrigger>
                 <AccordionContent className="px-3 pb-0">
                   <div className="space-y-1 pl-8">
-                    <button className="w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2" data-testid="button-premier-league">
+                    <button 
+                      className={`w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2 ${selectedChampionship.id === 'premier-league' ? 'bg-accent' : ''}`}
+                      onClick={() => setSelectedChampionship(mockChampionships[0])}
+                      data-testid="button-premier-league"
+                    >
                       Premier League
                     </button>
-                    <button className="w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2" data-testid="button-la-liga">
+                    <button 
+                      className={`w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2 ${selectedChampionship.id === 'la-liga' ? 'bg-accent' : ''}`}
+                      onClick={() => setSelectedChampionship(mockChampionships[1])}
+                      data-testid="button-la-liga"
+                    >
                       La Liga
                     </button>
-                    <button className="w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2" data-testid="button-champions-league">
+                    <button 
+                      className="w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2" 
+                      data-testid="button-champions-league"
+                    >
                       Champions League
                     </button>
                   </div>
@@ -253,10 +264,17 @@ export default function CreateSlip() {
                 </AccordionTrigger>
                 <AccordionContent className="px-3 pb-0">
                   <div className="space-y-1 pl-8">
-                    <button className="w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2" data-testid="button-nba">
+                    <button 
+                      className={`w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2 ${selectedChampionship.id === 'nba' ? 'bg-accent' : ''}`}
+                      onClick={() => setSelectedChampionship(mockChampionships[2])}
+                      data-testid="button-nba"
+                    >
                       NBA
                     </button>
-                    <button className="w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2" data-testid="button-euroleague">
+                    <button 
+                      className="w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2" 
+                      data-testid="button-euroleague"
+                    >
                       EuroLeague
                     </button>
                   </div>
