@@ -1045,14 +1045,6 @@ export default function Explore() {
                         </Link>
                       </div>
 
-                      {/* Sales Info */}
-                      {slip.salesCount !== undefined && (
-                        <div className="flex items-center justify-center gap-2 text-orange-600 font-medium p-3 bg-orange-50 dark:bg-orange-950/20 rounded-lg">
-                          <Flame className="h-5 w-5" />
-                          <span>{slip.salesCount} people purchased this slip today</span>
-                        </div>
-                      )}
-
                       {/* Purchase Button */}
                       <div className="space-y-2">
                         <Link href={`/slip/${slip.id}`}>
