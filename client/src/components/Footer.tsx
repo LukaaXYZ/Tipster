@@ -17,7 +17,6 @@ export default function Footer() {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link href="/explore" data-testid="link-footer-explore"><span className="hover:text-foreground">Explore Slips</span></Link></li>
               <li><Link href="/create" data-testid="link-footer-create"><span className="hover:text-foreground">Create Slip</span></Link></li>
-              <li><Link href="/leaderboard" data-testid="link-footer-leaderboard"><span className="hover:text-foreground">Leaderboard</span></Link></li>
             </ul>
           </div>
           
