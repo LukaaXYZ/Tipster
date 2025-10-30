@@ -45,12 +45,12 @@ export default function Profile() {
                 </Avatar>
                 
                 <div className="flex-1">
-                  <div className="flex items-start justify-between gap-4 mb-4">
+                  <div className="flex items-start justify-between gap-4">
                     <div>
                       <h1 className="text-3xl font-bold mb-2" data-testid="text-username">
                         {username}
                       </h1>
-                      <div className="flex items-center gap-2 mb-3">
+                      <div className="flex items-center gap-2">
                         <div className="flex items-center gap-1">
                           <Star className="h-5 w-5 fill-yellow-500 text-yellow-500" />
                           <span className="font-semibold text-lg">4.8</span>
@@ -61,30 +61,8 @@ export default function Profile() {
                           Rank #8
                         </Badge>
                       </div>
-                      <p className="text-muted-foreground">
-                        Professional sports bettor specializing in NBA and NFL predictions
-                      </p>
                     </div>
                     <Button data-testid="button-follow">Follow</Button>
-                  </div>
-                  
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div>
-                      <p className="text-2xl font-bold text-green-600">68%</p>
-                      <p className="text-sm text-muted-foreground">Win Rate</p>
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold">156</p>
-                      <p className="text-sm text-muted-foreground">Total Slips</p>
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold text-green-600">$4,890</p>
-                      <p className="text-sm text-muted-foreground">Total Earnings</p>
-                    </div>
-                    <div>
-                      <p className="text-2xl font-bold">892</p>
-                      <p className="text-sm text-muted-foreground">Followers</p>
-                    </div>
                   </div>
                 </div>
               </div>
