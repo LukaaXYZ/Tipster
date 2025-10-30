@@ -5,9 +5,10 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Badge } from "@/components/ui/badge";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { Wallet as WalletIcon, Plus, ArrowUpRight, ArrowDownLeft, DollarSign } from "lucide-react";
+import { Wallet as WalletIcon, Plus, ArrowUpRight, ArrowDownLeft, DollarSign, CreditCard } from "lucide-react";
+import { SiApplepay, SiPaypal } from "react-icons/si";
 
 const transactions = [
   { id: "1", type: "credit", amount: 50, description: "Funds added", date: "2025-01-20" },
@@ -22,6 +23,7 @@ export default function Wallet() {
   const { toast } = useToast();
   const [balance] = useState(245.50);
   const [addAmount, setAddAmount] = useState("");
+  const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
 
   const handleAddFunds = () => {
     if (!addAmount || parseFloat(addAmount) <= 0) {
@@ -33,10 +35,16 @@ export default function Wallet() {
       return;
     }
     
+    // Open payment methods dialog
+    setIsPaymentDialogOpen(true);
+  };
+
+  const handlePaymentComplete = () => {
     toast({
       title: "Funds Added",
       description: `$${addAmount} has been added to your wallet`,
     });
+    setIsPaymentDialogOpen(false);
     setAddAmount("");
     console.log("Added funds:", addAmount);
   };
@@ -178,6 +186,52 @@ export default function Wallet() {
       </main>
       
       <Footer />
+
+      {/* Payment Methods Dialog */}
+      <Dialog open={isPaymentDialogOpen} onOpenChange={setIsPaymentDialogOpen}>
+        <DialogContent className="max-w-md" data-testid="dialog-payment-methods">
+          <DialogHeader>
+            <DialogTitle>Add ${addAmount}</DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-4 pt-4">
+            <p className="text-sm font-medium text-muted-foreground">Select Payment Method</p>
+            
+            {/* Apple Pay */}
+            <Button 
+              className="w-full justify-start bg-black hover:bg-black/90 text-white" 
+              size="lg"
+              onClick={handlePaymentComplete}
+              data-testid="button-pay-apple"
+            >
+              <SiApplepay className="h-6 w-6 mr-2" />
+              <span>Pay with Apple Pay</span>
+            </Button>
+            
+            {/* PayPal */}
+            <Button 
+              className="w-full justify-start bg-[#0070ba] hover:bg-[#005ea6] text-white" 
+              size="lg"
+              onClick={handlePaymentComplete}
+              data-testid="button-pay-paypal"
+            >
+              <SiPaypal className="h-5 w-5 mr-2" />
+              <span>Pay with PayPal</span>
+            </Button>
+            
+            {/* Credit/Debit Card */}
+            <Button 
+              className="w-full justify-start" 
+              size="lg"
+              onClick={handlePaymentComplete}
+              data-testid="button-pay-card"
+            >
+              <CreditCard className="h-5 w-5 mr-2" />
+              <span>Pay with Card</span>
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
