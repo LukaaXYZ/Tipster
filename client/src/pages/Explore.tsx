@@ -389,7 +389,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
         </div>
 
         {/* Dashed Box - Leg Info */}
-        <div className="border-2 border-dashed border-muted-foreground/30 rounded-lg p-4 text-center space-y-1 min-h-[100px] flex flex-col justify-center">
+        <div className="border-2 border-dashed border-muted-foreground/30 rounded-lg p-4 text-center space-y-1 flex-1 flex flex-col justify-center">
           <h3 className="text-lg font-semibold">
             {slip.legsCount} Leg{slip.legsCount !== 1 ? 's' : ''}
           </h3>
@@ -401,16 +401,17 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
           </p>
         </div>
 
-        {/* Combined Odds */}
-        <div>
-          <p className="text-xs text-muted-foreground mb-1">Combined Odds</p>
-          <p className="text-2xl font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
-            {slip.odds}x
-          </p>
-        </div>
+        {/* Bottom Section - Odds + Button */}
+        <div className="space-y-3">
+          {/* Combined Odds */}
+          <div>
+            <p className="text-xs text-muted-foreground mb-1">Combined Odds</p>
+            <p className="text-2xl font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
+              {slip.odds}x
+            </p>
+          </div>
 
-        {/* Purchase Button */}
-        <div className="mt-auto">
+          {/* Purchase Button */}
           <Link href={`/slip/${slip.id}`} onClick={(e) => e.stopPropagation()}>
             <Button 
               className="w-full" 
