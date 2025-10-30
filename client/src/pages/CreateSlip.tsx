@@ -418,9 +418,9 @@ export default function CreateSlip() {
                                 </div>
 
                                 {/* Right side - 1x2 label and Odds buttons */}
-                                <div className="space-y-2">
-                                  {/* 1x2 label centered above odds */}
-                                  <div className="text-xs text-muted-foreground text-center">
+                                <div className="flex flex-col items-center gap-2">
+                                  {/* 1x2 label */}
+                                  <div className="text-xs text-muted-foreground">
                                     1x2
                                   </div>
                                   
@@ -429,7 +429,7 @@ export default function CreateSlip() {
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="min-w-[90px] flex flex-col items-center gap-1 h-auto py-2"
+                                      className="w-[90px] flex flex-col items-center gap-1 h-auto py-2"
                                       onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
                                       data-testid={`button-odds-home-${game.id}`}
                                     >
@@ -442,7 +442,7 @@ export default function CreateSlip() {
                                       <Button
                                         variant="outline"
                                         size="sm"
-                                        className="min-w-[90px] flex flex-col items-center gap-1 h-auto py-2"
+                                        className="w-[90px] flex flex-col items-center gap-1 h-auto py-2"
                                         onClick={() => handleOddsClick(game, 'draw', game.drawOdds!)}
                                         data-testid={`button-odds-draw-${game.id}`}
                                       >
@@ -455,7 +455,7 @@ export default function CreateSlip() {
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="min-w-[90px] flex flex-col items-center gap-1 h-auto py-2"
+                                      className="w-[90px] flex flex-col items-center gap-1 h-auto py-2"
                                       onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
                                       data-testid={`button-odds-away-${game.id}`}
                                     >
