@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight, ShoppingCart, CheckCircle, TrendingUpIcon } from "lucide-react";
+import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight, ShoppingCart, CheckCircle, TrendingUpIcon, Plus, Minus } from "lucide-react";
 import { Link } from "wouter";
 import SportIcon from "@/components/SportIcon";
 
@@ -430,7 +430,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
 export default function Explore() {
   const [selectedSlip, setSelectedSlip] = useState<BetSlip | null>(null);
   const [showAllLeaders, setShowAllLeaders] = useState(false);
-  const [showAllSlips, setShowAllSlips] = useState(false);
+  const [visibleSlipRows, setVisibleSlipRows] = useState(1);
 
   const getRankColor = (rank: number) => {
     switch (rank) {
@@ -442,7 +442,9 @@ export default function Explore() {
   };
 
   const displayedLeaders = showAllLeaders ? leaderboardData : leaderboardData.slice(0, 8);
-  const displayedSlips = showAllSlips ? trendingSlips : trendingSlips.slice(0, 6);
+  const slipsPerRow = 6;
+  const displayedSlips = trendingSlips.slice(0, visibleSlipRows * slipsPerRow);
+  const hasMoreSlips = displayedSlips.length < trendingSlips.length;
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -589,16 +591,28 @@ export default function Explore() {
               ))}
             </div>
 
-            <div className="text-center mt-6">
-              <Button 
-                variant="outline" 
-                size="lg" 
-                onClick={() => setShowAllSlips(!showAllSlips)}
-                data-testid="button-see-more-slips"
-              >
-                {showAllSlips ? "Show Less" : "See More Hot Slips"}
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Button>
+            <div className="flex items-center justify-center gap-3 mt-6">
+              {hasMoreSlips && (
+                <Button 
+                  variant="outline" 
+                  size="lg" 
+                  onClick={() => setVisibleSlipRows(prev => prev + 1)}
+                  data-testid="button-see-more-slips"
+                >
+                  See More Hot Slips
+                  <Plus className="ml-2 h-5 w-5" />
+                </Button>
+              )}
+              {visibleSlipRows > 1 && (
+                <Button 
+                  variant="ghost" 
+                  size="sm"
+                  onClick={() => setVisibleSlipRows(1)}
+                  data-testid="button-show-less-slips"
+                >
+                  <Minus className="h-4 w-4" />
+                </Button>
+              )}
             </div>
           </div>
         </section>
