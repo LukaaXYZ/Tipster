@@ -69,7 +69,7 @@ export default function Wallet() {
                   ${balance.toFixed(2)}
                 </p>
                 <p className="text-sm text-primary-foreground/60">
-                  Funds available for betting and withdrawals
+                  Funds available for purchases and withdrawals
                 </p>
               </div>
             </CardContent>
