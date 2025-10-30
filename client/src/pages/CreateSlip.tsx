@@ -337,51 +337,6 @@ export default function CreateSlip() {
                 </p>
               </div>
 
-              <Card>
-                <CardHeader>
-                  <h2 className="text-xl font-semibold">Slip Details</h2>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="title">Slip Title</Label>
-                    <Input
-                      id="title"
-                      placeholder="e.g., Lakers & Chiefs Parlay Win"
-                      value={title}
-                      onChange={(e) => setTitle(e.target.value)}
-                      data-testid="input-title"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="price">Price ($)</Label>
-                    <Input
-                      id="price"
-                      type="number"
-                      placeholder="10"
-                      value={price}
-                      onChange={(e) => setPrice(e.target.value)}
-                      data-testid="input-price"
-                    />
-                    <p className="text-xs text-muted-foreground">
-                      Buyers only pay this amount if your tip wins
-                    </p>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="insight">Tipster's Insight (Optional)</Label>
-                    <Textarea
-                      id="insight"
-                      placeholder="Share your analysis and reasoning for this bet..."
-                      value={insight}
-                      onChange={(e) => setInsight(e.target.value)}
-                      rows={4}
-                      data-testid="input-insight"
-                    />
-                  </div>
-                </CardContent>
-              </Card>
-
               {/* Championship & Games Selection */}
               <Card>
                 <CardContent className="p-0">
