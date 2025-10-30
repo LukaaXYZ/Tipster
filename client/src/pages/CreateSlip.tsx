@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
-import { Plus, Trash2, Eye } from "lucide-react";
+import { Plus, Trash2, Eye, Circle } from "lucide-react";
 import { SiNba, SiPremierleague, SiMlb, SiNhl } from "react-icons/si";
 
 interface BetLeg {
@@ -126,7 +126,7 @@ export default function CreateSlip() {
               <AccordionItem value="tennis" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <SiPremierleague className="h-5 w-5 text-green-600" />
+                    <Circle className="h-5 w-5 text-green-600 fill-green-600" />
                     <span className="font-medium">Tennis</span>
                   </div>
                 </AccordionTrigger>
