@@ -108,20 +108,15 @@ export default function SlipDetail() {
               </Card>
 
               <div className="flex items-center gap-2 mb-3 flex-wrap">
-                {mockSlipDetails.sports.map((sport, idx) => (
-                  <SportIcon key={idx} sport={sport} showLabel />
-                ))}
-                <div className="flex gap-2 ml-auto">
-                  {mockSlipDetails.isTrending && (
-                    <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white gap-1">
-                      <Flame className="h-3 w-3" />
-                      Trending
-                    </Badge>
-                  )}
-                  <Badge variant="secondary">
-                    {mockSlipDetails.legsCount}-leg parlay
+                {mockSlipDetails.isTrending && (
+                  <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white gap-1">
+                    <Flame className="h-3 w-3" />
+                    Trending
                   </Badge>
-                </div>
+                )}
+                <Badge variant="secondary">
+                  {mockSlipDetails.legsCount}-leg parlay
+                </Badge>
               </div>
               
               <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap">
