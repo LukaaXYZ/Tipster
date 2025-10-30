@@ -907,6 +907,7 @@ export default function Explore() {
   const [visibleSlipRows, setVisibleSlipRows] = useState(1);
   const [selectedTipster, setSelectedTipster] = useState<typeof leaderboardData[0] | null>(null);
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
+  const [slipBeforeProfile, setSlipBeforeProfile] = useState<BetSlip | null>(null);
   
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -1049,7 +1050,8 @@ export default function Explore() {
                           onClick={() => {
                             const tipster = leaderboardData.find(t => t.username === slip.creator.username);
                             if (tipster) {
-                              setSelectedSlip(null); // Close the slip dialog first
+                              setSlipBeforeProfile(slip); // Remember which slip was open
+                              setSelectedSlip(null); // Close the slip dialog temporarily
                               setSelectedTipster(tipster);
                               setIsProfileDialogOpen(true);
                             }
@@ -1284,7 +1286,14 @@ export default function Explore() {
       <Footer />
 
       {/* User Profile Dialog */}
-      <Dialog open={isProfileDialogOpen} onOpenChange={setIsProfileDialogOpen}>
+      <Dialog open={isProfileDialogOpen} onOpenChange={(open) => {
+        setIsProfileDialogOpen(open);
+        if (!open && slipBeforeProfile) {
+          // When closing profile dialog, restore the slip that was open
+          setSelectedSlip(slipBeforeProfile);
+          setSlipBeforeProfile(null);
+        }
+      }}>
         <DialogContent className="max-w-4xl max-h-[90vh]" data-testid="dialog-user-profile">
           {selectedTipster && (
             <div className="flex flex-col h-full">
