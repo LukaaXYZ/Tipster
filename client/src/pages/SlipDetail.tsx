@@ -224,12 +224,6 @@ export default function SlipDetail() {
                     <span className="text-muted-foreground">Price:</span>
                     <span className="text-2xl font-bold" data-testid="text-price">${mockSlipDetails.price}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-muted-foreground">Potential Win:</span>
-                    <span className="text-xl font-semibold text-green-600" data-testid="text-potential-win">
-                      ${mockSlipDetails.potentialPayout}
-                    </span>
-                  </div>
                   <div className="flex justify-between items-center">
                     <span className="text-muted-foreground">Combined Odds:</span>
                     <span className="text-xl font-bold text-primary">
