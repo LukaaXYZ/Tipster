@@ -893,7 +893,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
           </p>
         </div>
 
-        {/* Bottom Section - Odds + Button */}
+        {/* Bottom Section - Odds + Timing + Button */}
         <div className="space-y-3">
           {/* Combined Odds */}
           <div>
@@ -902,6 +902,22 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
               {slip.odds}x
             </p>
           </div>
+
+          {/* Game Timing - Compact */}
+          {slip.matchups && slip.matchups.length > 0 && slip.matchups[0].startTime && (
+            <div className="space-y-1">
+              <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                <Clock className="h-3 w-3" />
+                <span className="truncate">{slip.matchups[0].startTime}</span>
+              </div>
+              {slip.matchups.length > 1 && slip.matchups[slip.matchups.length - 1].startTime !== slip.matchups[0].startTime && (
+                <div className="flex items-center gap-1 text-xs text-muted-foreground">
+                  <Clock className="h-3 w-3" />
+                  <span className="truncate">{slip.matchups[slip.matchups.length - 1].startTime}</span>
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Purchase Button */}
           <Link href={`/slip/${slip.id}`} onClick={(e) => e.stopPropagation()}>
