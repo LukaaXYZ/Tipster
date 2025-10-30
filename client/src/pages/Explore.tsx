@@ -1341,53 +1341,9 @@ export default function Explore() {
                   <div>
                     <h3 className="text-lg font-semibold mb-3">Active Bet Slips</h3>
                     {getUserBetSlips(selectedTipster.username).length > 0 ? (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                         {getUserBetSlips(selectedTipster.username).map((slip) => (
-                          <Card key={slip.id} className="hover-elevate">
-                            <CardContent className="p-4">
-                              <div className="space-y-3">
-                                {/* Header */}
-                                <div>
-                                  <h4 className="font-semibold mb-2">{slip.title}</h4>
-                                  <div className="flex items-center gap-2 flex-wrap">
-                                    {slip.sports.map((sport, idx) => (
-                                      <SportIcon key={idx} sport={sport} size="sm" />
-                                    ))}
-                                    {slip.isTrending && (
-                                      <Badge variant="default" className="bg-orange-500 text-white gap-1">
-                                        <Flame className="h-3 w-3" />
-                                        Trending
-                                      </Badge>
-                                    )}
-                                  </div>
-                                </div>
-
-                                {/* Stats */}
-                                <div className="grid grid-cols-3 gap-2 text-sm">
-                                  <div>
-                                    <p className="text-muted-foreground text-xs">Legs</p>
-                                    <p className="font-semibold">{slip.legsCount}</p>
-                                  </div>
-                                  <div>
-                                    <p className="text-muted-foreground text-xs">Odds</p>
-                                    <p className="font-semibold text-primary">{slip.odds}x</p>
-                                  </div>
-                                  <div>
-                                    <p className="text-muted-foreground text-xs">Sales</p>
-                                    <p className="font-semibold">{slip.salesCount}</p>
-                                  </div>
-                                </div>
-
-                                {/* CTA */}
-                                <Link href={`/slip/${slip.id}`}>
-                                  <Button size="sm" className="w-full" data-testid={`button-view-slip-${slip.id}`}>
-                                    <ShoppingCart className="mr-2 h-3 w-3" />
-                                    Buy ${slip.price}
-                                  </Button>
-                                </Link>
-                              </div>
-                            </CardContent>
-                          </Card>
+                          <CompactSlipCard key={slip.id} slip={slip} />
                         ))}
                       </div>
                     ) : (
