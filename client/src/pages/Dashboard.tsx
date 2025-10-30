@@ -239,15 +239,9 @@ export default function Dashboard() {
                             {/* Purchase Summary */}
                             <Card>
                               <CardContent className="p-4">
-                                <div className="grid grid-cols-2 gap-4">
-                                  <div>
-                                    <p className="text-sm text-muted-foreground mb-1">Paid</p>
-                                    <p className="text-2xl font-bold">${slip.price}</p>
-                                  </div>
-                                  <div>
-                                    <p className="text-sm text-muted-foreground mb-1">Potential Win</p>
-                                    <p className="text-2xl font-bold text-green-600">${slip.potentialWin}</p>
-                                  </div>
+                                <div>
+                                  <p className="text-sm text-muted-foreground mb-1">Paid</p>
+                                  <p className="text-2xl font-bold">${slip.price}</p>
                                 </div>
                               </CardContent>
                             </Card>
