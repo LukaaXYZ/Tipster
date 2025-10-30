@@ -59,8 +59,8 @@ const mockChampionships: Championship[] = [
         id: "1",
         date: "November 1, 2025",
         time: "Sat, Nov 01 7:00 PM",
-        homeTeam: { name: "Brighton & Hove Albion FC", logo: "", abbr: "BHA" },
-        awayTeam: { name: "Leeds United", logo: "", abbr: "LEE" },
+        homeTeam: { name: "Brighton & Hove Albion FC", logo: "https://crests.football-data.org/397.png", abbr: "BHA" },
+        awayTeam: { name: "Leeds United", logo: "https://crests.football-data.org/341.png", abbr: "LEE" },
         homeOdds: 1.88,
         drawOdds: 3.80,
         awayOdds: 4.10,
@@ -70,8 +70,8 @@ const mockChampionships: Championship[] = [
         id: "2",
         date: "November 1, 2025",
         time: "Sat, Nov 01 7:00 PM",
-        homeTeam: { name: "Burnley FC", logo: "", abbr: "BUR" },
-        awayTeam: { name: "Arsenal FC", logo: "", abbr: "ARS" },
+        homeTeam: { name: "Burnley FC", logo: "https://crests.football-data.org/328.png", abbr: "BUR" },
+        awayTeam: { name: "Arsenal FC", logo: "https://crests.football-data.org/57.png", abbr: "ARS" },
         homeOdds: 11.00,
         drawOdds: 5.80,
         awayOdds: 1.29,
@@ -81,8 +81,8 @@ const mockChampionships: Championship[] = [
         id: "3",
         date: "November 1, 2025",
         time: "Sat, Nov 01 7:00 PM",
-        homeTeam: { name: "Crystal Palace FC", logo: "", abbr: "CRY" },
-        awayTeam: { name: "Brentford FC", logo: "", abbr: "BRE" },
+        homeTeam: { name: "Crystal Palace FC", logo: "https://crests.football-data.org/354.png", abbr: "CRY" },
+        awayTeam: { name: "Brentford FC", logo: "https://crests.football-data.org/402.png", abbr: "BRE" },
         homeOdds: 1.94,
         drawOdds: 3.75,
         awayOdds: 3.90,
@@ -99,8 +99,8 @@ const mockChampionships: Championship[] = [
         id: "4",
         date: "November 2, 2025",
         time: "Sun, Nov 02 3:00 PM",
-        homeTeam: { name: "Real Madrid", logo: "", abbr: "RMA" },
-        awayTeam: { name: "Barcelona", logo: "", abbr: "BAR" },
+        homeTeam: { name: "Real Madrid", logo: "https://crests.football-data.org/86.png", abbr: "RMA" },
+        awayTeam: { name: "Barcelona", logo: "https://crests.football-data.org/81.png", abbr: "BAR" },
         homeOdds: 2.10,
         drawOdds: 3.40,
         awayOdds: 3.50,
@@ -117,8 +117,8 @@ const mockChampionships: Championship[] = [
         id: "5",
         date: "November 1, 2025",
         time: "Sat, Nov 01 8:00 PM",
-        homeTeam: { name: "Los Angeles Lakers", logo: "", abbr: "LAL" },
-        awayTeam: { name: "Golden State Warriors", logo: "", abbr: "GSW" },
+        homeTeam: { name: "Los Angeles Lakers", logo: "https://cdn.nba.com/logos/nba/1610612747/global/L/logo.svg", abbr: "LAL" },
+        awayTeam: { name: "Golden State Warriors", logo: "https://cdn.nba.com/logos/nba/1610612744/global/L/logo.svg", abbr: "GSW" },
         homeOdds: 1.90,
         drawOdds: null,
         awayOdds: 1.95,
@@ -384,55 +384,55 @@ export default function CreateSlip() {
                           {games.map((game) => (
                             <div 
                               key={game.id} 
-                              className="space-y-3 pb-3"
+                              className="pb-3"
                               data-testid={`game-${game.id}`}
                             >
-                              {/* Game Time & Teams */}
-                              <div className="flex items-center gap-3 text-sm text-muted-foreground">
-                                <span>{game.time}</span>
-                              </div>
-
-                              <div className="flex items-center gap-3">
-                                {/* Home Team */}
-                                <div className="flex items-center gap-2 flex-1">
-                                  <Avatar className="h-6 w-6">
-                                    <AvatarFallback className="text-xs">
-                                      {game.homeTeam.abbr}
-                                    </AvatarFallback>
-                                  </Avatar>
-                                  <span className="text-sm font-medium">{game.homeTeam.name}</span>
+                              <div className="flex items-center justify-between gap-6">
+                                {/* Left side - Time and Teams */}
+                                <div className="flex-1 space-y-2">
+                                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                                    <span>{game.time}</span>
+                                  </div>
+                                  
+                                  {/* Home Team */}
+                                  <div className="flex items-center gap-2">
+                                    <Avatar className="h-6 w-6">
+                                      <AvatarImage src={game.homeTeam.logo} alt={game.homeTeam.name} />
+                                      <AvatarFallback className="text-xs">
+                                        {game.homeTeam.abbr}
+                                      </AvatarFallback>
+                                    </Avatar>
+                                    <span className="text-sm font-medium">{game.homeTeam.name}</span>
+                                  </div>
+                                  
+                                  {/* Away Team */}
+                                  <div className="flex items-center gap-2">
+                                    <Avatar className="h-6 w-6">
+                                      <AvatarImage src={game.awayTeam.logo} alt={game.awayTeam.name} />
+                                      <AvatarFallback className="text-xs">
+                                        {game.awayTeam.abbr}
+                                      </AvatarFallback>
+                                    </Avatar>
+                                    <span className="text-sm font-medium">{game.awayTeam.name}</span>
+                                  </div>
                                 </div>
 
-                                {/* Odds Section */}
-                                <div className="flex items-center gap-2">
-                                  <div className="text-xs text-muted-foreground mb-1">1x2</div>
+                                {/* Center - 1x2 label */}
+                                <div className="text-xs text-muted-foreground">
+                                  1x2
                                 </div>
 
-                                {/* Away Team */}
-                                <div className="flex items-center gap-2 flex-1 justify-end">
-                                  <span className="text-sm font-medium">{game.awayTeam.name}</span>
-                                  <Avatar className="h-6 w-6">
-                                    <AvatarFallback className="text-xs">
-                                      {game.awayTeam.abbr}
-                                    </AvatarFallback>
-                                  </Avatar>
-                                </div>
-                              </div>
-
-                              {/* Odds Buttons Row */}
-                              <div className="flex items-center gap-3">
-                                <div className="flex-1"></div>
-                                
+                                {/* Right side - Odds buttons */}
                                 <div className="flex items-center gap-2">
                                   {/* Home Win */}
                                   <Button
                                     variant="outline"
                                     size="sm"
-                                    className="min-w-[80px] flex flex-col items-center gap-1 h-auto py-2"
+                                    className="min-w-[90px] flex flex-col items-center gap-1 h-auto py-2"
                                     onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
                                     data-testid={`button-odds-home-${game.id}`}
                                   >
-                                    <span className="text-xs text-muted-foreground">{game.homeTeam.abbr}</span>
+                                    <span className="text-xs text-muted-foreground">{game.homeTeam.name}</span>
                                     <span className="text-sm font-semibold text-primary">{game.homeOdds.toFixed(2)}</span>
                                   </Button>
 
@@ -441,7 +441,7 @@ export default function CreateSlip() {
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="min-w-[80px] flex flex-col items-center gap-1 h-auto py-2"
+                                      className="min-w-[90px] flex flex-col items-center gap-1 h-auto py-2"
                                       onClick={() => handleOddsClick(game, 'draw', game.drawOdds!)}
                                       data-testid={`button-odds-draw-${game.id}`}
                                     >
@@ -454,21 +454,19 @@ export default function CreateSlip() {
                                   <Button
                                     variant="outline"
                                     size="sm"
-                                    className="min-w-[80px] flex flex-col items-center gap-1 h-auto py-2"
+                                    className="min-w-[90px] flex flex-col items-center gap-1 h-auto py-2"
                                     onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
                                     data-testid={`button-odds-away-${game.id}`}
                                   >
-                                    <span className="text-xs text-muted-foreground">{game.awayTeam.abbr}</span>
+                                    <span className="text-xs text-muted-foreground">{game.awayTeam.name}</span>
                                     <span className="text-sm font-semibold text-primary">{game.awayOdds.toFixed(2)}</span>
                                   </Button>
 
                                   {/* Additional Bets Indicator */}
-                                  <Badge variant="secondary" className="ml-2">
+                                  <Badge variant="secondary">
                                     +{game.additionalBets}
                                   </Badge>
                                 </div>
-
-                                <div className="flex-1"></div>
                               </div>
                             </div>
                           ))}
