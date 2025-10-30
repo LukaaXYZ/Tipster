@@ -10,6 +10,7 @@ import { Link } from "wouter";
 export interface Matchup {
   event: string;
   league?: string;
+  startTime?: string;
 }
 
 export interface BetSlip {

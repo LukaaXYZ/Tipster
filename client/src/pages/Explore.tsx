@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight, ShoppingCart, CheckCircle, TrendingUpIcon, Plus, Minus, User, ChevronDown, ChevronUp } from "lucide-react";
+import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight, ShoppingCart, CheckCircle, TrendingUpIcon, Plus, Minus, User, ChevronDown, ChevronUp, Clock } from "lucide-react";
 import { Link } from "wouter";
 import SportIcon from "@/components/SportIcon";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -25,10 +25,10 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 52,
     matchups: [
-      { event: "Kansas City Chiefs vs Denver Broncos", league: "NFL" },
-      { event: "Los Angeles Lakers vs Golden State Warriors", league: "NBA" },
-      { event: "Toronto Maple Leafs vs Montreal Canadiens", league: "NHL" },
-      { event: "Yankees vs Red Sox", league: "MLB" },
+      { event: "Kansas City Chiefs vs Denver Broncos", league: "NFL", startTime: "1:00 PM EST" },
+      { event: "Los Angeles Lakers vs Golden State Warriors", league: "NBA", startTime: "7:30 PM EST" },
+      { event: "Toronto Maple Leafs vs Montreal Canadiens", league: "NHL", startTime: "8:00 PM EST" },
+      { event: "Yankees vs Red Sox", league: "MLB", startTime: "10:10 PM EST" },
     ],
   },
   {
@@ -1005,6 +1005,20 @@ export default function Explore() {
                     </DialogHeader>
 
                     <div className="space-y-6 pt-4">
+                      {/* Game Timing */}
+                      {slip.matchups && slip.matchups.length > 0 && slip.matchups[0].startTime && (
+                        <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap pb-2">
+                          <div className="flex items-center gap-1">
+                            <Clock className="h-4 w-4" />
+                            <span>First game: {slip.matchups[0].startTime}</span>
+                          </div>
+                          <div className="flex items-center gap-1">
+                            <Clock className="h-4 w-4" />
+                            <span>Last game: {slip.matchups[slip.matchups.length - 1].startTime}</span>
+                          </div>
+                        </div>
+                      )}
+
                       {/* Matchups */}
                       {slip.matchups && slip.matchups.length > 0 && (
                         <div className="space-y-3">
