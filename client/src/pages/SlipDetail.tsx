@@ -7,10 +7,11 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
-import { Clock, Star, TrendingUp, Shield, Lock, Unlock, Flame } from "lucide-react";
-import { Link } from "wouter";
+import { Clock, Star, TrendingUp, Shield, Lock, Unlock, Flame, Trophy, User } from "lucide-react";
 
 const mockSlipDetails = {
   id: "1",
@@ -24,6 +25,9 @@ const mockSlipDetails = {
     winRate: 68,
     rating: 4.8,
     totalSlips: 156,
+    avgOdds: 5.4,
+    profit: 8940,
+    rank: 8,
   },
   legsCount: 2,
   startsIn: "2h 15m",
@@ -54,6 +58,7 @@ export default function SlipDetail() {
   const [, params] = useRoute("/slip/:id");
   const { toast } = useToast();
   const [isPurchased, setIsPurchased] = useState(false);
+  const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
 
   const handlePurchase = () => {
     setIsPurchased(true);
@@ -100,11 +105,14 @@ export default function SlipDetail() {
                         </div>
                       </div>
                     </div>
-                    <Link href={`/profile/${mockSlipDetails.creator.username}`}>
-                      <Button variant="outline" size="sm" data-testid="button-view-profile">
-                        View Profile
-                      </Button>
-                    </Link>
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      data-testid="button-view-profile"
+                      onClick={() => setIsProfileDialogOpen(true)}
+                    >
+                      View Profile
+                    </Button>
                   </div>
                 </CardContent>
               </Card>
@@ -287,6 +295,81 @@ export default function SlipDetail() {
       </main>
       
       <Footer />
+
+      {/* User Profile Dialog */}
+      <Dialog open={isProfileDialogOpen} onOpenChange={setIsProfileDialogOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh]" data-testid="dialog-user-profile">
+          <div className="flex flex-col h-full">
+            <DialogHeader className="pb-4">
+              <div className="flex items-start gap-4">
+                <Avatar className="h-20 w-20">
+                  <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
+                    {mockSlipDetails.creator.username.slice(0, 2).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                <div className="flex-1">
+                  <DialogTitle className="text-3xl mb-2">{mockSlipDetails.creator.username}</DialogTitle>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <Badge variant="secondary" className="gap-1">
+                      <Trophy className="h-3 w-3" />
+                      Rank #{mockSlipDetails.creator.rank}
+                    </Badge>
+                    <Badge variant="default">
+                      {mockSlipDetails.creator.totalSlips} Total Slips
+                    </Badge>
+                  </div>
+                </div>
+              </div>
+            </DialogHeader>
+
+            <ScrollArea className="flex-1 -mx-6 px-6">
+              <div className="space-y-6 py-4">
+                {/* Stats Grid */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-3">Performance Stats</h3>
+                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <Card>
+                      <CardContent className="p-4 text-center">
+                        <p className="text-sm text-muted-foreground mb-1">Win Rate</p>
+                        <p className="text-2xl font-bold text-green-600">{mockSlipDetails.creator.winRate}%</p>
+                      </CardContent>
+                    </Card>
+                    <Card>
+                      <CardContent className="p-4 text-center">
+                        <p className="text-sm text-muted-foreground mb-1">Avg Odds</p>
+                        <p className="text-2xl font-bold text-primary">{mockSlipDetails.creator.avgOdds}x</p>
+                      </CardContent>
+                    </Card>
+                    <Card>
+                      <CardContent className="p-4 text-center">
+                        <p className="text-sm text-muted-foreground mb-1">Total Slips</p>
+                        <p className="text-2xl font-bold">{mockSlipDetails.creator.totalSlips}</p>
+                      </CardContent>
+                    </Card>
+                    <Card>
+                      <CardContent className="p-4 text-center">
+                        <p className="text-sm text-muted-foreground mb-1">Total Sales</p>
+                        <p className="text-2xl font-bold text-green-600">${mockSlipDetails.creator.profit.toLocaleString()}</p>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+
+                {/* Active Bet Slips - Empty state for now */}
+                <div>
+                  <h3 className="text-lg font-semibold mb-3">Active Bet Slips</h3>
+                  <Card>
+                    <CardContent className="p-8 text-center text-muted-foreground">
+                      <User className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                      <p>View all slips from this tipster on the Explore page</p>
+                    </CardContent>
+                  </Card>
+                </div>
+              </div>
+            </ScrollArea>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
