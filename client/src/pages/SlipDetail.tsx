@@ -154,11 +154,13 @@ export default function SlipDetail() {
                           </div>
                         )}
                       </div>
-                      <div className="text-right">
-                        <p className="text-lg font-bold text-primary" data-testid={`text-leg-odds-${idx}`}>
-                          {leg.odds}x
-                        </p>
-                      </div>
+                      {isPurchased && (
+                        <div className="text-right">
+                          <p className="text-lg font-bold text-primary" data-testid={`text-leg-odds-${idx}`}>
+                            {leg.odds}x
+                          </p>
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
