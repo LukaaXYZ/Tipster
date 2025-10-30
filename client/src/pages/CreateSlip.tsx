@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
-import { Plus, Trash2, Eye, Play, Clock, Receipt, ChevronDown } from "lucide-react";
+import { Plus, Trash2, Eye } from "lucide-react";
 import { SiNba, SiPremierleague, SiMlb, SiNhl } from "react-icons/si";
 
 interface BetLeg {
@@ -95,37 +95,7 @@ export default function CreateSlip() {
       <main className="flex-1 flex">
         {/* Left Sidebar */}
         <aside className="w-72 border-r bg-card p-4 space-y-4 overflow-y-auto">
-          {/* Live Events */}
-          <button 
-            className="w-full flex items-center justify-between p-3 rounded-md hover-elevate active-elevate-2 text-left"
-            data-testid="button-live-events"
-          >
-            <div className="flex items-center gap-3">
-              <Play className="h-5 w-5 text-primary" />
-              <span className="font-medium">Live Events</span>
-            </div>
-            <Badge variant="secondary" className="bg-primary/10 text-primary">33</Badge>
-          </button>
-
-          {/* Starting Soon */}
-          <button 
-            className="w-full flex items-center gap-3 p-3 rounded-md hover-elevate active-elevate-2 text-left"
-            data-testid="button-starting-soon"
-          >
-            <Clock className="h-5 w-5 text-muted-foreground" />
-            <span className="font-medium">Starting Soon</span>
-          </button>
-
-          {/* My Bets */}
-          <button 
-            className="w-full flex items-center gap-3 p-3 rounded-md hover-elevate active-elevate-2 text-left"
-            data-testid="button-my-bets"
-          >
-            <Receipt className="h-5 w-5 text-muted-foreground" />
-            <span className="font-medium">My Bets</span>
-          </button>
-
-          <div className="border-t pt-4">
+          <div>
             <h3 className="text-sm font-semibold text-muted-foreground mb-3 px-3">Top Sports</h3>
             
             <Accordion type="multiple" className="space-y-1">
