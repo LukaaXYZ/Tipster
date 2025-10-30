@@ -210,6 +210,18 @@ export default function Profile() {
               </div>
               
               <div className="space-y-3 pl-7">
+                <div className="flex items-center gap-4">
+                  <Avatar className="h-20 w-20">
+                    <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
+                      {username.slice(0, 2).toUpperCase()}
+                    </AvatarFallback>
+                  </Avatar>
+                  <Button variant="outline" size="sm" data-testid="button-change-avatar">
+                    <Camera className="h-4 w-4 mr-2" />
+                    Change Profile Picture
+                  </Button>
+                </div>
+                
                 <div className="space-y-2">
                   <Label htmlFor="settings-username">Username</Label>
                   <Input
@@ -228,11 +240,6 @@ export default function Profile() {
                     data-testid="input-settings-email"
                   />
                 </div>
-                
-                <Button variant="outline" size="sm" data-testid="button-change-avatar">
-                  <Camera className="h-4 w-4 mr-2" />
-                  Change Profile Picture
-                </Button>
               </div>
             </div>
 
