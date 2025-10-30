@@ -140,6 +140,12 @@ export default function Dashboard() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <StatCard
+            title="Purchases"
+            value="24"
+            icon={ShoppingCart}
+            description="Total bought"
+          />
+          <StatCard
             title="Total Earnings"
             value={hasCreatedSlips ? "$1,234" : "$0"}
             icon={DollarSign}
@@ -158,12 +164,6 @@ export default function Dashboard() {
             icon={TrendingUp}
             description="Last 30 days"
             trend={hasCreatedSlips ? { value: 5, positive: true } : undefined}
-          />
-          <StatCard
-            title="Purchases"
-            value="24"
-            icon={ShoppingCart}
-            description="Total bought"
           />
         </div>
 
