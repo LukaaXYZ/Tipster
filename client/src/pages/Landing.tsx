@@ -89,8 +89,8 @@ export default function Landing() {
                 className="text-lg px-8 bg-white/20 backdrop-blur border-white/50 text-white hover:bg-white/30"
                 data-testid="button-create-slip"
               >
-                <Plus className="mr-2 h-5 w-5" />
                 Create Bet Slip
+                <Plus className="ml-2 h-5 w-5" />
               </Button>
             </Link>
           </div>
