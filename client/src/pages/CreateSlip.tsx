@@ -12,8 +12,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
 import { Plus, Trash2, Eye } from "lucide-react";
-import { GiTennisRacket } from "react-icons/gi";
-import { SiNba, SiPremierleague, SiMlb, SiNhl } from "react-icons/si";
+import { GiSoccerBall, GiTennisBall, GiBasketballBall, GiBaseballBat, GiAmericanFootballBall, GiHockey } from "react-icons/gi";
 
 interface BetLeg {
   id: string;
@@ -104,7 +103,7 @@ export default function CreateSlip() {
               <AccordionItem value="soccer" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <SiPremierleague className="h-5 w-5 text-purple-600" />
+                    <GiSoccerBall className="h-5 w-5 text-purple-600" />
                     <span className="font-medium">Soccer</span>
                   </div>
                 </AccordionTrigger>
@@ -127,7 +126,7 @@ export default function CreateSlip() {
               <AccordionItem value="tennis" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <GiTennisRacket className="h-5 w-5 text-green-600" />
+                    <GiTennisBall className="h-5 w-5 text-green-600" />
                     <span className="font-medium">Tennis</span>
                   </div>
                 </AccordionTrigger>
@@ -147,7 +146,7 @@ export default function CreateSlip() {
               <AccordionItem value="basketball" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <SiNba className="h-5 w-5 text-orange-500" />
+                    <GiBasketballBall className="h-5 w-5 text-orange-500" />
                     <span className="font-medium">Basketball</span>
                   </div>
                 </AccordionTrigger>
@@ -167,7 +166,7 @@ export default function CreateSlip() {
               <AccordionItem value="baseball" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <SiMlb className="h-5 w-5 text-blue-500" />
+                    <GiBaseballBat className="h-5 w-5 text-blue-500" />
                     <span className="font-medium">Baseball</span>
                   </div>
                 </AccordionTrigger>
@@ -187,7 +186,7 @@ export default function CreateSlip() {
               <AccordionItem value="football" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <SiNba className="h-5 w-5 text-blue-600" />
+                    <GiAmericanFootballBall className="h-5 w-5 text-blue-600" />
                     <span className="font-medium">American Football</span>
                   </div>
                 </AccordionTrigger>
@@ -207,7 +206,7 @@ export default function CreateSlip() {
               <AccordionItem value="hockey" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <SiNhl className="h-5 w-5 text-red-500" />
+                    <GiHockey className="h-5 w-5 text-red-500" />
                     <span className="font-medium">Ice Hockey</span>
                   </div>
                 </AccordionTrigger>
