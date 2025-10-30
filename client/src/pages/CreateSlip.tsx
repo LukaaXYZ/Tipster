@@ -9,9 +9,10 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
-import { Plus, Trash2, Eye } from "lucide-react";
+import { Plus, Trash2, Eye, ChevronUp, ChevronDown } from "lucide-react";
 import { GiSoccerBall, GiTennisBall, GiBasketballBall, GiBaseballBat, GiAmericanFootballBall, GiHockey } from "react-icons/gi";
 
 interface BetLeg {
@@ -22,44 +23,144 @@ interface BetLeg {
   odds: number;
 }
 
+interface Team {
+  name: string;
+  logo: string;
+  abbr: string;
+}
+
+interface Game {
+  id: string;
+  date: string;
+  time: string;
+  homeTeam: Team;
+  awayTeam: Team;
+  homeOdds: number;
+  drawOdds: number | null;
+  awayOdds: number;
+  additionalBets: number;
+}
+
+interface Championship {
+  id: string;
+  name: string;
+  sport: SportType;
+  games: Game[];
+}
+
+// Mock data for championships
+const mockChampionships: Championship[] = [
+  {
+    id: "premier-league",
+    name: "Premier League",
+    sport: "soccer",
+    games: [
+      {
+        id: "1",
+        date: "November 1, 2025",
+        time: "Sat, Nov 01 7:00 PM",
+        homeTeam: { name: "Brighton & Hove Albion FC", logo: "", abbr: "BHA" },
+        awayTeam: { name: "Leeds United", logo: "", abbr: "LEE" },
+        homeOdds: 1.88,
+        drawOdds: 3.80,
+        awayOdds: 4.10,
+        additionalBets: 111,
+      },
+      {
+        id: "2",
+        date: "November 1, 2025",
+        time: "Sat, Nov 01 7:00 PM",
+        homeTeam: { name: "Burnley FC", logo: "", abbr: "BUR" },
+        awayTeam: { name: "Arsenal FC", logo: "", abbr: "ARS" },
+        homeOdds: 11.00,
+        drawOdds: 5.80,
+        awayOdds: 1.29,
+        additionalBets: 111,
+      },
+      {
+        id: "3",
+        date: "November 1, 2025",
+        time: "Sat, Nov 01 7:00 PM",
+        homeTeam: { name: "Crystal Palace FC", logo: "", abbr: "CRY" },
+        awayTeam: { name: "Brentford FC", logo: "", abbr: "BRE" },
+        homeOdds: 1.94,
+        drawOdds: 3.75,
+        awayOdds: 3.90,
+        additionalBets: 111,
+      },
+    ],
+  },
+  {
+    id: "la-liga",
+    name: "La Liga",
+    sport: "soccer",
+    games: [
+      {
+        id: "4",
+        date: "November 2, 2025",
+        time: "Sun, Nov 02 3:00 PM",
+        homeTeam: { name: "Real Madrid", logo: "", abbr: "RMA" },
+        awayTeam: { name: "Barcelona", logo: "", abbr: "BAR" },
+        homeOdds: 2.10,
+        drawOdds: 3.40,
+        awayOdds: 3.50,
+        additionalBets: 125,
+      },
+    ],
+  },
+  {
+    id: "nba",
+    name: "NBA",
+    sport: "basketball",
+    games: [
+      {
+        id: "5",
+        date: "November 1, 2025",
+        time: "Sat, Nov 01 8:00 PM",
+        homeTeam: { name: "Los Angeles Lakers", logo: "", abbr: "LAL" },
+        awayTeam: { name: "Golden State Warriors", logo: "", abbr: "GSW" },
+        homeOdds: 1.90,
+        drawOdds: null,
+        awayOdds: 1.95,
+        additionalBets: 98,
+      },
+    ],
+  },
+];
+
 export default function CreateSlip() {
   const { toast } = useToast();
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
   const [insight, setInsight] = useState("");
   const [legs, setLegs] = useState<BetLeg[]>([]);
-  const [newLeg, setNewLeg] = useState<Partial<BetLeg>>({
-    sport: "basketball",
-    event: "",
-    selection: "",
-    odds: 0,
-  });
+  const [selectedChampionship, setSelectedChampionship] = useState<Championship>(mockChampionships[0]);
+  const [isChampionshipExpanded, setIsChampionshipExpanded] = useState(true);
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const addLeg = () => {
-    if (!newLeg.event || !newLeg.selection || !newLeg.odds) {
-      toast({
-        title: "Missing Information",
-        description: "Please fill in all leg details",
-        variant: "destructive",
-      });
-      return;
-    }
-    
+  const handleOddsClick = (game: Game, selection: 'home' | 'draw' | 'away', odds: number) => {
+    const selectionText = selection === 'home' 
+      ? `${game.homeTeam.name} to win` 
+      : selection === 'draw' 
+      ? 'Draw' 
+      : `${game.awayTeam.name} to win`;
+
     const leg: BetLeg = {
       id: Date.now().toString(),
-      sport: newLeg.sport as SportType,
-      event: newLeg.event,
-      selection: newLeg.selection,
-      odds: newLeg.odds,
+      sport: selectedChampionship.sport,
+      event: `${game.homeTeam.name} vs ${game.awayTeam.name}`,
+      selection: selectionText,
+      odds: odds,
     };
-    
+
     setLegs([...legs, leg]);
-    setNewLeg({ sport: "basketball", event: "", selection: "", odds: 0 });
-    toast({ title: "Leg Added", description: "Bet leg added to your slip" });
+    toast({ 
+      title: "Bet Added", 
+      description: `${selectionText} (${odds}x)` 
+    });
   };
 
   const removeLeg = (id: string) => {
@@ -281,103 +382,165 @@ export default function CreateSlip() {
                 </CardContent>
               </Card>
 
+              {/* Championship & Games Selection */}
               <Card>
-                <CardHeader>
-                  <h2 className="text-xl font-semibold">Add Bet Legs</h2>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label>Sport</Label>
-                      <Select
-                        value={newLeg.sport}
-                        onValueChange={(value) => setNewLeg({ ...newLeg, sport: value as SportType })}
-                      >
-                        <SelectTrigger data-testid="select-sport">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="basketball">Basketball</SelectItem>
-                          <SelectItem value="football">Football</SelectItem>
-                          <SelectItem value="soccer">Soccer</SelectItem>
-                          <SelectItem value="hockey">Hockey</SelectItem>
-                          <SelectItem value="baseball">Baseball</SelectItem>
-                          <SelectItem value="tennis">Tennis</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label>Odds</Label>
-                      <Input
-                        type="number"
-                        step="0.01"
-                        placeholder="2.5"
-                        value={newLeg.odds || ""}
-                        onChange={(e) => setNewLeg({ ...newLeg, odds: parseFloat(e.target.value) })}
-                        data-testid="input-odds"
-                      />
-                    </div>
-
-                    <div className="space-y-2 md:col-span-2">
-                      <Label>Event</Label>
-                      <Input
-                        placeholder="e.g., Lakers vs Warriors"
-                        value={newLeg.event}
-                        onChange={(e) => setNewLeg({ ...newLeg, event: e.target.value })}
-                        data-testid="input-event"
-                      />
-                    </div>
-
-                    <div className="space-y-2 md:col-span-2">
-                      <Label>Selection</Label>
-                      <Input
-                        placeholder="e.g., Lakers to win"
-                        value={newLeg.selection}
-                        onChange={(e) => setNewLeg({ ...newLeg, selection: e.target.value })}
-                        data-testid="input-selection"
-                      />
-                    </div>
+                <CardContent className="p-0">
+                  {/* Championship Header */}
+                  <div 
+                    className="flex items-center justify-between p-4 border-b cursor-pointer hover-elevate"
+                    onClick={() => setIsChampionshipExpanded(!isChampionshipExpanded)}
+                    data-testid="button-championship-header"
+                  >
+                    <h2 className="text-xl font-semibold">{selectedChampionship.name}</h2>
+                    {isChampionshipExpanded ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
                   </div>
 
-                  <Button onClick={addLeg} className="w-full" data-testid="button-add-leg">
-                    <Plus className="mr-2 h-4 w-4" />
-                    Add Leg to Slip
-                  </Button>
+                  {isChampionshipExpanded && (
+                    <div className="divide-y">
+                      {/* Group games by date */}
+                      {Object.entries(
+                        selectedChampionship.games.reduce((acc, game) => {
+                          if (!acc[game.date]) acc[game.date] = [];
+                          acc[game.date].push(game);
+                          return acc;
+                        }, {} as Record<string, Game[]>)
+                      ).map(([date, games]) => (
+                        <div key={date} className="space-y-3 p-4">
+                          <h3 className="text-sm font-medium text-muted-foreground">{date}</h3>
+                          
+                          {games.map((game) => (
+                            <div 
+                              key={game.id} 
+                              className="space-y-3 pb-3"
+                              data-testid={`game-${game.id}`}
+                            >
+                              {/* Game Time & Teams */}
+                              <div className="flex items-center gap-3 text-sm text-muted-foreground">
+                                <span>{game.time}</span>
+                              </div>
 
-                  {legs.length > 0 && (
-                    <div className="space-y-3 pt-4 border-t">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-semibold">Current Legs ({legs.length})</h3>
-                        <Badge variant="secondary" className="text-sm">
-                          Combined Odds: {calculateCombinedOdds().toFixed(2)}x
-                        </Badge>
-                      </div>
-                      
-                      {legs.map((leg) => (
-                        <div key={leg.id} className="border rounded-md p-4 flex items-start justify-between gap-3">
-                          <div className="flex-1 space-y-1">
-                            <div className="flex items-center gap-2">
-                              <SportIcon sport={leg.sport} size="sm" />
-                              <span className="text-sm font-medium">{leg.event}</span>
+                              <div className="flex items-center gap-3">
+                                {/* Home Team */}
+                                <div className="flex items-center gap-2 flex-1">
+                                  <Avatar className="h-6 w-6">
+                                    <AvatarFallback className="text-xs">
+                                      {game.homeTeam.abbr}
+                                    </AvatarFallback>
+                                  </Avatar>
+                                  <span className="text-sm font-medium">{game.homeTeam.name}</span>
+                                </div>
+
+                                {/* Odds Section */}
+                                <div className="flex items-center gap-2">
+                                  <div className="text-xs text-muted-foreground mb-1">1x2</div>
+                                </div>
+
+                                {/* Away Team */}
+                                <div className="flex items-center gap-2 flex-1 justify-end">
+                                  <span className="text-sm font-medium">{game.awayTeam.name}</span>
+                                  <Avatar className="h-6 w-6">
+                                    <AvatarFallback className="text-xs">
+                                      {game.awayTeam.abbr}
+                                    </AvatarFallback>
+                                  </Avatar>
+                                </div>
+                              </div>
+
+                              {/* Odds Buttons Row */}
+                              <div className="flex items-center gap-3">
+                                <div className="flex-1"></div>
+                                
+                                <div className="flex items-center gap-2">
+                                  {/* Home Win */}
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    className="min-w-[80px] flex flex-col items-center gap-1 h-auto py-2"
+                                    onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
+                                    data-testid={`button-odds-home-${game.id}`}
+                                  >
+                                    <span className="text-xs text-muted-foreground">{game.homeTeam.abbr}</span>
+                                    <span className="text-sm font-semibold text-primary">{game.homeOdds.toFixed(2)}</span>
+                                  </Button>
+
+                                  {/* Draw (if applicable) */}
+                                  {game.drawOdds && (
+                                    <Button
+                                      variant="outline"
+                                      size="sm"
+                                      className="min-w-[80px] flex flex-col items-center gap-1 h-auto py-2"
+                                      onClick={() => handleOddsClick(game, 'draw', game.drawOdds!)}
+                                      data-testid={`button-odds-draw-${game.id}`}
+                                    >
+                                      <span className="text-xs text-muted-foreground">Draw</span>
+                                      <span className="text-sm font-semibold text-primary">{game.drawOdds.toFixed(2)}</span>
+                                    </Button>
+                                  )}
+
+                                  {/* Away Win */}
+                                  <Button
+                                    variant="outline"
+                                    size="sm"
+                                    className="min-w-[80px] flex flex-col items-center gap-1 h-auto py-2"
+                                    onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
+                                    data-testid={`button-odds-away-${game.id}`}
+                                  >
+                                    <span className="text-xs text-muted-foreground">{game.awayTeam.abbr}</span>
+                                    <span className="text-sm font-semibold text-primary">{game.awayOdds.toFixed(2)}</span>
+                                  </Button>
+
+                                  {/* Additional Bets Indicator */}
+                                  <Badge variant="secondary" className="ml-2">
+                                    +{game.additionalBets}
+                                  </Badge>
+                                </div>
+
+                                <div className="flex-1"></div>
+                              </div>
                             </div>
-                            <p className="text-sm text-muted-foreground">{leg.selection}</p>
-                            <p className="text-sm font-semibold text-primary">{leg.odds}x</p>
-                          </div>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => removeLeg(leg.id)}
-                            data-testid={`button-remove-leg-${leg.id}`}
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
+                          ))}
                         </div>
                       ))}
                     </div>
                   )}
                 </CardContent>
               </Card>
+
+              {/* Current Bet Slip */}
+              {legs.length > 0 && (
+                <Card>
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <h2 className="text-xl font-semibold">Your Bet Slip ({legs.length})</h2>
+                      <Badge variant="secondary" className="text-sm">
+                        Combined Odds: {calculateCombinedOdds().toFixed(2)}x
+                      </Badge>
+                    </div>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    {legs.map((leg) => (
+                      <div key={leg.id} className="border rounded-md p-4 flex items-start justify-between gap-3">
+                        <div className="flex-1 space-y-1">
+                          <div className="flex items-center gap-2">
+                            <SportIcon sport={leg.sport} size="sm" />
+                            <span className="text-sm font-medium">{leg.event}</span>
+                          </div>
+                          <p className="text-sm text-muted-foreground">{leg.selection}</p>
+                          <p className="text-sm font-semibold text-primary">{leg.odds}x</p>
+                        </div>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => removeLeg(leg.id)}
+                          data-testid={`button-remove-leg-${leg.id}`}
+                        >
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      </div>
+                    ))}
+                  </CardContent>
+                </Card>
+              )}
 
               <div className="flex gap-4">
                 <Button variant="outline" className="flex-1" data-testid="button-preview">
