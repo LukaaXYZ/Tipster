@@ -24,6 +24,7 @@ export default function Wallet() {
   const [balance] = useState(245.50);
   const [addAmount, setAddAmount] = useState("");
   const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
+  const [showCardForm, setShowCardForm] = useState(false);
 
   const handleAddFunds = () => {
     if (!addAmount || parseFloat(addAmount) <= 0) {
@@ -188,7 +189,10 @@ export default function Wallet() {
       <Footer />
 
       {/* Payment Methods Dialog */}
-      <Dialog open={isPaymentDialogOpen} onOpenChange={setIsPaymentDialogOpen}>
+      <Dialog open={isPaymentDialogOpen} onOpenChange={(open) => {
+        setIsPaymentDialogOpen(open);
+        if (!open) setShowCardForm(false); // Reset card form when dialog closes
+      }}>
         <DialogContent className="max-w-md" data-testid="dialog-payment-methods">
           <DialogHeader>
             <DialogTitle>Add ${addAmount}</DialogTitle>
@@ -220,15 +224,71 @@ export default function Wallet() {
             </Button>
             
             {/* Credit/Debit Card */}
-            <Button 
-              className="w-full justify-start" 
-              size="lg"
-              onClick={handlePaymentComplete}
-              data-testid="button-pay-card"
-            >
-              <CreditCard className="h-5 w-5 mr-2" />
-              <span>Pay with Card</span>
-            </Button>
+            <div className="space-y-3">
+              <Button 
+                className="w-full justify-start" 
+                size="lg"
+                variant={showCardForm ? "secondary" : "default"}
+                onClick={() => setShowCardForm(!showCardForm)}
+                data-testid="button-pay-card"
+              >
+                <CreditCard className="h-5 w-5 mr-2" />
+                <span>Pay with Card</span>
+              </Button>
+              
+              {showCardForm && (
+                <div className="space-y-3 p-4 border rounded-lg bg-muted/30">
+                  <div className="space-y-2">
+                    <Label htmlFor="card-number">Card Number</Label>
+                    <Input
+                      id="card-number"
+                      placeholder="1234 5678 9012 3456"
+                      maxLength={19}
+                      data-testid="input-card-number"
+                    />
+                  </div>
+                  
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="space-y-2">
+                      <Label htmlFor="expiry">Expiry Date</Label>
+                      <Input
+                        id="expiry"
+                        placeholder="MM/YY"
+                        maxLength={5}
+                        data-testid="input-expiry"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="cvv">CVV</Label>
+                      <Input
+                        id="cvv"
+                        placeholder="123"
+                        maxLength={4}
+                        data-testid="input-cvv"
+                      />
+                    </div>
+                  </div>
+                  
+                  <div className="space-y-2">
+                    <Label htmlFor="card-name">Name on Card</Label>
+                    <Input
+                      id="card-name"
+                      placeholder="John Doe"
+                      data-testid="input-card-name"
+                    />
+                  </div>
+                  
+                  <Button 
+                    className="w-full" 
+                    size="lg"
+                    onClick={handlePaymentComplete}
+                    data-testid="button-submit-card"
+                  >
+                    Complete Payment
+                  </Button>
+                </div>
+              )}
+            </div>
           </div>
         </DialogContent>
       </Dialog>
