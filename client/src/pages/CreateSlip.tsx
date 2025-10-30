@@ -300,7 +300,6 @@ export default function CreateSlip() {
   const [insight, setInsight] = useState("");
   const [legs, setLegs] = useState<BetLeg[]>([]);
   const [selectedChampionship, setSelectedChampionship] = useState<Championship>(mockChampionships[0]);
-  const [isChampionshipExpanded, setIsChampionshipExpanded] = useState(true);
   const [visibleGamesCount, setVisibleGamesCount] = useState<Record<string, number>>({});
 
   useEffect(() => {
@@ -520,16 +519,13 @@ export default function CreateSlip() {
                 <CardContent className="p-0">
                   {/* Championship Header */}
                   <div 
-                    className="flex items-center justify-between p-4 border-b cursor-pointer hover-elevate"
-                    onClick={() => setIsChampionshipExpanded(!isChampionshipExpanded)}
+                    className="flex items-center justify-between p-4 border-b"
                     data-testid="button-championship-header"
                   >
                     <h2 className="text-xl font-semibold">{selectedChampionship.name}</h2>
-                    {isChampionshipExpanded ? <ChevronUp className="h-5 w-5" /> : <ChevronDown className="h-5 w-5" />}
                   </div>
 
-                  {isChampionshipExpanded && (
-                    <div className="divide-y">
+                  <div className="divide-y">
                       {/* Group games by date */}
                       {Object.entries(
                         selectedChampionship.games
@@ -653,7 +649,6 @@ export default function CreateSlip() {
                         </div>
                       )}
                     </div>
-                  )}
                 </CardContent>
               </Card>
 
