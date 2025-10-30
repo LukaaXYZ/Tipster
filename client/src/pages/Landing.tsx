@@ -31,12 +31,6 @@ export default function Landing() {
     },
   ];
 
-  const steps = [
-    { number: 1, title: "Create a Slip", description: "Build your betting slip with predictions" },
-    { number: 2, title: "Buy a Slip", description: "Browse and purchase tips from top tipsters" },
-    { number: 3, title: "Win or Refund", description: "Only pay when the tip wins" },
-  ];
-
   const topTipsters = [
     { username: "BetMaster", winRate: 72, earnings: "$12,450", rating: 4.9 },
     { username: "ProPredictor", winRate: 68, earnings: "$10,230", rating: 4.8 },
@@ -98,30 +92,6 @@ export default function Landing() {
               <p className="text-3xl font-bold">500+</p>
               <p className="text-sm text-white/80">Active Tipsters</p>
             </div>
-          </div>
-        </div>
-      </section>
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">How It Works</h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Get started in three simple steps
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-            {steps.map((step) => (
-              <Card key={step.number} className="text-center hover-elevate">
-                <CardContent className="p-8">
-                  <div className="w-16 h-16 rounded-full bg-primary text-primary-foreground flex items-center justify-center text-2xl font-bold mx-auto mb-4">
-                    {step.number}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">{step.title}</h3>
-                  <p className="text-muted-foreground">{step.description}</p>
-                </CardContent>
-              </Card>
-            ))}
           </div>
         </div>
       </section>
