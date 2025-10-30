@@ -6,12 +6,12 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
-import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
-import { Clock, Star, TrendingUp, Shield, Lock, Unlock, Flame, Trophy, User } from "lucide-react";
+import { Clock, Star, TrendingUp, Shield, Lock, Unlock, Flame, Trophy, User, Wallet, CreditCard } from "lucide-react";
+import { SiApplepay, SiPaypal } from "react-icons/si";
 
 const mockSlipDetails = {
   id: "1",
@@ -59,6 +59,9 @@ export default function SlipDetail() {
   const { toast } = useToast();
   const [isPurchased, setIsPurchased] = useState(false);
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
+  
+  // Mock wallet balance - in real app this would come from user data
+  const walletBalance = 25.50;
 
   const handlePurchase = () => {
     setIsPurchased(true);
@@ -245,30 +248,59 @@ export default function SlipDetail() {
                 </div>
 
                 {!isPurchased && (
-                  <AlertDialog>
-                    <AlertDialogTrigger asChild>
-                      <Button className="w-full" size="lg" data-testid="button-buy-slip">
-                        <Lock className="mr-2 h-4 w-4" />
-                        Purchase & Unlock - ${mockSlipDetails.price}
+                  <div className="space-y-3">
+                    <p className="text-sm font-medium text-muted-foreground">Select Payment Method</p>
+                    
+                    {/* Wallet Balance Option */}
+                    {walletBalance >= mockSlipDetails.price && (
+                      <Button 
+                        className="w-full justify-between" 
+                        size="lg" 
+                        variant="outline"
+                        onClick={handlePurchase}
+                        data-testid="button-pay-wallet"
+                      >
+                        <div className="flex items-center gap-2">
+                          <Wallet className="h-5 w-5" />
+                          <span>Wallet Balance</span>
+                        </div>
+                        <span className="font-semibold">${walletBalance.toFixed(2)}</span>
                       </Button>
-                    </AlertDialogTrigger>
-                    <AlertDialogContent>
-                      <AlertDialogHeader>
-                        <AlertDialogTitle>Confirm Purchase</AlertDialogTitle>
-                        <AlertDialogDescription>
-                          You are about to buy "{mockSlipDetails.title}" for ${mockSlipDetails.price}.
-                          <br /><br />
-                          <strong>Remember:</strong> You will be automatically refunded if the betslip loses. The bet details will be unlocked immediately after purchase.
-                        </AlertDialogDescription>
-                      </AlertDialogHeader>
-                      <AlertDialogFooter>
-                        <AlertDialogCancel data-testid="button-cancel-purchase">Cancel</AlertDialogCancel>
-                        <AlertDialogAction onClick={handlePurchase} data-testid="button-confirm-purchase">
-                          Confirm Purchase
-                        </AlertDialogAction>
-                      </AlertDialogFooter>
-                    </AlertDialogContent>
-                  </AlertDialog>
+                    )}
+                    
+                    {/* Apple Pay */}
+                    <Button 
+                      className="w-full justify-start bg-black hover:bg-black/90 text-white" 
+                      size="lg"
+                      onClick={handlePurchase}
+                      data-testid="button-pay-apple"
+                    >
+                      <SiApplepay className="h-6 w-6 mr-2" />
+                      <span>Pay with Apple Pay</span>
+                    </Button>
+                    
+                    {/* PayPal */}
+                    <Button 
+                      className="w-full justify-start bg-[#0070ba] hover:bg-[#005ea6] text-white" 
+                      size="lg"
+                      onClick={handlePurchase}
+                      data-testid="button-pay-paypal"
+                    >
+                      <SiPaypal className="h-5 w-5 mr-2" />
+                      <span>Pay with PayPal</span>
+                    </Button>
+                    
+                    {/* Credit/Debit Card */}
+                    <Button 
+                      className="w-full justify-start" 
+                      size="lg"
+                      onClick={handlePurchase}
+                      data-testid="button-pay-card"
+                    >
+                      <CreditCard className="h-5 w-5 mr-2" />
+                      <span>Pay with Card</span>
+                    </Button>
+                  </div>
                 )}
 
                 {isPurchased && (
