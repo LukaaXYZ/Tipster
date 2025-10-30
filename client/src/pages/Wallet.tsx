@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { Wallet as WalletIcon, Plus, ArrowUpRight, ArrowDownLeft, DollarSign, CreditCard, Minus } from "lucide-react";
+import { Wallet as WalletIcon, Plus, ArrowUpRight, ArrowDownLeft, DollarSign, CreditCard } from "lucide-react";
 import { SiApplepay, SiPaypal } from "react-icons/si";
 
 const transactions = [
@@ -23,9 +23,7 @@ export default function Wallet() {
   const { toast } = useToast();
   const [balance] = useState(245.50);
   const [addAmount, setAddAmount] = useState("");
-  const [withdrawAmount, setWithdrawAmount] = useState("");
   const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
-  const [isWithdrawDialogOpen, setIsWithdrawDialogOpen] = useState(false);
   const [showCardForm, setShowCardForm] = useState(false);
 
   const handleAddFunds = () => {
@@ -50,39 +48,6 @@ export default function Wallet() {
     setIsPaymentDialogOpen(false);
     setAddAmount("");
     console.log("Added funds:", addAmount);
-  };
-
-  const handleWithdraw = () => {
-    if (!withdrawAmount || parseFloat(withdrawAmount) <= 0) {
-      toast({
-        title: "Invalid Amount",
-        description: "Please enter a valid amount to withdraw",
-        variant: "destructive",
-      });
-      return;
-    }
-    
-    if (parseFloat(withdrawAmount) > balance) {
-      toast({
-        title: "Insufficient Funds",
-        description: "You don't have enough balance to withdraw this amount",
-        variant: "destructive",
-      });
-      return;
-    }
-    
-    // Open withdrawal dialog
-    setIsWithdrawDialogOpen(true);
-  };
-
-  const handleWithdrawComplete = () => {
-    toast({
-      title: "Withdrawal Requested",
-      description: `$${withdrawAmount} withdrawal has been initiated. Funds will arrive in 2-3 business days.`,
-    });
-    setIsWithdrawDialogOpen(false);
-    setWithdrawAmount("");
-    console.log("Withdrew funds:", withdrawAmount);
   };
 
   return (
@@ -167,70 +132,6 @@ export default function Wallet() {
                   size="sm"
                   onClick={() => setAddAmount("200")}
                   data-testid="button-preset-200"
-                >
-                  $200
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card>
-            <CardHeader>
-              <h2 className="text-xl font-semibold">Withdraw Funds</h2>
-            </CardHeader>
-            <CardContent className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="withdraw-amount">Amount</Label>
-                <div className="flex gap-2">
-                  <div className="relative flex-1">
-                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                    <Input
-                      id="withdraw-amount"
-                      type="number"
-                      placeholder="Enter amount"
-                      className="pl-9"
-                      value={withdrawAmount}
-                      onChange={(e) => setWithdrawAmount(e.target.value)}
-                      data-testid="input-withdraw-amount"
-                    />
-                  </div>
-                  <Button onClick={handleWithdraw} variant="outline" data-testid="button-withdraw">
-                    <Minus className="mr-2 h-4 w-4" />
-                    Withdraw
-                  </Button>
-                </div>
-              </div>
-              
-              <div className="flex gap-2">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setWithdrawAmount("25")}
-                  data-testid="button-withdraw-preset-25"
-                >
-                  $25
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setWithdrawAmount("50")}
-                  data-testid="button-withdraw-preset-50"
-                >
-                  $50
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setWithdrawAmount("100")}
-                  data-testid="button-withdraw-preset-100"
-                >
-                  $100
-                </Button>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={() => setWithdrawAmount("200")}
-                  data-testid="button-withdraw-preset-200"
                 >
                   $200
                 </Button>
@@ -388,41 +289,6 @@ export default function Wallet() {
                 </div>
               )}
             </div>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* Withdrawal Dialog */}
-      <Dialog open={isWithdrawDialogOpen} onOpenChange={setIsWithdrawDialogOpen}>
-        <DialogContent className="max-w-md" data-testid="dialog-withdrawal">
-          <DialogHeader>
-            <DialogTitle>Withdraw ${withdrawAmount}</DialogTitle>
-          </DialogHeader>
-          
-          <div className="space-y-4 pt-4">
-            <p className="text-sm font-medium text-muted-foreground">Select Withdrawal Method</p>
-            
-            {/* Bank Account */}
-            <Button 
-              className="w-full justify-start" 
-              size="lg"
-              onClick={handleWithdrawComplete}
-              data-testid="button-withdraw-bank"
-            >
-              <CreditCard className="h-5 w-5 mr-2" />
-              <span>Bank Account</span>
-            </Button>
-            
-            {/* PayPal */}
-            <Button 
-              className="w-full justify-start bg-[#0070ba] hover:bg-[#005ea6] text-white" 
-              size="lg"
-              onClick={handleWithdrawComplete}
-              data-testid="button-withdraw-paypal"
-            >
-              <SiPaypal className="h-5 w-5 mr-2" />
-              <span>PayPal</span>
-            </Button>
           </div>
         </DialogContent>
       </Dialog>
