@@ -838,7 +838,7 @@ export default function Explore() {
               {displayedLeaders.map((tipster, index) => (
                 <Link key={tipster.rank} href={`/profile/${tipster.username}`}>
                   <div 
-                    className={`flex items-center gap-6 p-4 hover-elevate cursor-pointer ${index !== displayedLeaders.length - 1 ? 'border-b' : ''}`}
+                    className={`flex items-center gap-4 p-4 hover-elevate cursor-pointer ${index !== displayedLeaders.length - 1 ? 'border-b' : ''}`}
                     data-testid={`row-tipster-${tipster.rank}`}
                   >
                     {/* Rank Number */}
@@ -847,37 +847,34 @@ export default function Explore() {
                     </div>
 
                     {/* Avatar & Name */}
-                    <div className="flex items-center gap-3 min-w-0">
+                    <div className="flex items-center gap-3 flex-1 min-w-0">
                       <Avatar className="h-12 w-12">
                         <AvatarFallback className="text-sm bg-primary text-primary-foreground">
                           {tipster.username.slice(0, 2).toUpperCase()}
                         </AvatarFallback>
                       </Avatar>
-                      <div className="min-w-0">
-                        <h4 className="font-semibold whitespace-nowrap" data-testid={`text-tipster-${tipster.rank}`}>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-semibold truncate" data-testid={`text-tipster-${tipster.rank}`}>
                           {tipster.username}
                         </h4>
-                        <p className="text-sm text-muted-foreground whitespace-nowrap">{tipster.totalSlips} slips</p>
+                        <p className="text-sm text-muted-foreground">{tipster.totalSlips} slips</p>
                       </div>
                     </div>
 
-                    {/* Spacer */}
-                    <div className="flex-1 hidden md:block" />
-
                     {/* Win Rate */}
-                    <div className="text-right shrink-0">
+                    <div className="text-right hidden sm:block">
                       <p className="text-sm text-muted-foreground mb-1">Win Rate</p>
                       <p className="text-lg font-bold text-green-600">+{tipster.winRate}%</p>
                     </div>
 
                     {/* Avg Odds */}
-                    <div className="text-right shrink-0 hidden sm:block">
+                    <div className="text-right hidden md:block">
                       <p className="text-sm text-muted-foreground mb-1">Avg Odds</p>
                       <p className="text-lg font-bold">{tipster.avgOdds}x</p>
                     </div>
 
                     {/* Profit */}
-                    <div className="text-right shrink-0">
+                    <div className="text-right">
                       <p className="text-sm text-muted-foreground mb-1">Profit</p>
                       <p className="text-lg font-bold text-green-600">${tipster.profit.toLocaleString()}</p>
                     </div>
