@@ -807,11 +807,11 @@ export default function Explore() {
               {visibleSlipRows > 1 && (
                 <Button 
                   variant="outline" 
-                  size="sm"
+                  size="lg"
                   onClick={() => setVisibleSlipRows(1)}
                   data-testid="button-show-less-slips"
                 >
-                  <Minus className="h-4 w-4" />
+                  <Minus className="h-5 w-5" />
                 </Button>
               )}
             </div>
