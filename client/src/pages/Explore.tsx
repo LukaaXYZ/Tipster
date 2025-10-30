@@ -1040,9 +1040,19 @@ export default function Explore() {
                             <span className="text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
                           </div>
                         </div>
-                        <Link href={`/profile/${slip.creator.username}`}>
-                          <Button variant="outline" size="sm">View Profile</Button>
-                        </Link>
+                        <Button 
+                          variant="outline" 
+                          size="sm"
+                          onClick={() => {
+                            const tipster = leaderboardData.find(t => t.username === slip.creator.username);
+                            if (tipster) {
+                              setSelectedTipster(tipster);
+                              setIsProfileDialogOpen(true);
+                            }
+                          }}
+                        >
+                          View Profile
+                        </Button>
                       </div>
 
                       {/* Purchase Button */}
