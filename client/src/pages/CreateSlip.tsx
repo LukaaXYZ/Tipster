@@ -647,7 +647,8 @@ export default function CreateSlip() {
                             onClick={() => handleLoadMore(selectedChampionship.id, selectedChampionship.games.length)}
                             data-testid="button-load-more"
                           >
-                            Load More ({selectedChampionship.games.length - getVisibleGamesCount(selectedChampionship.id)} more games)
+                            Load More
+                            <ChevronDown className="ml-2 h-4 w-4" />
                           </Button>
                         </div>
                       )}
