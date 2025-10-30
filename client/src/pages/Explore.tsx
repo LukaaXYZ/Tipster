@@ -371,29 +371,19 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
               </Badge>
             )}
           </div>
-          <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white gap-1 shrink-0 text-xs">
-            <Flame className="h-2.5 w-2.5" />
-            Hot
-          </Badge>
+          {slip.salesCount !== undefined && (
+            <div className="flex items-center gap-1 text-xs text-orange-600 font-medium shrink-0">
+              <Flame className="h-3 w-3" />
+              <span>{slip.salesCount} sold</span>
+            </div>
+          )}
         </div>
 
-        <h3 className="font-semibold text-xs leading-tight line-clamp-2" data-testid={`text-slip-title-${slip.id}`}>
-          {slip.title}
-        </h3>
-
-        <div className="flex items-center gap-2">
-          <div>
-            <p className="text-xs text-muted-foreground">Odds</p>
-            <p className="text-sm font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
-              {slip.odds}x
-            </p>
-          </div>
-          <div>
-            <p className="text-xs text-muted-foreground">Price</p>
-            <p className="text-sm font-bold" data-testid={`text-price-${slip.id}`}>
-              ${slip.price}
-            </p>
-          </div>
+        <div className="text-center py-3">
+          <p className="text-xs text-muted-foreground mb-1">Odds</p>
+          <p className="text-3xl font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
+            {slip.odds}x
+          </p>
         </div>
 
         <div className="flex items-center gap-1.5">
@@ -409,13 +399,6 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
             <p className="text-xs text-muted-foreground">{slip.creator.winRate}% win</p>
           </div>
         </div>
-
-        {slip.salesCount !== undefined && (
-          <div className="flex items-center gap-1 text-xs text-orange-600 font-medium">
-            <Flame className="h-2.5 w-2.5" />
-            <span>{slip.salesCount} sold</span>
-          </div>
-        )}
 
         <Link href={`/slip/${slip.id}`} onClick={(e) => e.stopPropagation()}>
           <Button 
