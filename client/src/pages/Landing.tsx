@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Link } from "wouter";
 import { TrendingUp, Shield, DollarSign, Trophy, ArrowRight, CheckCircle2, Star } from "lucide-react";
 import heroImage from "@assets/generated_images/Sports_betting_hero_background_9a1207b7.png";
@@ -32,10 +33,24 @@ export default function Landing() {
   ];
 
   const topTipsters = [
-    { username: "BetMaster", winRate: 72, earnings: "$12,450", rating: 4.9 },
-    { username: "ProPredictor", winRate: 68, earnings: "$10,230", rating: 4.8 },
-    { username: "OddsGuru", winRate: 65, earnings: "$8,920", rating: 4.7 },
+    { rank: 1, username: "BetMaster", winRate: 72, avgOdds: 4.2, totalSlips: 234 },
+    { rank: 2, username: "ProPredictor", winRate: 68, avgOdds: 5.1, totalSlips: 198 },
+    { rank: 3, username: "OddsGuru", winRate: 65, avgOdds: 6.8, totalSlips: 276 },
   ];
+  
+  const getRankBadgeColor = (rank: number) => {
+    if (rank === 1) return "bg-gradient-to-br from-yellow-400 to-yellow-600";
+    if (rank === 2) return "bg-gradient-to-br from-gray-300 to-gray-500";
+    if (rank === 3) return "bg-gradient-to-br from-amber-600 to-amber-800";
+    return "bg-primary";
+  };
+
+  const getRankSuffix = (rank: number) => {
+    if (rank === 1) return "st";
+    if (rank === 2) return "nd";
+    if (rank === 3) return "rd";
+    return "th";
+  };
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -128,28 +143,63 @@ export default function Landing() {
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-            {topTipsters.map((tipster, idx) => (
-              <Card key={idx} className="hover-elevate">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+            {topTipsters.map((tipster) => (
+              <Card 
+                key={tipster.rank}
+                className="hover-elevate cursor-pointer relative"
+                data-testid={`card-champion-${tipster.rank}`}
+              >
                 <CardContent className="p-6 text-center">
-                  <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-2xl font-bold mx-auto mb-4 text-primary">
-                    #{idx + 1}
-                  </div>
-                  <h3 className="text-xl font-semibold mb-2">{tipster.username}</h3>
-                  <div className="flex items-center justify-center gap-1 text-yellow-500 mb-3">
-                    <Star className="h-4 w-4 fill-current" />
-                    <span className="text-foreground font-medium">{tipster.rating}</span>
-                  </div>
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Win Rate:</span>
-                      <span className="font-semibold">{tipster.winRate}%</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Earnings:</span>
-                      <span className="font-semibold text-green-600">{tipster.earnings}</span>
+                  {/* Rank Badge - Top Left */}
+                  <div className="absolute top-3 left-3">
+                    <div className={`${getRankBadgeColor(tipster.rank)} text-white rounded-full w-10 h-10 flex items-center justify-center font-bold shadow-lg text-sm`}>
+                      {tipster.rank}<sup className="text-[10px]">{getRankSuffix(tipster.rank)}</sup>
                     </div>
                   </div>
+
+                  {/* Avatar */}
+                  <div className="mt-2 mb-4 flex justify-center">
+                    <Avatar className="h-20 w-20">
+                      <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
+                        {tipster.username.slice(0, 2).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                  </div>
+
+                  {/* Name */}
+                  <h3 className="text-xl font-bold mb-1" data-testid={`text-champion-${tipster.rank}`}>
+                    {tipster.username}
+                  </h3>
+                  <p className="text-sm text-muted-foreground mb-4">{tipster.totalSlips} slips</p>
+
+                  {/* Stats Grid */}
+                  <div className="grid grid-cols-3 gap-3 mb-4">
+                    <div>
+                      <p className="text-xs text-muted-foreground mb-1">Slips</p>
+                      <p className="text-lg font-bold">{tipster.totalSlips}</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground mb-1">Win</p>
+                      <p className="text-lg font-bold text-green-600">{tipster.winRate}%</p>
+                    </div>
+                    <div>
+                      <p className="text-xs text-muted-foreground mb-1">Avg</p>
+                      <p className="text-lg font-bold text-primary">{tipster.avgOdds}x</p>
+                    </div>
+                  </div>
+
+                  {/* Profile Button */}
+                  <Link href="/explore">
+                    <Button 
+                      variant="outline" 
+                      size="sm" 
+                      className="w-full" 
+                      data-testid={`button-profile-${tipster.rank}`}
+                    >
+                      View Profile
+                    </Button>
+                  </Link>
                 </CardContent>
               </Card>
             ))}
