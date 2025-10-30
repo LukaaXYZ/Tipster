@@ -36,6 +36,7 @@ const mockSlipDetails = {
       odds: 2.4,
       sport: "basketball" as SportType,
       league: "NBA",
+      startTime: "7:30 PM EST",
     },
     {
       event: "Kansas City Chiefs vs Denver Broncos",
@@ -43,6 +44,7 @@ const mockSlipDetails = {
       odds: 2.17,
       sport: "football" as SportType,
       league: "NFL",
+      startTime: "8:20 PM EST",
     },
   ],
   insight: "Lakers have dominated at home this season with a 12-3 record. Warriors are on a 3-game road losing streak. Chiefs have covered the spread in 8 of their last 10 games, and Broncos defense has struggled against top-tier offenses.",
@@ -118,40 +120,46 @@ export default function SlipDetail() {
                   {mockSlipDetails.legsCount}-leg parlay
                 </Badge>
               </div>
-              
-              <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap">
-                <div className="flex items-center gap-1">
-                  <Clock className="h-4 w-4" />
-                  <span>Starts in {mockSlipDetails.startsIn}</span>
-                </div>
-                <div className="flex items-center gap-1">
-                  <TrendingUp className="h-4 w-4" />
-                  <span className="font-semibold text-primary">{mockSlipDetails.odds}x combined odds</span>
-                </div>
-                {mockSlipDetails.isTrending && mockSlipDetails.salesCount && (
-                  <div className="flex items-center gap-1 text-orange-600 font-medium">
-                    <Flame className="h-4 w-4" />
-                    <span>{mockSlipDetails.salesCount} purchased today</span>
-                  </div>
-                )}
-              </div>
             </div>
 
             <Card>
-              <CardHeader className="flex flex-row items-center justify-between">
-                <h2 className="text-xl font-semibold">Bet Legs</h2>
-                {!isPurchased && (
-                  <div className="flex items-center gap-1 text-sm text-muted-foreground">
-                    <Lock className="h-4 w-4" />
-                    <span>Purchase to unlock picks</span>
+              <CardHeader>
+                <div className="flex items-center justify-between mb-3">
+                  <h2 className="text-xl font-semibold">Bet Legs</h2>
+                  {!isPurchased && (
+                    <div className="flex items-center gap-1 text-sm text-muted-foreground">
+                      <Lock className="h-4 w-4" />
+                      <span>Purchase to unlock picks</span>
+                    </div>
+                  )}
+                  {isPurchased && (
+                    <div className="flex items-center gap-1 text-sm text-green-600">
+                      <Unlock className="h-4 w-4" />
+                      <span>Unlocked</span>
+                    </div>
+                  )}
+                </div>
+                
+                <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap">
+                  <div className="flex items-center gap-1">
+                    <Clock className="h-4 w-4" />
+                    <span>First game: {mockSlipDetails.legs[0].startTime}</span>
                   </div>
-                )}
-                {isPurchased && (
-                  <div className="flex items-center gap-1 text-sm text-green-600">
-                    <Unlock className="h-4 w-4" />
-                    <span>Unlocked</span>
+                  <div className="flex items-center gap-1">
+                    <Clock className="h-4 w-4" />
+                    <span>Last game: {mockSlipDetails.legs[mockSlipDetails.legs.length - 1].startTime}</span>
                   </div>
-                )}
+                  <div className="flex items-center gap-1">
+                    <TrendingUp className="h-4 w-4" />
+                    <span className="font-semibold text-primary">{mockSlipDetails.odds}x combined odds</span>
+                  </div>
+                  {mockSlipDetails.isTrending && mockSlipDetails.salesCount && (
+                    <div className="flex items-center gap-1 text-orange-600 font-medium">
+                      <Flame className="h-4 w-4" />
+                      <span>{mockSlipDetails.salesCount} purchased today</span>
+                    </div>
+                  )}
+                </div>
               </CardHeader>
               <CardContent className="space-y-4">
                 {mockSlipDetails.legs.map((leg, idx) => (
