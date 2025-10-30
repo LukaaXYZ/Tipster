@@ -423,11 +423,11 @@ export default function CreateSlip() {
                                   <Button
                                     variant="outline"
                                     size="sm"
-                                    className="w-[90px] flex flex-col items-center gap-1 h-auto py-2"
+                                    className="min-w-[90px] max-w-[140px] flex flex-col items-center gap-1 h-auto py-2 px-3"
                                     onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
                                     data-testid={`button-odds-home-${game.id}`}
                                   >
-                                    <span className="text-xs text-muted-foreground">{game.homeTeam.name}</span>
+                                    <span className="text-xs text-muted-foreground text-center line-clamp-1">{game.homeTeam.name}</span>
                                     <span className="text-sm font-semibold text-primary">{game.homeOdds.toFixed(2)}</span>
                                   </Button>
 
@@ -452,11 +452,11 @@ export default function CreateSlip() {
                                   <Button
                                     variant="outline"
                                     size="sm"
-                                    className="w-[90px] flex flex-col items-center gap-1 h-auto py-2"
+                                    className="min-w-[90px] max-w-[140px] flex flex-col items-center gap-1 h-auto py-2 px-3"
                                     onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
                                     data-testid={`button-odds-away-${game.id}`}
                                   >
-                                    <span className="text-xs text-muted-foreground">{game.awayTeam.name}</span>
+                                    <span className="text-xs text-muted-foreground text-center line-clamp-1">{game.awayTeam.name}</span>
                                     <span className="text-sm font-semibold text-primary">{game.awayOdds.toFixed(2)}</span>
                                   </Button>
 
