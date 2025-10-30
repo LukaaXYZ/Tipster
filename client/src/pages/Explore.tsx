@@ -952,11 +952,14 @@ export default function Explore() {
             
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
               {displayedSlips.map((slip) => (
-                <Dialog key={slip.id}>
+                <Dialog key={slip.id} open={selectedSlip?.id === slip.id} onOpenChange={(open) => {
+                  if (!open) setSelectedSlip(null);
+                }}>
                   <DialogTrigger asChild>
                     <button 
                       className="text-left w-full"
                       data-testid={`button-open-slip-${slip.id}`}
+                      onClick={() => setSelectedSlip(slip)}
                     >
                       <CompactSlipCard slip={slip} />
                     </button>
@@ -1046,6 +1049,7 @@ export default function Explore() {
                           onClick={() => {
                             const tipster = leaderboardData.find(t => t.username === slip.creator.username);
                             if (tipster) {
+                              setSelectedSlip(null); // Close the slip dialog first
                               setSelectedTipster(tipster);
                               setIsProfileDialogOpen(true);
                             }
