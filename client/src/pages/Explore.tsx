@@ -1330,7 +1330,7 @@ export default function Explore() {
                       </Card>
                       <Card>
                         <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Profit</p>
+                          <p className="text-sm text-muted-foreground mb-1">Total Sales</p>
                           <p className="text-2xl font-bold text-green-600">${selectedTipster.profit.toLocaleString()}</p>
                         </CardContent>
                       </Card>
