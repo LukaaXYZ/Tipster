@@ -299,16 +299,6 @@ export default function Dashboard() {
                                 </div>
                               </div>
                             </div>
-
-                            {/* Tipster's Insight */}
-                            <Card>
-                              <CardHeader>
-                                <h3 className="text-lg font-semibold">Tipster's Insight</h3>
-                              </CardHeader>
-                              <CardContent>
-                                <p className="text-muted-foreground">{slip.insight}</p>
-                              </CardContent>
-                            </Card>
                           </div>
                         </ScrollArea>
                       </DialogContent>

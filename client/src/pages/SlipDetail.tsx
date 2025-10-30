@@ -171,15 +171,6 @@ export default function SlipDetail() {
                 </div>
               </CardContent>
             </Card>
-
-            <Card>
-              <CardHeader>
-                <h2 className="text-xl font-semibold">Tipster's Insight</h2>
-              </CardHeader>
-              <CardContent>
-                <p className="text-muted-foreground">{mockSlipDetails.insight}</p>
-              </CardContent>
-            </Card>
           </div>
 
           <div className="space-y-6">
