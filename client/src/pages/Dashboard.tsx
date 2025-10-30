@@ -5,10 +5,11 @@ import StatCard from "@/components/StatCard";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { DollarSign, TrendingUp, ShoppingCart, FileText, CheckCircle2, XCircle, Clock, Plus, Lightbulb, Trophy, Unlock } from "lucide-react";
+import { DollarSign, TrendingUp, ShoppingCart, FileText, CheckCircle2, XCircle, Clock, Plus, Lightbulb, Trophy, Unlock, Star } from "lucide-react";
 import { Link } from "wouter";
 import SportIcon, { SportType } from "@/components/SportIcon";
 
@@ -22,6 +23,7 @@ const purchasedSlips = [
     sports: ["basketball" as SportType, "football" as SportType],
     odds: 5.2,
     legsCount: 2,
+    creator: "ProTipster",
     legs: [
       {
         event: "Los Angeles Lakers vs Golden State Warriors",
@@ -49,6 +51,7 @@ const purchasedSlips = [
     sports: ["soccer" as SportType],
     odds: 7.5,
     legsCount: 3,
+    creator: "OddsGuru",
     legs: [
       {
         event: "Arsenal vs Liverpool",
@@ -83,6 +86,7 @@ const purchasedSlips = [
     sports: ["basketball" as SportType],
     odds: 3.1,
     legsCount: 2,
+    creator: "BetMaster",
     legs: [
       {
         event: "Phoenix Suns vs Boston Celtics",
@@ -207,94 +211,104 @@ export default function Dashboard() {
                           View
                         </Button>
                       </DialogTrigger>
-                      <DialogContent className="max-w-3xl max-h-[85vh]">
+                      <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-slip-detail">
                         <DialogHeader>
-                          <div className="flex items-center gap-2 mb-2 flex-wrap">
-                            {slip.sports.map((sport, idx) => (
-                              <SportIcon key={idx} sport={sport} showLabel size="sm" />
-                            ))}
-                            <Badge variant="secondary" className="ml-auto">
-                              {slip.legsCount}-leg parlay
-                            </Badge>
-                          </div>
-                          <DialogTitle className="text-2xl">{slip.title}</DialogTitle>
-                          <div className="flex items-center gap-2 pt-2">
-                            <Badge
-                              variant="outline"
-                              className={getStatusColor(slip.status)}
-                            >
-                              <span className="flex items-center gap-1">
-                                {getStatusIcon(slip.status)}
-                                {slip.status}
-                              </span>
-                            </Badge>
-                            <span className="text-sm text-muted-foreground">
-                              Combined odds: <span className="font-bold text-primary">{slip.odds}x</span>
-                            </span>
-                          </div>
-                        </DialogHeader>
-                        
-                        <ScrollArea className="max-h-[calc(85vh-200px)] pr-4">
-                          <div className="space-y-6">
-                            {/* Purchase Summary */}
-                            <Card>
-                              <CardContent className="p-4">
-                                <div>
-                                  <p className="text-sm text-muted-foreground mb-1">Paid</p>
-                                  <p className="text-2xl font-bold">${slip.price}</p>
-                                </div>
-                              </CardContent>
-                            </Card>
-
-                            {/* Bet Legs */}
-                            <div>
-                              <div className="flex items-center justify-between mb-3">
-                                <h3 className="text-lg font-semibold">Bet Legs</h3>
-                                <div className="flex items-center gap-1 text-sm text-green-600">
-                                  <Unlock className="h-4 w-4" />
-                                  <span>Unlocked</span>
-                                </div>
-                              </div>
-                              <div className="space-y-3">
-                                {slip.legs.map((leg, idx) => (
-                                  <Card key={idx}>
-                                    <CardContent className="p-4">
-                                      <div className="flex items-start justify-between gap-2">
-                                        <div className="flex-1">
-                                          <div className="flex items-center gap-2 mb-2">
-                                            <SportIcon sport={leg.sport} size="sm" />
-                                            <Badge variant="outline" className="text-xs">{leg.league}</Badge>
-                                          </div>
-                                          <p className="font-medium mb-2">{leg.event}</p>
-                                          <div className="bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-md px-3 py-2">
-                                            <div className="flex items-center gap-2">
-                                              <Unlock className="h-4 w-4 text-green-600" />
-                                              <p className="text-sm font-semibold text-green-800 dark:text-green-300">
-                                                {leg.selection}
-                                              </p>
-                                            </div>
-                                          </div>
-                                        </div>
-                                        <div className="text-right">
-                                          <p className="text-lg font-bold text-primary">
-                                            {leg.odds}x
-                                          </p>
-                                        </div>
-                                      </div>
-                                    </CardContent>
-                                  </Card>
+                          <div className="flex items-start justify-between gap-4">
+                            <div className="flex-1">
+                              <DialogTitle className="text-2xl mb-2">{slip.title}</DialogTitle>
+                              <div className="flex items-center gap-2 flex-wrap">
+                                {slip.sports.map((sport, idx) => (
+                                  <SportIcon key={idx} sport={sport} size="sm" />
                                 ))}
-                                
-                                <div className="flex justify-between items-center pt-2 border-t">
-                                  <span className="font-semibold">Combined Odds:</span>
-                                  <span className="text-2xl font-bold text-primary">
-                                    {slip.odds}x
+                                <Badge
+                                  variant="outline"
+                                  className={getStatusColor(slip.status)}
+                                >
+                                  <span className="flex items-center gap-1">
+                                    {getStatusIcon(slip.status)}
+                                    {slip.status}
                                   </span>
-                                </div>
+                                </Badge>
+                                <Badge variant="secondary">
+                                  {slip.legsCount}-leg parlay
+                                </Badge>
                               </div>
                             </div>
                           </div>
-                        </ScrollArea>
+                        </DialogHeader>
+
+                        <div className="space-y-6 pt-4">
+                          {/* Bet Legs - Unlocked */}
+                          <div className="space-y-3">
+                            <div className="flex items-center justify-between">
+                              <h3 className="font-semibold text-lg">Bet Legs</h3>
+                              <div className="flex items-center gap-1 text-sm text-green-600">
+                                <Unlock className="h-4 w-4" />
+                                <span>Unlocked</span>
+                              </div>
+                            </div>
+                            <div className="space-y-2">
+                              {slip.legs.map((leg, idx) => (
+                                <div key={idx} className="bg-muted/50 rounded-lg p-3">
+                                  <div className="flex items-start justify-between gap-2">
+                                    <div className="flex-1">
+                                      <div className="flex items-center gap-2 mb-2">
+                                        <SportIcon sport={leg.sport} size="sm" />
+                                        <Badge variant="outline" className="text-xs">{leg.league}</Badge>
+                                      </div>
+                                      <p className="font-medium mb-2">{leg.event}</p>
+                                      <div className="bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-md px-3 py-2">
+                                        <div className="flex items-center gap-2">
+                                          <Unlock className="h-4 w-4 text-green-600" />
+                                          <p className="text-sm font-semibold text-green-800 dark:text-green-300">
+                                            {leg.selection}
+                                          </p>
+                                        </div>
+                                      </div>
+                                    </div>
+                                    <div className="text-right">
+                                      <p className="text-lg font-bold text-primary">
+                                        {leg.odds}x
+                                      </p>
+                                    </div>
+                                  </div>
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+
+                          {/* Stats Grid */}
+                          <div className="grid grid-cols-2 gap-4">
+                            <div className="text-center p-4 bg-muted/30 rounded-lg">
+                              <p className="text-sm text-muted-foreground mb-1">Combined Odds</p>
+                              <p className="text-3xl font-bold text-primary">{slip.odds}x</p>
+                            </div>
+                            <div className="text-center p-4 bg-muted/30 rounded-lg">
+                              <p className="text-sm text-muted-foreground mb-1">Paid</p>
+                              <p className="text-3xl font-bold">${slip.price}</p>
+                            </div>
+                          </div>
+
+                          {/* Creator Info */}
+                          <div className="flex items-center gap-4 p-4 bg-muted/30 rounded-lg">
+                            <Avatar className="h-16 w-16">
+                              <AvatarFallback className="text-xl bg-primary text-primary-foreground">
+                                {slip.creator.slice(0, 2).toUpperCase()}
+                              </AvatarFallback>
+                            </Avatar>
+                            <div className="flex-1">
+                              <p className="font-semibold text-lg mb-1">{slip.creator}</p>
+                              <div className="flex items-center gap-3 text-sm">
+                                <div className="flex items-center gap-1">
+                                  <Star className="h-4 w-4 fill-yellow-500 text-yellow-500" />
+                                  <span>4.8</span>
+                                </div>
+                                <span className="text-muted-foreground">•</span>
+                                <span className="text-green-600 font-medium">68% win rate</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
                       </DialogContent>
                     </Dialog>
                   </div>
