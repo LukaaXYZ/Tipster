@@ -223,24 +223,6 @@ export default function CreateSlip() {
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
-
-            {/* All Sports */}
-            <button 
-              className="w-full flex items-center gap-3 p-3 rounded-md hover-elevate active-elevate-2 text-left mt-2"
-              data-testid="button-all-sports"
-            >
-              <SiNba className="h-5 w-5 text-muted-foreground" />
-              <span className="font-medium">All Sports</span>
-            </button>
-
-            {/* All Esports */}
-            <button 
-              className="w-full flex items-center gap-3 p-3 rounded-md hover-elevate active-elevate-2 text-left"
-              data-testid="button-all-esports"
-            >
-              <SiNba className="h-5 w-5 text-muted-foreground" />
-              <span className="font-medium">All Esports</span>
-            </button>
           </div>
         </aside>
 
