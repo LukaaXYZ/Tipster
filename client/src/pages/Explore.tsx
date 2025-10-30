@@ -976,9 +976,9 @@ export default function Explore() {
                     <p className="font-bold">{tipster.avgOdds}x</p>
                   </div>
 
-                  {/* Profit */}
+                  {/* Total Sales */}
                   <div className="text-right w-28">
-                    <p className="text-xs text-muted-foreground mb-1">Profit</p>
+                    <p className="text-xs text-muted-foreground mb-1">Total Sales</p>
                     <p className="font-bold text-green-600">${tipster.profit.toLocaleString()}</p>
                   </div>
                 </div>
