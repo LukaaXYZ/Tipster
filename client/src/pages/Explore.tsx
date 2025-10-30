@@ -841,6 +841,11 @@ export default function Explore() {
                     className={`flex items-center gap-4 p-4 hover-elevate cursor-pointer ${index !== displayedLeaders.length - 1 ? 'border-b' : ''}`}
                     data-testid={`row-tipster-${tipster.rank}`}
                   >
+                    {/* Rank Number */}
+                    <div className="text-2xl font-bold text-muted-foreground w-8 text-center shrink-0">
+                      #{tipster.rank}
+                    </div>
+
                     {/* Avatar & Name */}
                     <div className="flex items-center gap-3 flex-1 min-w-0">
                       <Avatar className="h-12 w-12">
