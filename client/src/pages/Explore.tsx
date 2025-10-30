@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight, ShoppingCart, CheckCircle, TrendingUpIcon, Plus, Minus, User } from "lucide-react";
+import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight, ShoppingCart, CheckCircle, TrendingUpIcon, Plus, Minus, User, ChevronDown, ChevronUp } from "lucide-react";
 import { Link } from "wouter";
 import SportIcon from "@/components/SportIcon";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -999,8 +999,11 @@ export default function Explore() {
                 onClick={() => setShowAllLeaders(!showAllLeaders)}
                 data-testid="button-view-full-leaderboard"
               >
-                {showAllLeaders ? "Show Less" : "View Full Leaderboard"}
-                <TrendingUp className="ml-2 h-4 w-4" />
+                {showAllLeaders ? (
+                  <ChevronUp className="h-5 w-5" />
+                ) : (
+                  <ChevronDown className="h-5 w-5" />
+                )}
               </Button>
             </div>
           </div>
