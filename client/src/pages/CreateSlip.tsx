@@ -227,166 +227,174 @@ export default function CreateSlip() {
 
         {/* Main Content */}
         <div className="flex-1 overflow-y-auto">
-          <div className="container mx-auto px-4 py-8">
-            <div className="max-w-4xl mx-auto space-y-6">
-              <div>
-                <h1 className="text-3xl font-bold mb-2">Create Bet Slip</h1>
-                <p className="text-muted-foreground">
-                  Share your betting predictions and earn from successful tips
-                </p>
+          <div className="p-6 space-y-6">
+            {/* Breadcrumb Navigation */}
+            <div className="flex items-center gap-3 text-sm">
+              <button className="text-muted-foreground hover-elevate active-elevate-2 px-2 py-1 rounded-md">Soccer</button>
+              <span className="text-muted-foreground">›</span>
+              <button className="text-muted-foreground hover-elevate active-elevate-2 px-2 py-1 rounded-md">England</button>
+              <span className="text-muted-foreground">›</span>
+              <span className="font-medium">Premier League</span>
+            </div>
+
+            {/* Tabs */}
+            <div className="flex gap-2">
+              <Button variant="default" size="sm" data-testid="tab-live-upcoming">
+                Live & Upcoming
+              </Button>
+              <Button variant="ghost" size="sm" data-testid="tab-outrights">
+                Outrights
+              </Button>
+              <Button variant="ghost" size="sm" data-testid="tab-all-soccer">
+                All Soccer
+              </Button>
+            </div>
+
+            {/* Premier League Header */}
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <GiSoccerBall className="h-5 w-5" />
+                <h1 className="text-xl font-bold">Premier League</h1>
               </div>
-
-              <Card>
-                <CardHeader>
-                  <h2 className="text-xl font-semibold">Slip Details</h2>
-                </CardHeader>
-                <CardContent className="space-y-4">
-                  <div className="space-y-2">
-                    <Label htmlFor="title">Slip Title</Label>
-                    <Input
-                      id="title"
-                      placeholder="e.g., Lakers & Chiefs Parlay Win"
-                      value={title}
-                      onChange={(e) => setTitle(e.target.value)}
-                      data-testid="input-title"
-                    />
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="price">Price ($)</Label>
-                    <Input
-                      id="price"
-                      type="number"
-                      placeholder="10"
-                      value={price}
-                      onChange={(e) => setPrice(e.target.value)}
-                      data-testid="input-price"
-                    />
-                    <p className="text-xs text-muted-foreground">
-                      Buyers only pay this amount if your tip wins
-                    </p>
-                  </div>
-
-                  <div className="space-y-2">
-                    <Label htmlFor="insight">Tipster's Insight (Optional)</Label>
-                    <Textarea
-                      id="insight"
-                      placeholder="Share your analysis and reasoning for this bet..."
-                      value={insight}
-                      onChange={(e) => setInsight(e.target.value)}
-                      rows={4}
-                      data-testid="input-insight"
-                    />
-                  </div>
-                </CardContent>
-              </Card>
-
-              <Card>
-                <CardHeader>
-                  <h2 className="text-xl font-semibold">Add Bet Legs</h2>
-                </CardHeader>
-                <CardContent className="space-y-6">
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <Label>Sport</Label>
-                      <Select
-                        value={newLeg.sport}
-                        onValueChange={(value) => setNewLeg({ ...newLeg, sport: value as SportType })}
-                      >
-                        <SelectTrigger data-testid="select-sport">
-                          <SelectValue />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="basketball">Basketball</SelectItem>
-                          <SelectItem value="football">Football</SelectItem>
-                          <SelectItem value="soccer">Soccer</SelectItem>
-                          <SelectItem value="hockey">Hockey</SelectItem>
-                          <SelectItem value="baseball">Baseball</SelectItem>
-                          <SelectItem value="tennis">Tennis</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </div>
-
-                    <div className="space-y-2">
-                      <Label>Odds</Label>
-                      <Input
-                        type="number"
-                        step="0.01"
-                        placeholder="2.5"
-                        value={newLeg.odds || ""}
-                        onChange={(e) => setNewLeg({ ...newLeg, odds: parseFloat(e.target.value) })}
-                        data-testid="input-odds"
-                      />
-                    </div>
-
-                    <div className="space-y-2 md:col-span-2">
-                      <Label>Event</Label>
-                      <Input
-                        placeholder="e.g., Lakers vs Warriors"
-                        value={newLeg.event}
-                        onChange={(e) => setNewLeg({ ...newLeg, event: e.target.value })}
-                        data-testid="input-event"
-                      />
-                    </div>
-
-                    <div className="space-y-2 md:col-span-2">
-                      <Label>Selection</Label>
-                      <Input
-                        placeholder="e.g., Lakers to win"
-                        value={newLeg.selection}
-                        onChange={(e) => setNewLeg({ ...newLeg, selection: e.target.value })}
-                        data-testid="input-selection"
-                      />
-                    </div>
-                  </div>
-
-                  <Button onClick={addLeg} className="w-full" data-testid="button-add-leg">
-                    <Plus className="mr-2 h-4 w-4" />
-                    Add Leg to Slip
+              <div className="flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-muted-foreground">Display</span>
+                  <Button variant="outline" size="sm">
+                    Standard
                   </Button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-muted-foreground">Market</span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm text-muted-foreground">Winner</span>
+                </div>
+              </div>
+            </div>
 
-                  {legs.length > 0 && (
-                    <div className="space-y-3 pt-4 border-t">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-semibold">Current Legs ({legs.length})</h3>
-                        <Badge variant="secondary" className="text-sm">
-                          Combined Odds: {calculateCombinedOdds().toFixed(2)}x
-                        </Badge>
+            {/* Games Section */}
+            <div className="space-y-4">
+              {/* Date Header */}
+              <div className="bg-card border rounded-md p-4">
+                <div className="flex items-center justify-between mb-4">
+                  <h2 className="font-semibold">Premier League</h2>
+                  <Button variant="ghost" size="icon" className="h-8 w-8">
+                    <span className="text-lg">›</span>
+                  </Button>
+                </div>
+                
+                <div className="text-sm text-muted-foreground mb-4">November 1, 2025</div>
+
+                {/* Game 1 */}
+                <div className="space-y-2 mb-4">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <span>Sat, Nov 01  7:00 PM</span>
+                    <Badge variant="secondary" className="text-xs">1x2</Badge>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex-1 space-y-1">
+                      <div className="flex items-center gap-2">
+                        <div className="h-6 w-6 rounded-full bg-muted flex items-center justify-center text-xs">B</div>
+                        <span className="text-sm font-medium">Brighton & Hove Albion FC</span>
                       </div>
-                      
-                      {legs.map((leg) => (
-                        <div key={leg.id} className="border rounded-md p-4 flex items-start justify-between gap-3">
-                          <div className="flex-1 space-y-1">
-                            <div className="flex items-center gap-2">
-                              <SportIcon sport={leg.sport} size="sm" />
-                              <span className="text-sm font-medium">{leg.event}</span>
-                            </div>
-                            <p className="text-sm text-muted-foreground">{leg.selection}</p>
-                            <p className="text-sm font-semibold text-primary">{leg.odds}x</p>
-                          </div>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            onClick={() => removeLeg(leg.id)}
-                            data-testid={`button-remove-leg-${leg.id}`}
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
-                        </div>
-                      ))}
+                      <div className="flex items-center gap-2">
+                        <div className="h-6 w-6 rounded-full bg-muted flex items-center justify-center text-xs">L</div>
+                        <span className="text-sm font-medium">Leeds United</span>
+                      </div>
                     </div>
-                  )}
-                </CardContent>
-              </Card>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" className="flex flex-col items-center min-w-[80px]">
+                        <span className="text-xs text-muted-foreground">Brighton & Hove Albion ...</span>
+                        <span className="text-sm font-semibold text-primary">1.88</span>
+                      </Button>
+                      <Button variant="outline" size="sm" className="flex flex-col items-center min-w-[80px]">
+                        <span className="text-xs text-muted-foreground">Draw</span>
+                        <span className="text-sm font-semibold text-primary">3.80</span>
+                      </Button>
+                      <Button variant="outline" size="sm" className="flex flex-col items-center min-w-[80px]">
+                        <span className="text-xs text-muted-foreground">Leeds United</span>
+                        <span className="text-sm font-semibold text-primary">4.10</span>
+                      </Button>
+                    </div>
+                    <Button variant="outline" size="sm" className="font-semibold">
+                      +111
+                    </Button>
+                  </div>
+                </div>
 
-              <div className="flex gap-4">
-                <Button variant="outline" className="flex-1" data-testid="button-preview">
-                  <Eye className="mr-2 h-4 w-4" />
-                  Preview
-                </Button>
-                <Button onClick={handleSubmit} className="flex-1" data-testid="button-publish">
-                  Publish Slip
-                </Button>
+                {/* Game 2 */}
+                <div className="space-y-2 mb-4">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <span>Sat, Nov 01  7:00 PM</span>
+                    <Badge variant="secondary" className="text-xs">1x2</Badge>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex-1 space-y-1">
+                      <div className="flex items-center gap-2">
+                        <div className="h-6 w-6 rounded-full bg-muted flex items-center justify-center text-xs">B</div>
+                        <span className="text-sm font-medium">Burnley FC</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="h-6 w-6 rounded-full bg-muted flex items-center justify-center text-xs">A</div>
+                        <span className="text-sm font-medium">Arsenal FC</span>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" className="flex flex-col items-center min-w-[80px]">
+                        <span className="text-xs text-muted-foreground">Burnley FC</span>
+                        <span className="text-sm font-semibold text-primary">11.00</span>
+                      </Button>
+                      <Button variant="outline" size="sm" className="flex flex-col items-center min-w-[80px]">
+                        <span className="text-xs text-muted-foreground">Draw</span>
+                        <span className="text-sm font-semibold text-primary">5.80</span>
+                      </Button>
+                      <Button variant="outline" size="sm" className="flex flex-col items-center min-w-[80px]">
+                        <span className="text-xs text-muted-foreground">Arsenal FC</span>
+                        <span className="text-sm font-semibold text-primary">1.29</span>
+                      </Button>
+                    </div>
+                    <Button variant="outline" size="sm" className="font-semibold">
+                      +111
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Game 3 */}
+                <div className="space-y-2">
+                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
+                    <span>Sat, Nov 01  7:00 PM</span>
+                    <Badge variant="secondary" className="text-xs">1x2</Badge>
+                  </div>
+                  <div className="flex items-center gap-3">
+                    <div className="flex-1 space-y-1">
+                      <div className="flex items-center gap-2">
+                        <div className="h-6 w-6 rounded-full bg-muted flex items-center justify-center text-xs">C</div>
+                        <span className="text-sm font-medium">Crystal Palace FC</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="h-6 w-6 rounded-full bg-muted flex items-center justify-center text-xs">B</div>
+                        <span className="text-sm font-medium">Brentford FC</span>
+                      </div>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button variant="outline" size="sm" className="flex flex-col items-center min-w-[80px]">
+                        <span className="text-xs text-muted-foreground">Crystal Palace FC</span>
+                        <span className="text-sm font-semibold text-primary">1.94</span>
+                      </Button>
+                      <Button variant="outline" size="sm" className="flex flex-col items-center min-w-[80px]">
+                        <span className="text-xs text-muted-foreground">Draw</span>
+                        <span className="text-sm font-semibold text-primary">3.75</span>
+                      </Button>
+                      <Button variant="outline" size="sm" className="flex flex-col items-center min-w-[80px]">
+                        <span className="text-xs text-muted-foreground">Brentford FC</span>
+                        <span className="text-sm font-semibold text-primary">3.80</span>
+                      </Button>
+                    </div>
+                    <Button variant="outline" size="sm" className="font-semibold">
+                      +111
+                    </Button>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
