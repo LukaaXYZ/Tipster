@@ -43,11 +43,11 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 48,
     matchups: [
-      { event: "Kansas City Chiefs vs Denver Broncos", league: "NFL" },
-      { event: "Los Angeles Lakers vs Golden State Warriors", league: "NBA" },
-      { event: "Manchester United vs Chelsea", league: "EPL" },
-      { event: "Phoenix Suns vs Boston Celtics", league: "NBA" },
-      { event: "Real Madrid vs Barcelona", league: "La Liga" },
+      { event: "Kansas City Chiefs vs Denver Broncos", league: "NFL", startTime: "1:00 PM EST" },
+      { event: "Los Angeles Lakers vs Golden State Warriors", league: "NBA", startTime: "3:30 PM EST" },
+      { event: "Manchester United vs Chelsea", league: "EPL", startTime: "5:00 PM EST" },
+      { event: "Phoenix Suns vs Boston Celtics", league: "NBA", startTime: "7:30 PM EST" },
+      { event: "Real Madrid vs Barcelona", league: "La Liga", startTime: "10:00 PM EST" },
     ],
   },
   {
@@ -62,9 +62,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 35,
     matchups: [
-      { event: "Arsenal vs Liverpool", league: "EPL" },
-      { event: "Manchester City vs Tottenham", league: "EPL" },
-      { event: "Newcastle vs Aston Villa", league: "EPL" },
+      { event: "Arsenal vs Liverpool", league: "EPL", startTime: "12:30 PM EST" },
+      { event: "Manchester City vs Tottenham", league: "EPL", startTime: "3:00 PM EST" },
+      { event: "Newcastle vs Aston Villa", league: "EPL", startTime: "5:30 PM EST" },
     ],
   },
   {
@@ -79,8 +79,8 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 28,
     matchups: [
-      { event: "Los Angeles Lakers vs Golden State Warriors", league: "NBA" },
-      { event: "Kansas City Chiefs vs Denver Broncos", league: "NFL" },
+      { event: "Los Angeles Lakers vs Golden State Warriors", league: "NBA", startTime: "7:30 PM EST" },
+      { event: "Kansas City Chiefs vs Denver Broncos", league: "NFL", startTime: "8:20 PM EST" },
     ],
   },
   {
@@ -95,10 +95,10 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 22,
     matchups: [
-      { event: "Toronto Maple Leafs vs Montreal Canadiens", league: "NHL" },
-      { event: "Edmonton Oilers vs Calgary Flames", league: "NHL" },
-      { event: "Boston Bruins vs New York Rangers", league: "NHL" },
-      { event: "Tampa Bay Lightning vs Florida Panthers", league: "NHL" },
+      { event: "Toronto Maple Leafs vs Montreal Canadiens", league: "NHL", startTime: "7:00 PM EST" },
+      { event: "Edmonton Oilers vs Calgary Flames", league: "NHL", startTime: "8:00 PM EST" },
+      { event: "Boston Bruins vs New York Rangers", league: "NHL", startTime: "9:00 PM EST" },
+      { event: "Tampa Bay Lightning vs Florida Panthers", league: "NHL", startTime: "10:00 PM EST" },
     ],
   },
   {
@@ -113,9 +113,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 31,
     matchups: [
-      { event: "Milwaukee Bucks vs Brooklyn Nets", league: "NBA" },
-      { event: "Dallas Mavericks vs LA Clippers", league: "NBA" },
-      { event: "Miami Heat vs Philadelphia 76ers", league: "NBA" },
+      { event: "Milwaukee Bucks vs Brooklyn Nets", league: "NBA", startTime: "6:00 PM EST" },
+      { event: "Dallas Mavericks vs LA Clippers", league: "NBA", startTime: "8:30 PM EST" },
+      { event: "Miami Heat vs Philadelphia 76ers", league: "NBA", startTime: "10:00 PM EST" },
     ],
   },
   {
@@ -130,10 +130,10 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 19,
     matchups: [
-      { event: "Alabama vs Georgia", league: "NCAA" },
-      { event: "Ohio State vs Michigan", league: "NCAA" },
-      { event: "USC vs Notre Dame", league: "NCAA" },
-      { event: "Texas vs Oklahoma", league: "NCAA" },
+      { event: "Alabama vs Georgia", league: "NCAA", startTime: "12:00 PM EST" },
+      { event: "Ohio State vs Michigan", league: "NCAA", startTime: "3:30 PM EST" },
+      { event: "USC vs Notre Dame", league: "NCAA", startTime: "7:00 PM EST" },
+      { event: "Texas vs Oklahoma", league: "NCAA", startTime: "8:00 PM EST" },
     ],
   },
   {
@@ -148,9 +148,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 17,
     matchups: [
-      { event: "Yankees vs Red Sox", league: "MLB" },
-      { event: "Dodgers vs Giants", league: "MLB" },
-      { event: "Astros vs Rangers", league: "MLB" },
+      { event: "Yankees vs Red Sox", league: "MLB", startTime: "7:05 PM EST" },
+      { event: "Dodgers vs Giants", league: "MLB", startTime: "9:40 PM EST" },
+      { event: "Astros vs Rangers", league: "MLB", startTime: "10:05 PM EST" },
     ],
   },
   {
@@ -165,8 +165,8 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 15,
     matchups: [
-      { event: "Djokovic vs Alcaraz", league: "ATP" },
-      { event: "Swiatek vs Sabalenka", league: "WTA" },
+      { event: "Djokovic vs Alcaraz", league: "ATP", startTime: "2:00 PM EST" },
+      { event: "Swiatek vs Sabalenka", league: "WTA", startTime: "4:30 PM EST" },
     ],
   },
   {
@@ -181,9 +181,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 14,
     matchups: [
-      { event: "Avalanche vs Kraken", league: "NHL" },
-      { event: "Devils vs Islanders", league: "NHL" },
-      { event: "Stars vs Wild", league: "NHL" },
+      { event: "Avalanche vs Kraken", league: "NHL", startTime: "7:00 PM EST" },
+      { event: "Devils vs Islanders", league: "NHL", startTime: "8:30 PM EST" },
+      { event: "Stars vs Wild", league: "NHL", startTime: "9:00 PM EST" },
     ],
   },
   {
@@ -198,10 +198,10 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 21,
     matchups: [
-      { event: "Bayern Munich vs Dortmund", league: "Bundesliga" },
-      { event: "Juventus vs AC Milan", league: "Serie A" },
-      { event: "PSG vs Marseille", league: "Ligue 1" },
-      { event: "Barcelona vs Atletico Madrid", league: "La Liga" },
+      { event: "Bayern Munich vs Dortmund", league: "Bundesliga", startTime: "12:30 PM EST" },
+      { event: "Juventus vs AC Milan", league: "Serie A", startTime: "2:45 PM EST" },
+      { event: "PSG vs Marseille", league: "Ligue 1", startTime: "3:00 PM EST" },
+      { event: "Barcelona vs Atletico Madrid", league: "La Liga", startTime: "4:00 PM EST" },
     ],
   },
   {
@@ -216,9 +216,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 18,
     matchups: [
-      { event: "Warriors vs Suns", league: "NBA" },
-      { event: "Nuggets vs Lakers", league: "NBA" },
-      { event: "Celtics vs Heat", league: "NBA" },
+      { event: "Warriors vs Suns", league: "NBA", startTime: "7:00 PM EST" },
+      { event: "Nuggets vs Lakers", league: "NBA", startTime: "9:00 PM EST" },
+      { event: "Celtics vs Heat", league: "NBA", startTime: "10:30 PM EST" },
     ],
   },
   {
@@ -233,10 +233,10 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 16,
     matchups: [
-      { event: "Cowboys vs Eagles", league: "NFL" },
-      { event: "49ers vs Seahawks", league: "NFL" },
-      { event: "Bills vs Dolphins", league: "NFL" },
-      { event: "Packers vs Vikings", league: "NFL" },
+      { event: "Cowboys vs Eagles", league: "NFL", startTime: "1:00 PM EST" },
+      { event: "49ers vs Seahawks", league: "NFL", startTime: "4:05 PM EST" },
+      { event: "Bills vs Dolphins", league: "NFL", startTime: "4:25 PM EST" },
+      { event: "Packers vs Vikings", league: "NFL", startTime: "8:20 PM EST" },
     ],
   },
   {
@@ -251,9 +251,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 25,
     matchups: [
-      { event: "Real Madrid vs Manchester City", league: "UCL" },
-      { event: "Bayern Munich vs PSG", league: "UCL" },
-      { event: "Liverpool vs Barcelona", league: "UCL" },
+      { event: "Real Madrid vs Manchester City", league: "UCL", startTime: "3:00 PM EST" },
+      { event: "Bayern Munich vs PSG", league: "UCL", startTime: "3:00 PM EST" },
+      { event: "Liverpool vs Barcelona", league: "UCL", startTime: "3:00 PM EST" },
     ],
   },
   {
@@ -268,8 +268,8 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 12,
     matchups: [
-      { event: "Lakers vs Clippers", league: "NBA" },
-      { event: "Warriors vs Kings", league: "NBA" },
+      { event: "Lakers vs Clippers", league: "NBA", startTime: "9:30 PM EST" },
+      { event: "Warriors vs Kings", league: "NBA", startTime: "10:00 PM EST" },
     ],
   },
   {
@@ -284,9 +284,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 20,
     matchups: [
-      { event: "Yankees vs Astros", league: "MLB" },
-      { event: "Dodgers vs Braves", league: "MLB" },
-      { event: "Phillies vs Padres", league: "MLB" },
+      { event: "Yankees vs Astros", league: "MLB", startTime: "7:07 PM EST" },
+      { event: "Dodgers vs Braves", league: "MLB", startTime: "8:08 PM EST" },
+      { event: "Phillies vs Padres", league: "MLB", startTime: "9:05 PM EST" },
     ],
   },
   {
@@ -301,8 +301,8 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 11,
     matchups: [
-      { event: "Nadal vs Medvedev", league: "ATP" },
-      { event: "Tsitsipas vs Rublev", league: "ATP" },
+      { event: "Nadal vs Medvedev", league: "ATP", startTime: "11:00 AM EST" },
+      { event: "Tsitsipas vs Rublev", league: "ATP", startTime: "2:00 PM EST" },
     ],
   },
   {
@@ -317,9 +317,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 13,
     matchups: [
-      { event: "Penguins vs Capitals", league: "NHL" },
-      { event: "Blackhawks vs Blues", league: "NHL" },
-      { event: "Canucks vs Flames", league: "NHL" },
+      { event: "Penguins vs Capitals", league: "NHL", startTime: "7:00 PM EST" },
+      { event: "Blackhawks vs Blues", league: "NHL", startTime: "8:00 PM EST" },
+      { event: "Canucks vs Flames", league: "NHL", startTime: "10:00 PM EST" },
     ],
   },
   {
@@ -334,9 +334,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 15,
     matchups: [
-      { event: "Duke vs UNC", league: "NCAA" },
-      { event: "Kansas vs Kentucky", league: "NCAA" },
-      { event: "Gonzaga vs UCLA", league: "NCAA" },
+      { event: "Duke vs UNC", league: "NCAA", startTime: "6:00 PM EST" },
+      { event: "Kansas vs Kentucky", league: "NCAA", startTime: "8:00 PM EST" },
+      { event: "Gonzaga vs UCLA", league: "NCAA", startTime: "10:00 PM EST" },
     ],
   },
   {
@@ -351,8 +351,8 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 19,
     matchups: [
-      { event: "Ravens vs Bengals", league: "NFL" },
-      { event: "Chargers vs Raiders", league: "NFL" },
+      { event: "Ravens vs Bengals", league: "NFL", startTime: "1:00 PM EST" },
+      { event: "Chargers vs Raiders", league: "NFL", startTime: "4:05 PM EST" },
     ],
   },
   {
@@ -367,9 +367,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 17,
     matchups: [
-      { event: "Brazil vs Argentina", league: "International" },
-      { event: "France vs Germany", league: "International" },
-      { event: "Spain vs Italy", league: "International" },
+      { event: "Brazil vs Argentina", league: "International", startTime: "2:00 PM EST" },
+      { event: "France vs Germany", league: "International", startTime: "2:45 PM EST" },
+      { event: "Spain vs Italy", league: "International", startTime: "3:00 PM EST" },
     ],
   },
   {
@@ -384,9 +384,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 14,
     matchups: [
-      { event: "Bucks vs 76ers", league: "NBA" },
-      { event: "Celtics vs Nets", league: "NBA" },
-      { event: "Knicks vs Hawks", league: "NBA" },
+      { event: "Bucks vs 76ers", league: "NBA", startTime: "6:00 PM EST" },
+      { event: "Celtics vs Nets", league: "NBA", startTime: "7:30 PM EST" },
+      { event: "Knicks vs Hawks", league: "NBA", startTime: "9:00 PM EST" },
     ],
   },
   {
@@ -401,9 +401,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 16,
     matchups: [
-      { event: "Chiefs vs Broncos", league: "NFL" },
-      { event: "Raiders vs Chargers", league: "NFL" },
-      { event: "Steelers vs Browns", league: "NFL" },
+      { event: "Chiefs vs Broncos", league: "NFL", startTime: "8:15 PM EST" },
+      { event: "Raiders vs Chargers", league: "NFL", startTime: "8:15 PM EST" },
+      { event: "Steelers vs Browns", league: "NFL", startTime: "8:15 PM EST" },
     ],
   },
   {
@@ -418,8 +418,8 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 21,
     matchups: [
-      { event: "Game 1: Home Team", league: "MLB" },
-      { event: "Game 2: Away Team", league: "MLB" },
+      { event: "Game 1: Home Team", league: "MLB", startTime: "8:03 PM EST" },
+      { event: "Game 2: Away Team", league: "MLB", startTime: "8:03 PM EST" },
     ],
   },
   {
@@ -434,10 +434,10 @@ const trendingSlips: BetSlip[] = [
     isTrending: true,
     salesCount: 18,
     matchups: [
-      { event: "Liverpool vs Manchester United", league: "EPL" },
-      { event: "Arsenal vs Chelsea", league: "EPL" },
-      { event: "Tottenham vs West Ham", league: "EPL" },
-      { event: "Newcastle vs Brighton", league: "EPL" },
+      { event: "Liverpool vs Manchester United", league: "EPL", startTime: "7:30 AM EST" },
+      { event: "Arsenal vs Chelsea", league: "EPL", startTime: "10:00 AM EST" },
+      { event: "Tottenham vs West Ham", league: "EPL", startTime: "12:30 PM EST" },
+      { event: "Newcastle vs Brighton", league: "EPL", startTime: "3:00 PM EST" },
     ],
   },
   {
@@ -452,9 +452,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 42,
     matchups: [
-      { event: "Patriots vs Jets", league: "NFL" },
-      { event: "Rams vs Cardinals", league: "NFL" },
-      { event: "Saints vs Falcons", league: "NFL" },
+      { event: "Patriots vs Jets", league: "NFL", startTime: "1:00 PM EST" },
+      { event: "Rams vs Cardinals", league: "NFL", startTime: "4:05 PM EST" },
+      { event: "Saints vs Falcons", league: "NFL", startTime: "4:25 PM EST" },
     ],
   },
   {
@@ -469,8 +469,8 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 35,
     matchups: [
-      { event: "Cavs vs Raptors", league: "NBA" },
-      { event: "Bulls vs Pacers", league: "NBA" },
+      { event: "Cavs vs Raptors", league: "NBA", startTime: "7:00 PM EST" },
+      { event: "Bulls vs Pacers", league: "NBA", startTime: "8:00 PM EST" },
     ],
   },
   {
@@ -485,9 +485,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 38,
     matchups: [
-      { event: "Inter Milan vs Napoli", league: "Serie A" },
-      { event: "Sevilla vs Valencia", league: "La Liga" },
-      { event: "Monaco vs Lyon", league: "Ligue 1" },
+      { event: "Inter Milan vs Napoli", league: "Serie A", startTime: "12:00 PM EST" },
+      { event: "Sevilla vs Valencia", league: "La Liga", startTime: "3:00 PM EST" },
+      { event: "Monaco vs Lyon", league: "Ligue 1", startTime: "4:00 PM EST" },
     ],
   },
   {
@@ -502,10 +502,10 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 29,
     matchups: [
-      { event: "Chelsea vs AC Milan", league: "UCL" },
-      { event: "Atletico Madrid vs Porto", league: "UCL" },
-      { event: "Inter Milan vs Barcelona", league: "UCL" },
-      { event: "Juventus vs PSG", league: "UCL" },
+      { event: "Chelsea vs AC Milan", league: "UCL", startTime: "3:00 PM EST" },
+      { event: "Atletico Madrid vs Porto", league: "UCL", startTime: "3:00 PM EST" },
+      { event: "Inter Milan vs Barcelona", league: "UCL", startTime: "3:00 PM EST" },
+      { event: "Juventus vs PSG", league: "UCL", startTime: "3:00 PM EST" },
     ],
   },
   {
@@ -520,11 +520,11 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 31,
     matchups: [
-      { event: "Spurs vs Grizzlies", league: "NBA" },
-      { event: "Titans vs Jaguars", league: "NFL" },
-      { event: "Cubs vs Cardinals", league: "MLB" },
-      { event: "Mets vs Marlins", league: "MLB" },
-      { event: "Thunder vs Pelicans", league: "NBA" },
+      { event: "Spurs vs Grizzlies", league: "NBA", startTime: "6:00 PM EST" },
+      { event: "Titans vs Jaguars", league: "NFL", startTime: "1:00 PM EST" },
+      { event: "Cubs vs Cardinals", league: "MLB", startTime: "7:05 PM EST" },
+      { event: "Mets vs Marlins", league: "MLB", startTime: "7:10 PM EST" },
+      { event: "Thunder vs Pelicans", league: "NBA", startTime: "8:00 PM EST" },
     ],
   },
   {
@@ -539,9 +539,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 27,
     matchups: [
-      { event: "Red Sox vs Blue Jays", league: "MLB" },
-      { event: "Twins vs White Sox", league: "MLB" },
-      { event: "Mariners vs Angels", league: "MLB" },
+      { event: "Red Sox vs Blue Jays", league: "MLB", startTime: "7:05 PM EST" },
+      { event: "Twins vs White Sox", league: "MLB", startTime: "7:10 PM EST" },
+      { event: "Mariners vs Angels", league: "MLB", startTime: "9:38 PM EST" },
     ],
   },
   {
@@ -556,10 +556,10 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 24,
     matchups: [
-      { event: "Kings vs Ducks", league: "NHL" },
-      { event: "Panthers vs Lightning", league: "NHL" },
-      { event: "Hurricanes vs Blue Jackets", league: "NHL" },
-      { event: "Jets vs Senators", league: "NHL" },
+      { event: "Kings vs Ducks", league: "NHL", startTime: "7:00 PM EST" },
+      { event: "Panthers vs Lightning", league: "NHL", startTime: "7:30 PM EST" },
+      { event: "Hurricanes vs Blue Jackets", league: "NHL", startTime: "8:00 PM EST" },
+      { event: "Jets vs Senators", league: "NHL", startTime: "8:30 PM EST" },
     ],
   },
   {
@@ -574,9 +574,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 33,
     matchups: [
-      { event: "Wizards vs Hornets", league: "NBA" },
-      { event: "Magic vs Pistons", league: "NBA" },
-      { event: "Rockets vs Trail Blazers", league: "NBA" },
+      { event: "Wizards vs Hornets", league: "NBA", startTime: "7:00 PM EST" },
+      { event: "Magic vs Pistons", league: "NBA", startTime: "7:30 PM EST" },
+      { event: "Rockets vs Trail Blazers", league: "NBA", startTime: "10:00 PM EST" },
     ],
   },
   {
@@ -591,8 +591,8 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 19,
     matchups: [
-      { event: "Commanders vs Giants", league: "NFL" },
-      { event: "Panthers vs Buccaneers", league: "NFL" },
+      { event: "Commanders vs Giants", league: "NFL", startTime: "1:00 PM EST" },
+      { event: "Panthers vs Buccaneers", league: "NFL", startTime: "4:05 PM EST" },
     ],
   },
   {
@@ -607,9 +607,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 26,
     matchups: [
-      { event: "Ajax vs Feyenoord", league: "Eredivisie" },
-      { event: "Celtic vs Rangers", league: "Scottish Prem" },
-      { event: "Benfica vs Porto", league: "Primeira Liga" },
+      { event: "Ajax vs Feyenoord", league: "Eredivisie", startTime: "12:30 PM EST" },
+      { event: "Celtic vs Rangers", league: "Scottish Prem", startTime: "7:30 AM EST" },
+      { event: "Benfica vs Porto", league: "Primeira Liga", startTime: "3:00 PM EST" },
     ],
   },
   {
@@ -624,9 +624,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 22,
     matchups: [
-      { event: "Zverev vs Ruud", league: "ATP" },
-      { event: "Fritz vs Sinner", league: "ATP" },
-      { event: "Pegula vs Rybakina", league: "WTA" },
+      { event: "Zverev vs Ruud", league: "ATP", startTime: "10:00 AM EST" },
+      { event: "Fritz vs Sinner", league: "ATP", startTime: "12:00 PM EST" },
+      { event: "Pegula vs Rybakina", league: "WTA", startTime: "2:00 PM EST" },
     ],
   },
   {
@@ -641,9 +641,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 28,
     matchups: [
-      { event: "Jazz vs Timberwolves", league: "NBA" },
-      { event: "Clippers vs Mavericks", league: "NBA" },
-      { event: "Hawks vs Knicks", league: "NBA" },
+      { event: "Jazz vs Timberwolves", league: "NBA", startTime: "8:00 PM EST" },
+      { event: "Clippers vs Mavericks", league: "NBA", startTime: "8:30 PM EST" },
+      { event: "Hawks vs Knicks", league: "NBA", startTime: "7:30 PM EST" },
     ],
   },
   {
@@ -658,9 +658,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 20,
     matchups: [
-      { event: "Texans vs Colts", league: "NFL" },
-      { event: "Cardinals vs Seahawks", league: "NFL" },
-      { event: "Vikings vs Lions", league: "NFL" },
+      { event: "Texans vs Colts", league: "NFL", startTime: "1:00 PM EST" },
+      { event: "Cardinals vs Seahawks", league: "NFL", startTime: "4:25 PM EST" },
+      { event: "Vikings vs Lions", league: "NFL", startTime: "1:00 PM EST" },
     ],
   },
   {
@@ -675,8 +675,8 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 18,
     matchups: [
-      { event: "Predators vs Coyotes", league: "NHL" },
-      { event: "Sharks vs Golden Knights", league: "NHL" },
+      { event: "Predators vs Coyotes", league: "NHL", startTime: "8:00 PM EST" },
+      { event: "Sharks vs Golden Knights", league: "NHL", startTime: "10:00 PM EST" },
     ],
   },
   {
@@ -691,9 +691,9 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 21,
     matchups: [
-      { event: "Tigers vs Royals", league: "MLB" },
-      { event: "Pirates vs Reds", league: "MLB" },
-      { event: "Athletics vs Rockies", league: "MLB" },
+      { event: "Tigers vs Royals", league: "MLB", startTime: "7:10 PM EST" },
+      { event: "Pirates vs Reds", league: "MLB", startTime: "6:40 PM EST" },
+      { event: "Athletics vs Rockies", league: "MLB", startTime: "8:40 PM EST" },
     ],
   },
   {
@@ -708,8 +708,8 @@ const trendingSlips: BetSlip[] = [
     isTrending: false,
     salesCount: 17,
     matchups: [
-      { event: "Wolves vs Fulham", league: "EPL" },
-      { event: "Brentford vs Crystal Palace", league: "EPL" },
+      { event: "Wolves vs Fulham", league: "EPL", startTime: "10:00 AM EST" },
+      { event: "Brentford vs Crystal Palace", league: "EPL", startTime: "12:30 PM EST" },
     ],
   },
 ];
