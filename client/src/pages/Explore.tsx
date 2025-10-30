@@ -981,13 +981,6 @@ export default function Explore() {
                     <p className="text-xs text-muted-foreground mb-1">Profit</p>
                     <p className="font-bold text-green-600">${tipster.profit.toLocaleString()}</p>
                   </div>
-
-                  {/* Multiplier Badge */}
-                  <div className="hidden xl:block">
-                    <Badge variant="secondary" className="font-bold">
-                      ×{tipster.avgOdds.toFixed(1)}
-                    </Badge>
-                  </div>
                 </div>
               ))}
             </div>
