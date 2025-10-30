@@ -6,7 +6,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Star, TrendingUp, Trophy, Calendar } from "lucide-react";
+import { TrendingUp, Trophy, Calendar } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 const performanceData = [
@@ -50,17 +50,10 @@ export default function Profile() {
                       <h1 className="text-3xl font-bold mb-2" data-testid="text-username">
                         {username}
                       </h1>
-                      <div className="flex items-center gap-2">
-                        <div className="flex items-center gap-1">
-                          <Star className="h-5 w-5 fill-yellow-500 text-yellow-500" />
-                          <span className="font-semibold text-lg">4.8</span>
-                        </div>
-                        <span className="text-muted-foreground">•</span>
-                        <Badge variant="secondary">
-                          <Trophy className="h-3 w-3 mr-1" />
-                          Rank #8
-                        </Badge>
-                      </div>
+                      <Badge variant="secondary">
+                        <Trophy className="h-3 w-3 mr-1" />
+                        Rank #8
+                      </Badge>
                     </div>
                     <Button data-testid="button-follow">Follow</Button>
                   </div>
