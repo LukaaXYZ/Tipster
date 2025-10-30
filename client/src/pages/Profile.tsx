@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StatCard from "@/components/StatCard";
@@ -157,6 +157,10 @@ export default function Profile() {
   const username = "ProTipster";
   
   const hasCreatedSlips = createdSlips.length > 0;
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const handleSaveSettings = () => {
     toast({

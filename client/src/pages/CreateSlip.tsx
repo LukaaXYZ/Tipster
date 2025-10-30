@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -32,6 +32,10 @@ export default function CreateSlip() {
     selection: "",
     odds: 0,
   });
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const addLeg = () => {
     if (!newLeg.event || !newLeg.selection || !newLeg.odds) {

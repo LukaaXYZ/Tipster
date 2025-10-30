@@ -1,5 +1,5 @@
 import { useRoute } from "wouter";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -62,6 +62,10 @@ export default function SlipDetail() {
   
   // Mock wallet balance - in real app this would come from user data
   const walletBalance = 25.50;
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const handlePurchase = () => {
     setIsPurchased(true);
