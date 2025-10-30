@@ -9,7 +9,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { DollarSign, TrendingUp, ShoppingCart, FileText, CheckCircle2, XCircle, Clock, Plus, Lightbulb, Trophy, Unlock, Star } from "lucide-react";
+import { DollarSign, TrendingUp, ShoppingCart, FileText, CheckCircle2, XCircle, Clock, Plus, Lightbulb, Trophy, Unlock, Star, User } from "lucide-react";
 import { Link } from "wouter";
 import SportIcon, { SportType } from "@/components/SportIcon";
 
@@ -117,7 +117,38 @@ const purchasedSlips = [
 //todo: Mock data - toggle this to show empty state vs active seller state
 const createdSlips: any[] = [];
 
+// Leaderboard data for creator profiles
+const leaderboardData = [
+  { 
+    rank: 1, 
+    username: "BetMaster", 
+    winRate: 72, 
+    avgOdds: 4.2,
+    totalSlips: 234, 
+    profit: 12450
+  },
+  { 
+    rank: 2, 
+    username: "ProTipster", 
+    winRate: 68, 
+    avgOdds: 5.1,
+    totalSlips: 198, 
+    profit: 10230
+  },
+  { 
+    rank: 3, 
+    username: "OddsGuru", 
+    winRate: 65, 
+    avgOdds: 6.8,
+    totalSlips: 276, 
+    profit: 8920
+  },
+];
+
 export default function Dashboard() {
+  const [selectedTipster, setSelectedTipster] = useState<typeof leaderboardData[0] | null>(null);
+  const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
+  
   const hasCreatedSlips = createdSlips.length > 0;
   const getStatusColor = (status: string) => {
     switch (status) {
@@ -328,6 +359,19 @@ export default function Dashboard() {
                                 <span className="text-green-600 font-medium">68% win rate</span>
                               </div>
                             </div>
+                            <Button 
+                              variant="outline" 
+                              size="sm"
+                              onClick={() => {
+                                const tipster = leaderboardData.find(t => t.username === slip.creator);
+                                if (tipster) {
+                                  setSelectedTipster(tipster);
+                                  setIsProfileDialogOpen(true);
+                                }
+                              }}
+                            >
+                              View Profile
+                            </Button>
                           </div>
                         </div>
                       </DialogContent>
@@ -438,6 +482,83 @@ export default function Dashboard() {
       </main>
       
       <Footer />
+
+      {/* User Profile Dialog */}
+      <Dialog open={isProfileDialogOpen} onOpenChange={setIsProfileDialogOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh]" data-testid="dialog-user-profile">
+          {selectedTipster && (
+            <div className="flex flex-col h-full">
+              <DialogHeader className="pb-4">
+                <div className="flex items-start gap-4">
+                  <Avatar className="h-20 w-20">
+                    <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
+                      {selectedTipster.username.slice(0, 2).toUpperCase()}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="flex-1">
+                    <DialogTitle className="text-3xl mb-2">{selectedTipster.username}</DialogTitle>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <Badge variant="secondary" className="gap-1">
+                        <Trophy className="h-3 w-3" />
+                        Rank #{selectedTipster.rank}
+                      </Badge>
+                      <Badge variant="default">
+                        {selectedTipster.totalSlips} Total Slips
+                      </Badge>
+                    </div>
+                  </div>
+                </div>
+              </DialogHeader>
+
+              <ScrollArea className="flex-1 -mx-6 px-6">
+                <div className="space-y-6 py-4">
+                  {/* Stats Grid */}
+                  <div>
+                    <h3 className="text-lg font-semibold mb-3">Performance Stats</h3>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                      <Card>
+                        <CardContent className="p-4 text-center">
+                          <p className="text-sm text-muted-foreground mb-1">Win Rate</p>
+                          <p className="text-2xl font-bold text-green-600">{selectedTipster.winRate}%</p>
+                        </CardContent>
+                      </Card>
+                      <Card>
+                        <CardContent className="p-4 text-center">
+                          <p className="text-sm text-muted-foreground mb-1">Avg Odds</p>
+                          <p className="text-2xl font-bold text-primary">{selectedTipster.avgOdds}x</p>
+                        </CardContent>
+                      </Card>
+                      <Card>
+                        <CardContent className="p-4 text-center">
+                          <p className="text-sm text-muted-foreground mb-1">Total Slips</p>
+                          <p className="text-2xl font-bold">{selectedTipster.totalSlips}</p>
+                        </CardContent>
+                      </Card>
+                      <Card>
+                        <CardContent className="p-4 text-center">
+                          <p className="text-sm text-muted-foreground mb-1">Total Sales</p>
+                          <p className="text-2xl font-bold text-green-600">${selectedTipster.profit.toLocaleString()}</p>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  </div>
+
+                  {/* Active Bet Slips */}
+                  <div>
+                    <h3 className="text-lg font-semibold mb-3">Active Bet Slips</h3>
+                    <Card>
+                      <CardContent className="p-8 text-center text-muted-foreground">
+                        <User className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                        <p>No active bet slips available</p>
+                      </CardContent>
+                    </Card>
+                  </div>
+                </div>
+              </ScrollArea>
+            </div>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
