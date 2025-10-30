@@ -14,6 +14,24 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 
 const trendingSlips: BetSlip[] = [
   {
+    id: "t0",
+    title: "Ultimate 4-Sport Extravaganza",
+    sports: ["football", "basketball", "hockey", "baseball"],
+    odds: 15.8,
+    price: 25,
+    potentialPayout: 395,
+    creator: { username: "AllSportsPro", winRate: 75, rating: 5.0 },
+    legsCount: 4,
+    isTrending: true,
+    salesCount: 52,
+    matchups: [
+      { event: "Kansas City Chiefs vs Denver Broncos", league: "NFL" },
+      { event: "Los Angeles Lakers vs Golden State Warriors", league: "NBA" },
+      { event: "Toronto Maple Leafs vs Montreal Canadiens", league: "NHL" },
+      { event: "Yankees vs Red Sox", league: "MLB" },
+    ],
+  },
+  {
     id: "t1",
     title: "Multi-Sport Weekend Parlay",
     sports: ["football", "basketball", "soccer"],
