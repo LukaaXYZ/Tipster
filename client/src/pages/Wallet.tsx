@@ -88,7 +88,7 @@ export default function Wallet() {
                     <Input
                       id="amount"
                       type="number"
-                      placeholder="50.00"
+                      placeholder="Enter amount"
                       className="pl-9"
                       value={addAmount}
                       onChange={(e) => setAddAmount(e.target.value)}
