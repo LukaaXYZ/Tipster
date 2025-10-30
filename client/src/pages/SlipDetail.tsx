@@ -70,6 +70,47 @@ export default function SlipDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
             <div>
+              <h1 className="text-3xl font-bold mb-4" data-testid="text-slip-title">
+                {mockSlipDetails.title}
+              </h1>
+              
+              {/* Creator Info */}
+              <Card className="mb-6">
+                <CardContent className="p-4">
+                  <div className="flex items-center gap-4">
+                    <Avatar className="h-16 w-16">
+                      <AvatarFallback className="bg-primary text-primary-foreground text-xl">
+                        {mockSlipDetails.creator.username.slice(0, 2).toUpperCase()}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="flex-1">
+                      <p className="font-semibold text-lg mb-1" data-testid="text-creator-name">
+                        {mockSlipDetails.creator.username}
+                      </p>
+                      <div className="flex items-center gap-4 text-sm">
+                        <div className="flex items-center gap-1">
+                          <Star className="h-4 w-4 fill-yellow-500 text-yellow-500" />
+                          <span className="font-medium">{mockSlipDetails.creator.rating}</span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground">Win Rate: </span>
+                          <span className="font-semibold">{mockSlipDetails.creator.winRate}%</span>
+                        </div>
+                        <div>
+                          <span className="text-muted-foreground">Total Slips: </span>
+                          <span className="font-semibold">{mockSlipDetails.creator.totalSlips}</span>
+                        </div>
+                      </div>
+                    </div>
+                    <Link href={`/profile/${mockSlipDetails.creator.username}`}>
+                      <Button variant="outline" size="sm" data-testid="button-view-profile">
+                        View Profile
+                      </Button>
+                    </Link>
+                  </div>
+                </CardContent>
+              </Card>
+
               <div className="flex items-center gap-2 mb-3 flex-wrap">
                 {mockSlipDetails.sports.map((sport, idx) => (
                   <SportIcon key={idx} sport={sport} showLabel />
@@ -86,9 +127,7 @@ export default function SlipDetail() {
                   </Badge>
                 </div>
               </div>
-              <h1 className="text-3xl font-bold mb-2" data-testid="text-slip-title">
-                {mockSlipDetails.title}
-              </h1>
+              
               <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap">
                 <div className="flex items-center gap-1">
                   <Clock className="h-4 w-4" />
@@ -252,42 +291,6 @@ export default function SlipDetail() {
                     </div>
                   </div>
                 )}
-
-                <div className="border-t pt-4">
-                  <div className="flex items-center gap-3 mb-3">
-                    <Avatar className="h-12 w-12">
-                      <AvatarFallback className="bg-primary text-primary-foreground">
-                        {mockSlipDetails.creator.username.slice(0, 2).toUpperCase()}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1">
-                      <p className="font-semibold" data-testid="text-creator-name">
-                        {mockSlipDetails.creator.username}
-                      </p>
-                      <div className="flex items-center gap-1 text-sm">
-                        <Star className="h-3 w-3 fill-yellow-500 text-yellow-500" />
-                        <span>{mockSlipDetails.creator.rating}</span>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-2 text-sm">
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Win Rate:</span>
-                      <span className="font-semibold">{mockSlipDetails.creator.winRate}%</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-muted-foreground">Total Slips:</span>
-                      <span className="font-semibold">{mockSlipDetails.creator.totalSlips}</span>
-                    </div>
-                  </div>
-                  
-                  <Link href={`/profile/${mockSlipDetails.creator.username}`}>
-                    <Button variant="outline" className="w-full mt-4" data-testid="button-view-profile">
-                      View Full Profile
-                    </Button>
-                  </Link>
-                </div>
               </CardContent>
             </Card>
           </div>
