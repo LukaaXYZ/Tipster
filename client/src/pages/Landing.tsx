@@ -3,7 +3,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Link } from "wouter";
-import { TrendingUp, Shield, DollarSign, Trophy, ArrowRight, CheckCircle2, Star } from "lucide-react";
+import { TrendingUp, Shield, DollarSign, Trophy, ArrowRight, CheckCircle2, Star, Plus, ShoppingCart } from "lucide-react";
 import heroImage from "@assets/generated_images/Sports_betting_hero_background_9a1207b7.png";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -79,16 +79,17 @@ export default function Landing() {
             <Link href="/explore">
               <Button size="lg" className="text-lg px-8" data-testid="button-get-started">
                 Marketplace
-                <ArrowRight className="ml-2 h-5 w-5" />
+                <ShoppingCart className="ml-2 h-5 w-5" />
               </Button>
             </Link>
             <Link href="/create">
               <Button
                 size="lg"
                 variant="outline"
-                className="text-lg px-8 bg-background/10 backdrop-blur border-white/30 text-white hover:bg-background/20"
+                className="text-lg px-8 bg-white/20 backdrop-blur border-white/50 text-white hover:bg-white/30"
                 data-testid="button-create-slip"
               >
+                <Plus className="mr-2 h-5 w-5" />
                 Create Bet Slip
               </Button>
             </Link>
