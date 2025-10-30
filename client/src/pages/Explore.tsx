@@ -389,11 +389,11 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
         </div>
 
         {/* Dashed Box - Leg Info */}
-        <div className="border-2 border-dashed border-muted-foreground/30 rounded-lg p-4 text-center space-y-1">
+        <div className="border-2 border-dashed border-muted-foreground/30 rounded-lg p-4 text-center space-y-1 min-h-[100px] flex flex-col justify-center">
           <h3 className="text-lg font-semibold">
             {slip.legsCount} Leg{slip.legsCount !== 1 ? 's' : ''}
           </h3>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground line-clamp-2">
             {getSportLabel(slip.sports)}
           </p>
           <p className="text-xs italic text-muted-foreground pt-1">
@@ -401,23 +401,12 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
           </p>
         </div>
 
-        {/* Stats Row */}
-        <div className="flex items-end justify-between">
-          <div>
-            <p className="text-xs text-muted-foreground mb-1">Combined Odds</p>
-            <div className="flex items-center gap-1">
-              <p className="text-2xl font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
-                {slip.odds}
-              </p>
-              <TrendingUpIcon className="h-4 w-4 text-primary" />
-            </div>
-          </div>
-          <div className="text-right">
-            <p className="text-xs text-muted-foreground mb-1">Price</p>
-            <p className="text-2xl font-bold" data-testid={`text-price-${slip.id}`}>
-              ${slip.price}
-            </p>
-          </div>
+        {/* Combined Odds */}
+        <div>
+          <p className="text-xs text-muted-foreground mb-1">Combined Odds</p>
+          <p className="text-2xl font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
+            {slip.odds}x
+          </p>
         </div>
 
         {/* Purchase Button */}
@@ -428,7 +417,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
               data-testid={`button-buy-${slip.id}`}
             >
               <ShoppingCart className="mr-2 h-4 w-4" />
-              Purchase ${slip.price}
+              Buy ${slip.price}
             </Button>
           </Link>
         </div>
