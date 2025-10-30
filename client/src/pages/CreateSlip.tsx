@@ -420,25 +420,28 @@ export default function CreateSlip() {
                                 {/* Right side - Odds buttons with 1x2 label above Draw */}
                                 <div className="flex items-end gap-2">
                                   {/* Home Win */}
-                                  <Button
-                                    variant="outline"
-                                    size="sm"
-                                    className="min-w-[90px] max-w-[140px] flex flex-col items-center gap-1 h-auto py-2 px-3"
-                                    onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
-                                    data-testid={`button-odds-home-${game.id}`}
-                                  >
-                                    <span className="text-xs text-muted-foreground text-center line-clamp-1">{game.homeTeam.name}</span>
-                                    <span className="text-sm font-semibold text-primary">{game.homeOdds.toFixed(2)}</span>
-                                  </Button>
+                                  <div className="flex flex-col gap-2">
+                                    <div className="h-4"></div>
+                                    <Button
+                                      variant="outline"
+                                      size="sm"
+                                      className="w-[110px] flex flex-col items-center gap-1 h-auto py-2 px-2"
+                                      onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
+                                      data-testid={`button-odds-home-${game.id}`}
+                                    >
+                                      <span className="text-xs text-muted-foreground truncate w-full text-center">{game.homeTeam.name}</span>
+                                      <span className="text-sm font-semibold text-primary">{game.homeOdds.toFixed(2)}</span>
+                                    </Button>
+                                  </div>
 
                                   {/* Draw (if applicable) with 1x2 label above */}
                                   {game.drawOdds && (
                                     <div className="flex flex-col items-center gap-2">
-                                      <div className="text-xs text-muted-foreground">1x2</div>
+                                      <div className="text-xs text-muted-foreground h-4 flex items-center">1x2</div>
                                       <Button
                                         variant="outline"
                                         size="sm"
-                                        className="w-[90px] flex flex-col items-center gap-1 h-auto py-2"
+                                        className="w-[110px] flex flex-col items-center gap-1 h-auto py-2 px-2"
                                         onClick={() => handleOddsClick(game, 'draw', game.drawOdds!)}
                                         data-testid={`button-odds-draw-${game.id}`}
                                       >
@@ -449,19 +452,22 @@ export default function CreateSlip() {
                                   )}
 
                                   {/* Away Win */}
-                                  <Button
-                                    variant="outline"
-                                    size="sm"
-                                    className="min-w-[90px] max-w-[140px] flex flex-col items-center gap-1 h-auto py-2 px-3"
-                                    onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
-                                    data-testid={`button-odds-away-${game.id}`}
-                                  >
-                                    <span className="text-xs text-muted-foreground text-center line-clamp-1">{game.awayTeam.name}</span>
-                                    <span className="text-sm font-semibold text-primary">{game.awayOdds.toFixed(2)}</span>
-                                  </Button>
+                                  <div className="flex flex-col gap-2">
+                                    <div className="h-4"></div>
+                                    <Button
+                                      variant="outline"
+                                      size="sm"
+                                      className="w-[110px] flex flex-col items-center gap-1 h-auto py-2 px-2"
+                                      onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
+                                      data-testid={`button-odds-away-${game.id}`}
+                                    >
+                                      <span className="text-xs text-muted-foreground truncate w-full text-center">{game.awayTeam.name}</span>
+                                      <span className="text-sm font-semibold text-primary">{game.awayOdds.toFixed(2)}</span>
+                                    </Button>
+                                  </div>
 
                                   {/* Additional Bets Indicator */}
-                                  <Badge variant="secondary">
+                                  <Badge variant="secondary" className="mb-2">
                                     +{game.additionalBets}
                                   </Badge>
                                 </div>
