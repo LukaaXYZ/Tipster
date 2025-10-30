@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BetSlipCard, { BetSlip } from "@/components/BetSlipCard";
@@ -907,6 +907,10 @@ export default function Explore() {
   const [visibleSlipRows, setVisibleSlipRows] = useState(1);
   const [selectedTipster, setSelectedTipster] = useState<typeof leaderboardData[0] | null>(null);
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
+  
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   
   const getUserBetSlips = (username: string): BetSlip[] => {
     return trendingSlips.filter(slip => slip.creator.username === username);
