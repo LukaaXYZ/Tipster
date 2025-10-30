@@ -217,38 +217,41 @@ export default function Dashboard() {
 
           <TabsContent value="purchased" className="space-y-4">
             {purchasedSlips.map((slip) => (
-              <Card key={slip.id} className="hover-elevate">
-                <CardContent className="p-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        <h3 className="font-semibold" data-testid={`text-purchased-title-${slip.id}`}>
-                          {slip.title}
-                        </h3>
-                        <Badge
-                          variant="outline"
-                          className={getStatusColor(slip.status)}
-                        >
-                          <span className="flex items-center gap-1">
-                            {getStatusIcon(slip.status)}
-                            {slip.status}
-                          </span>
-                        </Badge>
-                      </div>
-                      <div className="flex gap-6 text-sm">
-                        <div>
-                          <span className="text-muted-foreground">Paid: </span>
-                          <span className="font-semibold">${slip.price}</span>
+              <Dialog key={slip.id}>
+                <DialogTrigger asChild>
+                  <Card className="hover-elevate cursor-pointer">
+                    <CardContent className="p-6">
+                      <div className="flex items-start justify-between gap-4">
+                        <div className="flex-1">
+                          <div className="flex items-center gap-2 mb-2">
+                            <h3 className="font-semibold" data-testid={`text-purchased-title-${slip.id}`}>
+                              {slip.title}
+                            </h3>
+                            <Badge
+                              variant="outline"
+                              className={getStatusColor(slip.status)}
+                            >
+                              <span className="flex items-center gap-1">
+                                {getStatusIcon(slip.status)}
+                                {slip.status}
+                              </span>
+                            </Badge>
+                          </div>
+                          <div className="flex gap-6 text-sm">
+                            <div>
+                              <span className="text-muted-foreground">Paid: </span>
+                              <span className="font-semibold">${slip.price}</span>
+                            </div>
+                          </div>
                         </div>
-                      </div>
-                    </div>
-                    
-                    <Dialog>
-                      <DialogTrigger asChild>
+                        
                         <Button variant="outline" size="sm" data-testid={`button-view-${slip.id}`}>
                           View
                         </Button>
-                      </DialogTrigger>
+                      </div>
+                    </CardContent>
+                  </Card>
+                </DialogTrigger>
                       <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-slip-detail">
                         <DialogHeader>
                           <div className="flex items-start justify-between gap-4">
@@ -376,9 +379,6 @@ export default function Dashboard() {
                         </div>
                       </DialogContent>
                     </Dialog>
-                  </div>
-                </CardContent>
-              </Card>
             ))}
           </TabsContent>
 
