@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useRoute } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -6,7 +7,13 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { TrendingUp, Trophy, Calendar } from "lucide-react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Switch } from "@/components/ui/switch";
+import { Separator } from "@/components/ui/separator";
+import { useToast } from "@/hooks/use-toast";
+import { TrendingUp, Trophy, Calendar, Settings, Camera, Lock, Bell, LogOut, Trash2 } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 const performanceData = [
@@ -26,8 +33,20 @@ const recentSlips = [
 ];
 
 export default function Profile() {
+  const { toast } = useToast();
   const [, params] = useRoute("/profile/:username?");
   const username = params?.username || "ProTipster";
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [emailNotifications, setEmailNotifications] = useState(true);
+  const [pushNotifications, setPushNotifications] = useState(true);
+
+  const handleSaveSettings = () => {
+    toast({
+      title: "Settings Saved",
+      description: "Your settings have been updated successfully",
+    });
+    setIsSettingsOpen(false);
+  };
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -55,7 +74,14 @@ export default function Profile() {
                         Rank #8
                       </Badge>
                     </div>
-                    <Button data-testid="button-follow">Follow</Button>
+                    <Button 
+                      variant="outline" 
+                      size="icon"
+                      onClick={() => setIsSettingsOpen(true)}
+                      data-testid="button-settings"
+                    >
+                      <Settings className="h-4 w-4" />
+                    </Button>
                   </div>
                 </div>
               </div>
@@ -170,6 +196,173 @@ export default function Profile() {
       </main>
       
       <Footer />
+
+      {/* Settings Dialog */}
+      <Dialog open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-settings">
+          <DialogHeader>
+            <DialogTitle>Settings</DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-6 pt-4">
+            {/* Profile Settings */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Camera className="h-5 w-5 text-muted-foreground" />
+                <h3 className="text-lg font-semibold">Profile</h3>
+              </div>
+              
+              <div className="space-y-3 pl-7">
+                <div className="space-y-2">
+                  <Label htmlFor="settings-username">Username</Label>
+                  <Input
+                    id="settings-username"
+                    defaultValue={username}
+                    data-testid="input-settings-username"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="settings-email">Email</Label>
+                  <Input
+                    id="settings-email"
+                    type="email"
+                    placeholder="your.email@example.com"
+                    data-testid="input-settings-email"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="settings-bio">Bio</Label>
+                  <Input
+                    id="settings-bio"
+                    placeholder="Tell us about yourself"
+                    data-testid="input-settings-bio"
+                  />
+                </div>
+                
+                <Button variant="outline" size="sm" data-testid="button-change-avatar">
+                  <Camera className="h-4 w-4 mr-2" />
+                  Change Profile Picture
+                </Button>
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Security Settings */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Lock className="h-5 w-5 text-muted-foreground" />
+                <h3 className="text-lg font-semibold">Security</h3>
+              </div>
+              
+              <div className="space-y-3 pl-7">
+                <div className="space-y-2">
+                  <Label htmlFor="settings-current-password">Current Password</Label>
+                  <Input
+                    id="settings-current-password"
+                    type="password"
+                    placeholder="••••••••"
+                    data-testid="input-current-password"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="settings-new-password">New Password</Label>
+                  <Input
+                    id="settings-new-password"
+                    type="password"
+                    placeholder="••••••••"
+                    data-testid="input-new-password"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="settings-confirm-password">Confirm New Password</Label>
+                  <Input
+                    id="settings-confirm-password"
+                    type="password"
+                    placeholder="••••••••"
+                    data-testid="input-confirm-password"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Notification Settings */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Bell className="h-5 w-5 text-muted-foreground" />
+                <h3 className="text-lg font-semibold">Notifications</h3>
+              </div>
+              
+              <div className="space-y-4 pl-7">
+                <div className="flex items-center justify-between">
+                  <div className="space-y-0.5">
+                    <Label htmlFor="email-notifications">Email Notifications</Label>
+                    <p className="text-sm text-muted-foreground">
+                      Receive updates about your slips and earnings
+                    </p>
+                  </div>
+                  <Switch
+                    id="email-notifications"
+                    checked={emailNotifications}
+                    onCheckedChange={setEmailNotifications}
+                    data-testid="switch-email-notifications"
+                  />
+                </div>
+                
+                <div className="flex items-center justify-between">
+                  <div className="space-y-0.5">
+                    <Label htmlFor="push-notifications">Push Notifications</Label>
+                    <p className="text-sm text-muted-foreground">
+                      Get notified when someone purchases your slips
+                    </p>
+                  </div>
+                  <Switch
+                    id="push-notifications"
+                    checked={pushNotifications}
+                    onCheckedChange={setPushNotifications}
+                    data-testid="switch-push-notifications"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Account Actions */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold">Account</h3>
+              
+              <div className="space-y-3 pl-7">
+                <Button variant="outline" className="w-full justify-start" data-testid="button-logout">
+                  <LogOut className="h-4 w-4 mr-2" />
+                  Log Out
+                </Button>
+                
+                <Button variant="destructive" className="w-full justify-start" data-testid="button-delete-account">
+                  <Trash2 className="h-4 w-4 mr-2" />
+                  Delete Account
+                </Button>
+              </div>
+            </div>
+
+            {/* Save Button */}
+            <div className="flex justify-end gap-2 pt-4">
+              <Button variant="outline" onClick={() => setIsSettingsOpen(false)} data-testid="button-cancel-settings">
+                Cancel
+              </Button>
+              <Button onClick={handleSaveSettings} data-testid="button-save-settings">
+                Save Changes
+              </Button>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
