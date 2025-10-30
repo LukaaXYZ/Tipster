@@ -77,7 +77,7 @@ export default function Landing() {
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <Link href="/explore">
-              <Button size="lg" className="text-lg px-8" data-testid="button-get-started">
+              <Button size="lg" className="text-lg px-8 w-56" data-testid="button-get-started">
                 Marketplace
                 <ShoppingCart className="ml-2 h-5 w-5" />
               </Button>
@@ -86,7 +86,7 @@ export default function Landing() {
               <Button
                 size="lg"
                 variant="outline"
-                className="text-lg px-8 bg-white/20 backdrop-blur border-white/50 text-white hover:bg-white/30"
+                className="text-lg px-8 w-56 bg-white/20 backdrop-blur border-white/50 text-white hover:bg-white/30"
                 data-testid="button-create-slip"
               >
                 Create Bet Slip
