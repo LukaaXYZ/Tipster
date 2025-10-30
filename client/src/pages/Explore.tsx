@@ -806,7 +806,7 @@ export default function Explore() {
               )}
               {visibleSlipRows > 1 && (
                 <Button 
-                  variant="ghost" 
+                  variant="outline" 
                   size="sm"
                   onClick={() => setVisibleSlipRows(1)}
                   data-testid="button-show-less-slips"
