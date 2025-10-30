@@ -12,7 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
-import { TrendingUp, Trophy, Calendar, Settings, Camera, Lock, LogOut, Trash2 } from "lucide-react";
+import { TrendingUp, Trophy, Calendar, Settings, Camera, Lock, LogOut } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 const performanceData = [
@@ -288,11 +288,6 @@ export default function Profile() {
                 <Button variant="outline" className="w-full justify-start" data-testid="button-logout">
                   <LogOut className="h-4 w-4 mr-2" />
                   Log Out
-                </Button>
-                
-                <Button variant="destructive" className="w-full justify-start" data-testid="button-delete-account">
-                  <Trash2 className="h-4 w-4 mr-2" />
-                  Delete Account
                 </Button>
               </div>
             </div>
