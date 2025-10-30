@@ -11,7 +11,6 @@ export default function Header() {
     { path: "/", label: "Home" },
     { path: "/explore", label: "Explore" },
     { path: "/create", label: "Create Slip" },
-    { path: "/dashboard", label: "Dashboard" },
   ];
 
   return (
