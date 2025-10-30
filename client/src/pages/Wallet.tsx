@@ -63,17 +63,6 @@ export default function Wallet() {
                   Funds available for betting and withdrawals
                 </p>
               </div>
-              
-              <div className="grid grid-cols-2 gap-4 mt-8">
-                <div>
-                  <p className="text-primary-foreground/80 text-sm">This Month</p>
-                  <p className="text-2xl font-bold">+$342</p>
-                </div>
-                <div>
-                  <p className="text-primary-foreground/80 text-sm">Pending</p>
-                  <p className="text-2xl font-bold">$25</p>
-                </div>
-              </div>
             </CardContent>
           </Card>
 
