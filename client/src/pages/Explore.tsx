@@ -852,17 +852,17 @@ export default function Explore() {
 
                 return (
                   <Link key={tipster.rank} href={`/profile/${tipster.username}`}>
-                    <Card className="hover-elevate cursor-pointer relative overflow-visible">
+                    <Card className="hover-elevate cursor-pointer relative">
                       <CardContent className="p-6 text-center">
-                        {/* Rank Badge */}
-                        <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                          <div className={`${getRankBadgeColor(tipster.rank)} text-white rounded-full w-12 h-12 flex items-center justify-center font-bold shadow-lg`}>
-                            {tipster.rank}<sup className="text-xs">{getRankSuffix(tipster.rank)}</sup>
+                        {/* Rank Badge - Top Left */}
+                        <div className="absolute top-3 left-3">
+                          <div className={`${getRankBadgeColor(tipster.rank)} text-white rounded-full w-10 h-10 flex items-center justify-center font-bold shadow-lg text-sm`}>
+                            {tipster.rank}<sup className="text-[10px]">{getRankSuffix(tipster.rank)}</sup>
                           </div>
                         </div>
 
                         {/* Avatar */}
-                        <div className="mt-6 mb-4 flex justify-center">
+                        <div className="mt-2 mb-4 flex justify-center">
                           <Avatar className="h-20 w-20">
                             <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
                               {tipster.username.slice(0, 2).toUpperCase()}
