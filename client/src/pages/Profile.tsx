@@ -232,15 +232,6 @@ export default function Profile() {
                   />
                 </div>
                 
-                <div className="space-y-2">
-                  <Label htmlFor="settings-bio">Bio</Label>
-                  <Input
-                    id="settings-bio"
-                    placeholder="Tell us about yourself"
-                    data-testid="input-settings-bio"
-                  />
-                </div>
-                
                 <Button variant="outline" size="sm" data-testid="button-change-avatar">
                   <Camera className="h-4 w-4 mr-2" />
                   Change Profile Picture
