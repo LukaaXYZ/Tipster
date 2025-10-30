@@ -238,7 +238,7 @@ export default function SlipDetail() {
                     <div>
                       <p className="font-medium text-sm">Risk-Free Guarantee</p>
                       <p className="text-xs text-muted-foreground">
-                        You will only be charged if this tip wins. Automatically refunded if it loses.
+                        You will be automatically refunded if the betslip loses.
                       </p>
                     </div>
                   </div>
@@ -258,7 +258,7 @@ export default function SlipDetail() {
                         <AlertDialogDescription>
                           You are about to buy "{mockSlipDetails.title}" for ${mockSlipDetails.price}.
                           <br /><br />
-                          <strong>Remember:</strong> You will only be charged if the slip wins. The bet details will be unlocked immediately after purchase.
+                          <strong>Remember:</strong> You will be automatically refunded if the betslip loses. The bet details will be unlocked immediately after purchase.
                         </AlertDialogDescription>
                       </AlertDialogHeader>
                       <AlertDialogFooter>
