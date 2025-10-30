@@ -9,7 +9,11 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { DollarSign, TrendingUp, ShoppingCart, FileText, CheckCircle2, XCircle, Clock, Plus, Lightbulb, Trophy, Unlock, Star, User } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Separator } from "@/components/ui/separator";
+import { useToast } from "@/hooks/use-toast";
+import { DollarSign, TrendingUp, ShoppingCart, FileText, CheckCircle2, XCircle, Clock, Plus, Lightbulb, Trophy, Unlock, Star, User, Settings, Camera, Lock, LogOut } from "lucide-react";
 import { Link } from "wouter";
 import SportIcon, { SportType } from "@/components/SportIcon";
 
@@ -146,10 +150,21 @@ const leaderboardData = [
 ];
 
 export default function Dashboard() {
+  const { toast } = useToast();
   const [selectedTipster, setSelectedTipster] = useState<typeof leaderboardData[0] | null>(null);
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const username = "ProTipster";
   
   const hasCreatedSlips = createdSlips.length > 0;
+
+  const handleSaveSettings = () => {
+    toast({
+      title: "Settings Saved",
+      description: "Your settings have been updated successfully",
+    });
+    setIsSettingsOpen(false);
+  };
   const getStatusColor = (status: string) => {
     switch (status) {
       case "won": return "text-green-600";
@@ -174,10 +189,39 @@ export default function Dashboard() {
       
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="mb-8">
-          <h1 className="text-3xl font-bold mb-2">Dashboard</h1>
-          <p className="text-muted-foreground">
-            Track your betting activity and earnings
-          </p>
+          <Card className="mb-8">
+            <CardContent className="p-8">
+              <div className="flex flex-col md:flex-row gap-6 items-start">
+                <Avatar className="h-24 w-24">
+                  <AvatarFallback className="text-3xl bg-primary text-primary-foreground">
+                    {username.slice(0, 2).toUpperCase()}
+                  </AvatarFallback>
+                </Avatar>
+                
+                <div className="flex-1">
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h1 className="text-3xl font-bold mb-2" data-testid="text-dashboard-username">
+                        {username}
+                      </h1>
+                      <Badge variant="secondary">
+                        <Trophy className="h-3 w-3 mr-1" />
+                        Rank #8
+                      </Badge>
+                    </div>
+                    <Button 
+                      variant="outline" 
+                      size="icon"
+                      onClick={() => setIsSettingsOpen(true)}
+                      data-testid="button-dashboard-settings"
+                    >
+                      <Settings className="h-4 w-4" />
+                    </Button>
+                  </div>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
@@ -557,6 +601,124 @@ export default function Dashboard() {
               </ScrollArea>
             </div>
           )}
+        </DialogContent>
+      </Dialog>
+
+      {/* Settings Dialog */}
+      <Dialog open={isSettingsOpen} onOpenChange={setIsSettingsOpen}>
+        <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-dashboard-settings">
+          <DialogHeader>
+            <DialogTitle>Settings</DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-6 pt-4">
+            {/* Profile Settings */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Camera className="h-5 w-5 text-muted-foreground" />
+                <h3 className="text-lg font-semibold">Profile</h3>
+              </div>
+              
+              <div className="space-y-3 pl-7">
+                <div className="flex items-center gap-4">
+                  <Avatar className="h-20 w-20">
+                    <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
+                      {username.slice(0, 2).toUpperCase()}
+                    </AvatarFallback>
+                  </Avatar>
+                  <Button variant="outline" size="sm" data-testid="button-dashboard-change-avatar">
+                    <Camera className="h-4 w-4 mr-2" />
+                    Change Profile Picture
+                  </Button>
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="dashboard-settings-username">Username</Label>
+                  <Input
+                    id="dashboard-settings-username"
+                    defaultValue={username}
+                    data-testid="input-dashboard-settings-username"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="dashboard-settings-email">Email</Label>
+                  <Input
+                    id="dashboard-settings-email"
+                    type="email"
+                    placeholder="your.email@example.com"
+                    data-testid="input-dashboard-settings-email"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Security Settings */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-2">
+                <Lock className="h-5 w-5 text-muted-foreground" />
+                <h3 className="text-lg font-semibold">Security</h3>
+              </div>
+              
+              <div className="space-y-3 pl-7">
+                <div className="space-y-2">
+                  <Label htmlFor="dashboard-settings-current-password">Current Password</Label>
+                  <Input
+                    id="dashboard-settings-current-password"
+                    type="password"
+                    placeholder="••••••••"
+                    data-testid="input-dashboard-current-password"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="dashboard-settings-new-password">New Password</Label>
+                  <Input
+                    id="dashboard-settings-new-password"
+                    type="password"
+                    placeholder="••••••••"
+                    data-testid="input-dashboard-new-password"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="dashboard-settings-confirm-password">Confirm New Password</Label>
+                  <Input
+                    id="dashboard-settings-confirm-password"
+                    type="password"
+                    placeholder="••••••••"
+                    data-testid="input-dashboard-confirm-password"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <Separator />
+
+            {/* Account Actions */}
+            <div className="space-y-4">
+              <h3 className="text-lg font-semibold">Account</h3>
+              
+              <div className="space-y-3 pl-7">
+                <Button variant="outline" className="w-full justify-start" data-testid="button-dashboard-logout">
+                  <LogOut className="h-4 w-4 mr-2" />
+                  Log Out
+                </Button>
+              </div>
+            </div>
+
+            {/* Save Button */}
+            <div className="flex justify-end gap-2 pt-4">
+              <Button variant="outline" onClick={() => setIsSettingsOpen(false)} data-testid="button-dashboard-cancel-settings">
+                Cancel
+              </Button>
+              <Button onClick={handleSaveSettings} data-testid="button-dashboard-save-settings">
+                Save Changes
+              </Button>
+            </div>
+          </div>
         </DialogContent>
       </Dialog>
     </div>
