@@ -1011,7 +1011,7 @@ export default function Explore() {
                       )}
 
                       {/* Stats Grid */}
-                      <div className="grid grid-cols-3 gap-4">
+                      <div className="grid grid-cols-2 gap-4">
                         <div className="text-center p-4 bg-muted/30 rounded-lg">
                           <p className="text-sm text-muted-foreground mb-1">Combined Odds</p>
                           <p className="text-3xl font-bold text-primary">{slip.odds}x</p>
@@ -1019,10 +1019,6 @@ export default function Explore() {
                         <div className="text-center p-4 bg-muted/30 rounded-lg">
                           <p className="text-sm text-muted-foreground mb-1">Price</p>
                           <p className="text-3xl font-bold">${slip.price}</p>
-                        </div>
-                        <div className="text-center p-4 bg-muted/30 rounded-lg">
-                          <p className="text-sm text-muted-foreground mb-1">Potential Win</p>
-                          <p className="text-3xl font-bold text-green-600">${slip.potentialPayout}</p>
                         </div>
                       </div>
 
