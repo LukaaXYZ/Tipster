@@ -370,14 +370,14 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
 
   return (
     <Card 
-      className="hover-elevate h-full"
+      className="hover-elevate border-orange-500/50 h-full"
       data-testid={`card-slip-${slip.id}`}
     >
       <CardContent className="p-4 space-y-3">
         {/* Creator Header */}
         <div className="flex items-center gap-2">
           <Avatar className="h-10 w-10">
-            <AvatarFallback className="text-sm bg-muted text-foreground">
+            <AvatarFallback className="text-sm bg-primary text-primary-foreground">
               {slip.creator.username.slice(0, 1).toUpperCase()}
             </AvatarFallback>
           </Avatar>
@@ -386,7 +386,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
               <p className="text-sm font-semibold truncate" data-testid={`text-creator-${slip.id}`}>
                 {slip.creator.username}
               </p>
-              <CheckCircle className="h-4 w-4 text-green-600 fill-green-600 shrink-0" />
+              <CheckCircle className="h-4 w-4 text-primary fill-primary shrink-0" />
             </div>
           </div>
         </div>
@@ -409,10 +409,10 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
           <div>
             <p className="text-xs text-muted-foreground mb-1">Combined Odds</p>
             <div className="flex items-center gap-1">
-              <p className="text-2xl font-bold" data-testid={`text-odds-${slip.id}`}>
+              <p className="text-2xl font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
                 {slip.odds}
               </p>
-              <TrendingUpIcon className="h-4 w-4 text-green-600" />
+              <TrendingUpIcon className="h-4 w-4 text-primary" />
             </div>
           </div>
           <div className="text-right">
@@ -426,7 +426,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
         {/* Purchase Button */}
         <Link href={`/slip/${slip.id}`} onClick={(e) => e.stopPropagation()}>
           <Button 
-            className="w-full bg-green-600 hover:bg-green-700 text-white" 
+            className="w-full" 
             data-testid={`button-buy-${slip.id}`}
           >
             <ShoppingCart className="mr-2 h-4 w-4" />
