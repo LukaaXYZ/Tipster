@@ -149,12 +149,6 @@ export default function SlipDetail() {
                     <Clock className="h-4 w-4" />
                     <span>Last game: {mockSlipDetails.legs[mockSlipDetails.legs.length - 1].startTime}</span>
                   </div>
-                  {mockSlipDetails.isTrending && mockSlipDetails.salesCount && (
-                    <div className="flex items-center gap-1 text-orange-600 font-medium">
-                      <Flame className="h-4 w-4" />
-                      <span>{mockSlipDetails.salesCount} purchased today</span>
-                    </div>
-                  )}
                 </div>
               </CardHeader>
               <CardContent className="space-y-4">
