@@ -50,6 +50,14 @@ export default function Wallet() {
     console.log("Added funds:", addAmount);
   };
 
+  const handleWithdraw = () => {
+    toast({
+      title: "Withdrawal Initiated",
+      description: "Your withdrawal request has been submitted",
+    });
+    console.log("Withdraw requested");
+  };
+
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
@@ -63,14 +71,25 @@ export default function Wallet() {
 
           <Card className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
             <CardContent className="p-8">
-              <div className="space-y-2">
-                <p className="text-primary-foreground/80">Available Balance</p>
-                <p className="text-5xl font-bold" data-testid="text-balance">
-                  ${balance.toFixed(2)}
-                </p>
-                <p className="text-sm text-primary-foreground/60">
-                  Funds available for purchases and withdrawals
-                </p>
+              <div className="flex items-end justify-between">
+                <div className="space-y-2">
+                  <p className="text-primary-foreground/80">Available Balance</p>
+                  <p className="text-5xl font-bold" data-testid="text-balance">
+                    ${balance.toFixed(2)}
+                  </p>
+                  <p className="text-sm text-primary-foreground/60">
+                    Funds available for purchases and withdrawals
+                  </p>
+                </div>
+                <Button 
+                  variant="outline" 
+                  className="border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10"
+                  onClick={handleWithdraw}
+                  data-testid="button-withdraw"
+                >
+                  <ArrowUpRight className="mr-2 h-4 w-4" />
+                  Withdraw
+                </Button>
               </div>
             </CardContent>
           </Card>
