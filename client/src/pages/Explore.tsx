@@ -370,10 +370,10 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
 
   return (
     <Card 
-      className="hover-elevate border-orange-500/50 h-full"
+      className="hover-elevate border-orange-500/50 h-full flex flex-col"
       data-testid={`card-slip-${slip.id}`}
     >
-      <CardContent className="p-4 space-y-3">
+      <CardContent className="p-4 flex flex-col flex-1 gap-3">
         {/* Creator Header */}
         <div className="flex items-center gap-2">
           <Avatar className="h-10 w-10">
@@ -382,12 +382,9 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
             </AvatarFallback>
           </Avatar>
           <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-1.5">
-              <p className="text-sm font-semibold truncate" data-testid={`text-creator-${slip.id}`}>
-                {slip.creator.username}
-              </p>
-              <CheckCircle className="h-4 w-4 text-primary fill-primary shrink-0" />
-            </div>
+            <p className="text-sm font-semibold truncate" data-testid={`text-creator-${slip.id}`}>
+              {slip.creator.username}
+            </p>
           </div>
         </div>
 
@@ -424,15 +421,17 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
         </div>
 
         {/* Purchase Button */}
-        <Link href={`/slip/${slip.id}`} onClick={(e) => e.stopPropagation()}>
-          <Button 
-            className="w-full" 
-            data-testid={`button-buy-${slip.id}`}
-          >
-            <ShoppingCart className="mr-2 h-4 w-4" />
-            Purchase
-          </Button>
-        </Link>
+        <div className="mt-auto">
+          <Link href={`/slip/${slip.id}`} onClick={(e) => e.stopPropagation()}>
+            <Button 
+              className="w-full" 
+              data-testid={`button-buy-${slip.id}`}
+            >
+              <ShoppingCart className="mr-2 h-4 w-4" />
+              Purchase ${slip.price}
+            </Button>
+          </Link>
+        </div>
       </CardContent>
     </Card>
   );
