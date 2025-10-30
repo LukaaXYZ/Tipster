@@ -11,8 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
-import { Plus, Trash2, Eye, Play, Clock, Receipt, ChevronDown } from "lucide-react";
-import { SiNba, SiPremierleague, SiMlb, SiNhl } from "react-icons/si";
+import { Plus, Trash2, Eye, ChevronDown, Gamepad2, Flag, Trophy, Circle } from "lucide-react";
 
 interface BetLeg {
   id: string;
@@ -95,37 +94,7 @@ export default function CreateSlip() {
       <main className="flex-1 flex">
         {/* Left Sidebar */}
         <aside className="w-72 border-r bg-card p-4 space-y-4 overflow-y-auto">
-          {/* Live Events */}
-          <button 
-            className="w-full flex items-center justify-between p-3 rounded-md hover-elevate active-elevate-2 text-left"
-            data-testid="button-live-events"
-          >
-            <div className="flex items-center gap-3">
-              <Play className="h-5 w-5 text-primary" />
-              <span className="font-medium">Live Events</span>
-            </div>
-            <Badge variant="secondary" className="bg-primary/10 text-primary">33</Badge>
-          </button>
-
-          {/* Starting Soon */}
-          <button 
-            className="w-full flex items-center gap-3 p-3 rounded-md hover-elevate active-elevate-2 text-left"
-            data-testid="button-starting-soon"
-          >
-            <Clock className="h-5 w-5 text-muted-foreground" />
-            <span className="font-medium">Starting Soon</span>
-          </button>
-
-          {/* My Bets */}
-          <button 
-            className="w-full flex items-center gap-3 p-3 rounded-md hover-elevate active-elevate-2 text-left"
-            data-testid="button-my-bets"
-          >
-            <Receipt className="h-5 w-5 text-muted-foreground" />
-            <span className="font-medium">My Bets</span>
-          </button>
-
-          <div className="border-t pt-4">
+          <div>
             <h3 className="text-sm font-semibold text-muted-foreground mb-3 px-3">Top Sports</h3>
             
             <Accordion type="multiple" className="space-y-1">
@@ -133,7 +102,7 @@ export default function CreateSlip() {
               <AccordionItem value="soccer" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <SiPremierleague className="h-5 w-5 text-purple-600" />
+                    <Circle className="h-5 w-5 text-muted-foreground" />
                     <span className="font-medium">Soccer</span>
                   </div>
                 </AccordionTrigger>
@@ -156,7 +125,7 @@ export default function CreateSlip() {
               <AccordionItem value="tennis" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <SiPremierleague className="h-5 w-5 text-green-600" />
+                    <Circle className="h-5 w-5 text-muted-foreground" />
                     <span className="font-medium">Tennis</span>
                   </div>
                 </AccordionTrigger>
@@ -176,7 +145,7 @@ export default function CreateSlip() {
               <AccordionItem value="basketball" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <SiNba className="h-5 w-5 text-orange-500" />
+                    <Circle className="h-5 w-5 text-muted-foreground" />
                     <span className="font-medium">Basketball</span>
                   </div>
                 </AccordionTrigger>
@@ -196,7 +165,7 @@ export default function CreateSlip() {
               <AccordionItem value="baseball" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <SiMlb className="h-5 w-5 text-blue-500" />
+                    <Circle className="h-5 w-5 text-muted-foreground" />
                     <span className="font-medium">Baseball</span>
                   </div>
                 </AccordionTrigger>
@@ -216,7 +185,7 @@ export default function CreateSlip() {
               <AccordionItem value="football" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <SiNba className="h-5 w-5 text-blue-600" />
+                    <Circle className="h-5 w-5 text-muted-foreground" />
                     <span className="font-medium">American Football</span>
                   </div>
                 </AccordionTrigger>
@@ -232,11 +201,31 @@ export default function CreateSlip() {
                 </AccordionContent>
               </AccordionItem>
 
+              {/* Cricket */}
+              <AccordionItem value="cricket" className="border-none">
+                <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
+                  <div className="flex items-center gap-3">
+                    <Circle className="h-5 w-5 text-muted-foreground" />
+                    <span className="font-medium">Cricket</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="px-3 pb-0">
+                  <div className="space-y-1 pl-8">
+                    <button className="w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2" data-testid="button-ipl">
+                      IPL
+                    </button>
+                    <button className="w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2" data-testid="button-test">
+                      Test Cricket
+                    </button>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
+
               {/* Ice Hockey */}
               <AccordionItem value="hockey" className="border-none">
                 <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
                   <div className="flex items-center gap-3">
-                    <SiNhl className="h-5 w-5 text-red-500" />
+                    <Circle className="h-5 w-5 text-muted-foreground" />
                     <span className="font-medium">Ice Hockey</span>
                   </div>
                 </AccordionTrigger>
@@ -251,6 +240,26 @@ export default function CreateSlip() {
                   </div>
                 </AccordionContent>
               </AccordionItem>
+
+              {/* Racing */}
+              <AccordionItem value="racing" className="border-none">
+                <AccordionTrigger className="py-3 px-3 hover:no-underline rounded-md hover-elevate">
+                  <div className="flex items-center gap-3">
+                    <Flag className="h-5 w-5 text-muted-foreground" />
+                    <span className="font-medium">Racing</span>
+                  </div>
+                </AccordionTrigger>
+                <AccordionContent className="px-3 pb-0">
+                  <div className="space-y-1 pl-8">
+                    <button className="w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2" data-testid="button-f1">
+                      Formula 1
+                    </button>
+                    <button className="w-full text-left py-2 px-3 rounded-md text-sm hover-elevate active-elevate-2" data-testid="button-nascar">
+                      NASCAR
+                    </button>
+                  </div>
+                </AccordionContent>
+              </AccordionItem>
             </Accordion>
 
             {/* All Sports */}
@@ -258,7 +267,7 @@ export default function CreateSlip() {
               className="w-full flex items-center gap-3 p-3 rounded-md hover-elevate active-elevate-2 text-left mt-2"
               data-testid="button-all-sports"
             >
-              <SiNba className="h-5 w-5 text-muted-foreground" />
+              <Trophy className="h-5 w-5 text-muted-foreground" />
               <span className="font-medium">All Sports</span>
             </button>
 
@@ -267,7 +276,7 @@ export default function CreateSlip() {
               className="w-full flex items-center gap-3 p-3 rounded-md hover-elevate active-elevate-2 text-left"
               data-testid="button-all-esports"
             >
-              <SiNba className="h-5 w-5 text-muted-foreground" />
+              <Gamepad2 className="h-5 w-5 text-muted-foreground" />
               <span className="font-medium">All Esports</span>
             </button>
           </div>
