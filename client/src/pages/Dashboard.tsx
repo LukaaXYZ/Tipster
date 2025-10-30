@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { DollarSign, TrendingUp, ShoppingCart, FileText, CheckCircle2, XCircle, Clock } from "lucide-react";
+import { DollarSign, TrendingUp, ShoppingCart, FileText, CheckCircle2, XCircle, Clock, Plus, Lightbulb, Trophy } from "lucide-react";
 import { Link } from "wouter";
 
 const purchasedSlips = [
@@ -14,12 +14,11 @@ const purchasedSlips = [
   { id: "3", title: "NBA Total Points Over", status: "lost", price: 8, potentialWin: 25 },
 ];
 
-const createdSlips = [
-  { id: "4", title: "NHL Multi-Game Parlay", status: "active", price: 12, sold: 23 },
-  { id: "5", title: "Baseball Run Line Special", status: "settled", price: 10, sold: 45 },
-];
+//todo: Mock data - toggle this to show empty state vs active seller state
+const createdSlips: any[] = [];
 
 export default function Dashboard() {
+  const hasCreatedSlips = createdSlips.length > 0;
   const getStatusColor = (status: string) => {
     switch (status) {
       case "won": return "text-green-600";
@@ -53,23 +52,23 @@ export default function Dashboard() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
           <StatCard
             title="Total Earnings"
-            value="$1,234"
+            value={hasCreatedSlips ? "$1,234" : "$0"}
             icon={DollarSign}
             description="This month"
-            trend={{ value: 12, positive: true }}
+            trend={hasCreatedSlips ? { value: 12, positive: true } : undefined}
           />
           <StatCard
             title="Active Slips"
-            value="8"
+            value={hasCreatedSlips ? "8" : "0"}
             icon={FileText}
             description="Currently listed"
           />
           <StatCard
             title="Win Rate"
-            value="68%"
+            value={hasCreatedSlips ? "68%" : "0%"}
             icon={TrendingUp}
             description="Last 30 days"
-            trend={{ value: 5, positive: true }}
+            trend={hasCreatedSlips ? { value: 5, positive: true } : undefined}
           />
           <StatCard
             title="Purchases"
@@ -128,43 +127,100 @@ export default function Dashboard() {
           </TabsContent>
 
           <TabsContent value="created" className="space-y-4">
-            {createdSlips.map((slip) => (
-              <Card key={slip.id} className="hover-elevate">
-                <CardContent className="p-6">
-                  <div className="flex items-start justify-between gap-4">
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-2">
-                        <h3 className="font-semibold" data-testid={`text-created-title-${slip.id}`}>
-                          {slip.title}
-                        </h3>
-                        <Badge variant={slip.status === "active" ? "default" : "secondary"}>
-                          {slip.status}
-                        </Badge>
-                      </div>
-                      <div className="flex gap-6 text-sm">
-                        <div>
-                          <span className="text-muted-foreground">Price: </span>
-                          <span className="font-semibold">${slip.price}</span>
-                        </div>
-                        <div>
-                          <span className="text-muted-foreground">Sold: </span>
-                          <span className="font-semibold">{slip.sold} copies</span>
-                        </div>
-                        <div>
-                          <span className="text-muted-foreground">Earned: </span>
-                          <span className="font-semibold text-green-600">${slip.price * slip.sold}</span>
-                        </div>
-                      </div>
-                    </div>
-                    <Link href={`/slip/${slip.id}`}>
-                      <Button variant="outline" size="sm" data-testid={`button-edit-${slip.id}`}>
-                        Edit
-                      </Button>
-                    </Link>
+            {!hasCreatedSlips ? (
+              <Card className="border-2 border-dashed">
+                <CardContent className="flex flex-col items-center justify-center py-16 px-4 text-center">
+                  <div className="rounded-full bg-primary/10 p-6 mb-6">
+                    <FileText className="h-12 w-12 text-primary" />
                   </div>
+                  
+                  <h3 className="text-2xl font-bold mb-3" data-testid="text-empty-state-title">
+                    Start Earning from Your Tips
+                  </h3>
+                  
+                  <p className="text-muted-foreground text-lg mb-8 max-w-md">
+                    You haven't created any bet slips yet. Share your winning predictions and earn money when they succeed!
+                  </p>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 max-w-3xl">
+                    <div className="flex flex-col items-center gap-2 p-4">
+                      <div className="rounded-full bg-primary/10 p-3">
+                        <Lightbulb className="h-6 w-6 text-primary" />
+                      </div>
+                      <h4 className="font-semibold">Share Your Picks</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Create slips with your best predictions
+                      </p>
+                    </div>
+                    
+                    <div className="flex flex-col items-center gap-2 p-4">
+                      <div className="rounded-full bg-primary/10 p-3">
+                        <DollarSign className="h-6 w-6 text-primary" />
+                      </div>
+                      <h4 className="font-semibold">Earn Revenue</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Get paid when users buy your slips
+                      </p>
+                    </div>
+                    
+                    <div className="flex flex-col items-center gap-2 p-4">
+                      <div className="rounded-full bg-primary/10 p-3">
+                        <Trophy className="h-6 w-6 text-primary" />
+                      </div>
+                      <h4 className="font-semibold">Build Reputation</h4>
+                      <p className="text-sm text-muted-foreground">
+                        Climb the leaderboard as you win
+                      </p>
+                    </div>
+                  </div>
+
+                  <Link href="/create">
+                    <Button size="lg" className="text-lg px-8" data-testid="button-create-first-slip">
+                      <Plus className="mr-2 h-5 w-5" />
+                      Create Your First Bet Slip
+                    </Button>
+                  </Link>
                 </CardContent>
               </Card>
-            ))}
+            ) : (
+              createdSlips.map((slip) => (
+                <Card key={slip.id} className="hover-elevate">
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between gap-4">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2 mb-2">
+                          <h3 className="font-semibold" data-testid={`text-created-title-${slip.id}`}>
+                            {slip.title}
+                          </h3>
+                          <Badge variant={slip.status === "active" ? "default" : "secondary"}>
+                            {slip.status}
+                          </Badge>
+                        </div>
+                        <div className="flex gap-6 text-sm">
+                          <div>
+                            <span className="text-muted-foreground">Price: </span>
+                            <span className="font-semibold">${slip.price}</span>
+                          </div>
+                          <div>
+                            <span className="text-muted-foreground">Sold: </span>
+                            <span className="font-semibold">{slip.sold} copies</span>
+                          </div>
+                          <div>
+                            <span className="text-muted-foreground">Earned: </span>
+                            <span className="font-semibold text-green-600">${slip.price * slip.sold}</span>
+                          </div>
+                        </div>
+                      </div>
+                      <Link href={`/slip/${slip.id}`}>
+                        <Button variant="outline" size="sm" data-testid={`button-edit-${slip.id}`}>
+                          Edit
+                        </Button>
+                      </Link>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))
+            )}
           </TabsContent>
         </Tabs>
       </main>
