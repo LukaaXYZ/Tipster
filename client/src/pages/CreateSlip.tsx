@@ -88,6 +88,138 @@ const mockChampionships: Championship[] = [
         awayOdds: 3.90,
         additionalBets: 111,
       },
+      {
+        id: "4",
+        date: "November 1, 2025",
+        time: "Sat, Nov 01 9:00 PM",
+        homeTeam: { name: "Manchester United", logo: "https://crests.football-data.org/66.png", abbr: "MUN" },
+        awayTeam: { name: "Chelsea FC", logo: "https://crests.football-data.org/61.png", abbr: "CHE" },
+        homeOdds: 2.15,
+        drawOdds: 3.45,
+        awayOdds: 3.25,
+        additionalBets: 118,
+      },
+      {
+        id: "5",
+        date: "November 2, 2025",
+        time: "Sun, Nov 02 12:30 PM",
+        homeTeam: { name: "Liverpool FC", logo: "https://crests.football-data.org/64.png", abbr: "LIV" },
+        awayTeam: { name: "Manchester City", logo: "https://crests.football-data.org/65.png", abbr: "MCI" },
+        homeOdds: 2.45,
+        drawOdds: 3.60,
+        awayOdds: 2.75,
+        additionalBets: 132,
+      },
+      {
+        id: "6",
+        date: "November 2, 2025",
+        time: "Sun, Nov 02 3:00 PM",
+        homeTeam: { name: "Tottenham Hotspur", logo: "https://crests.football-data.org/73.png", abbr: "TOT" },
+        awayTeam: { name: "Aston Villa", logo: "https://crests.football-data.org/58.png", abbr: "AVL" },
+        homeOdds: 1.72,
+        drawOdds: 3.85,
+        awayOdds: 4.80,
+        additionalBets: 105,
+      },
+      {
+        id: "7",
+        date: "November 2, 2025",
+        time: "Sun, Nov 02 3:00 PM",
+        homeTeam: { name: "Newcastle United", logo: "https://crests.football-data.org/67.png", abbr: "NEW" },
+        awayTeam: { name: "West Ham United", logo: "https://crests.football-data.org/563.png", abbr: "WHU" },
+        homeOdds: 1.95,
+        drawOdds: 3.55,
+        awayOdds: 3.95,
+        additionalBets: 98,
+      },
+      {
+        id: "8",
+        date: "November 2, 2025",
+        time: "Sun, Nov 02 5:30 PM",
+        homeTeam: { name: "Everton FC", logo: "https://crests.football-data.org/62.png", abbr: "EVE" },
+        awayTeam: { name: "Southampton FC", logo: "https://crests.football-data.org/340.png", abbr: "SOU" },
+        homeOdds: 1.65,
+        drawOdds: 3.95,
+        awayOdds: 5.20,
+        additionalBets: 92,
+      },
+      {
+        id: "9",
+        date: "November 3, 2025",
+        time: "Mon, Nov 03 8:00 PM",
+        homeTeam: { name: "Wolverhampton Wanderers", logo: "https://crests.football-data.org/76.png", abbr: "WOL" },
+        awayTeam: { name: "Fulham FC", logo: "https://crests.football-data.org/63.png", abbr: "FUL" },
+        homeOdds: 2.05,
+        drawOdds: 3.50,
+        awayOdds: 3.65,
+        additionalBets: 89,
+      },
+      {
+        id: "10",
+        date: "November 3, 2025",
+        time: "Mon, Nov 03 8:00 PM",
+        homeTeam: { name: "Nottingham Forest", logo: "https://crests.football-data.org/351.png", abbr: "NOT" },
+        awayTeam: { name: "Leicester City", logo: "https://crests.football-data.org/338.png", abbr: "LEI" },
+        homeOdds: 2.20,
+        drawOdds: 3.40,
+        awayOdds: 3.30,
+        additionalBets: 95,
+      },
+      {
+        id: "11",
+        date: "November 8, 2025",
+        time: "Sat, Nov 08 12:30 PM",
+        homeTeam: { name: "Arsenal FC", logo: "https://crests.football-data.org/57.png", abbr: "ARS" },
+        awayTeam: { name: "Newcastle United", logo: "https://crests.football-data.org/67.png", abbr: "NEW" },
+        homeOdds: 1.55,
+        drawOdds: 4.10,
+        awayOdds: 5.75,
+        additionalBets: 115,
+      },
+      {
+        id: "12",
+        date: "November 8, 2025",
+        time: "Sat, Nov 08 3:00 PM",
+        homeTeam: { name: "Chelsea FC", logo: "https://crests.football-data.org/61.png", abbr: "CHE" },
+        awayTeam: { name: "Liverpool FC", logo: "https://crests.football-data.org/64.png", abbr: "LIV" },
+        homeOdds: 2.85,
+        drawOdds: 3.50,
+        awayOdds: 2.50,
+        additionalBets: 128,
+      },
+      {
+        id: "13",
+        date: "November 8, 2025",
+        time: "Sat, Nov 08 5:30 PM",
+        homeTeam: { name: "Manchester City", logo: "https://crests.football-data.org/65.png", abbr: "MCI" },
+        awayTeam: { name: "Tottenham Hotspur", logo: "https://crests.football-data.org/73.png", abbr: "TOT" },
+        homeOdds: 1.45,
+        drawOdds: 4.50,
+        awayOdds: 6.50,
+        additionalBets: 135,
+      },
+      {
+        id: "14",
+        date: "November 9, 2025",
+        time: "Sun, Nov 09 2:00 PM",
+        homeTeam: { name: "West Ham United", logo: "https://crests.football-data.org/563.png", abbr: "WHU" },
+        awayTeam: { name: "Everton FC", logo: "https://crests.football-data.org/62.png", abbr: "EVE" },
+        homeOdds: 2.10,
+        drawOdds: 3.45,
+        awayOdds: 3.50,
+        additionalBets: 87,
+      },
+      {
+        id: "15",
+        date: "November 9, 2025",
+        time: "Sun, Nov 09 4:30 PM",
+        homeTeam: { name: "Brentford FC", logo: "https://crests.football-data.org/402.png", abbr: "BRE" },
+        awayTeam: { name: "Brighton & Hove Albion FC", logo: "https://crests.football-data.org/397.png", abbr: "BHA" },
+        homeOdds: 2.25,
+        drawOdds: 3.55,
+        awayOdds: 3.15,
+        additionalBets: 102,
+      },
     ],
   },
   {
@@ -96,7 +228,7 @@ const mockChampionships: Championship[] = [
     sport: "soccer",
     games: [
       {
-        id: "4",
+        id: "pl-1",
         date: "November 2, 2025",
         time: "Sun, Nov 02 3:00 PM",
         homeTeam: { name: "Real Madrid", logo: "https://crests.football-data.org/86.png", abbr: "RMA" },
@@ -106,6 +238,28 @@ const mockChampionships: Championship[] = [
         awayOdds: 3.50,
         additionalBets: 125,
       },
+      {
+        id: "pl-2",
+        date: "November 2, 2025",
+        time: "Sun, Nov 02 5:30 PM",
+        homeTeam: { name: "Atlético Madrid", logo: "https://crests.football-data.org/78.png", abbr: "ATM" },
+        awayTeam: { name: "Sevilla FC", logo: "https://crests.football-data.org/559.png", abbr: "SEV" },
+        homeOdds: 1.85,
+        drawOdds: 3.65,
+        awayOdds: 4.20,
+        additionalBets: 108,
+      },
+      {
+        id: "pl-3",
+        date: "November 3, 2025",
+        time: "Mon, Nov 03 6:00 PM",
+        homeTeam: { name: "Valencia CF", logo: "https://crests.football-data.org/94.png", abbr: "VAL" },
+        awayTeam: { name: "Villarreal CF", logo: "https://crests.football-data.org/94.png", abbr: "VIL" },
+        homeOdds: 2.30,
+        drawOdds: 3.35,
+        awayOdds: 3.10,
+        additionalBets: 95,
+      },
     ],
   },
   {
@@ -114,7 +268,7 @@ const mockChampionships: Championship[] = [
     sport: "basketball",
     games: [
       {
-        id: "5",
+        id: "nba-1",
         date: "November 1, 2025",
         time: "Sat, Nov 01 8:00 PM",
         homeTeam: { name: "Los Angeles Lakers", logo: "https://cdn.nba.com/logos/nba/1610612747/global/L/logo.svg", abbr: "LAL" },
@@ -123,6 +277,17 @@ const mockChampionships: Championship[] = [
         drawOdds: null,
         awayOdds: 1.95,
         additionalBets: 98,
+      },
+      {
+        id: "nba-2",
+        date: "November 1, 2025",
+        time: "Sat, Nov 01 10:00 PM",
+        homeTeam: { name: "Boston Celtics", logo: "https://cdn.nba.com/logos/nba/1610612738/global/L/logo.svg", abbr: "BOS" },
+        awayTeam: { name: "Miami Heat", logo: "https://cdn.nba.com/logos/nba/1610612748/global/L/logo.svg", abbr: "MIA" },
+        homeOdds: 1.75,
+        drawOdds: null,
+        awayOdds: 2.10,
+        additionalBets: 105,
       },
     ],
   },
@@ -136,10 +301,22 @@ export default function CreateSlip() {
   const [legs, setLegs] = useState<BetLeg[]>([]);
   const [selectedChampionship, setSelectedChampionship] = useState<Championship>(mockChampionships[0]);
   const [isChampionshipExpanded, setIsChampionshipExpanded] = useState(true);
+  const [visibleGamesCount, setVisibleGamesCount] = useState<Record<string, number>>({});
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
+
+  const getVisibleGamesCount = (championshipId: string): number => {
+    return visibleGamesCount[championshipId] || 12;
+  };
+
+  const handleLoadMore = (championshipId: string, totalGames: number) => {
+    setVisibleGamesCount({
+      ...visibleGamesCount,
+      [championshipId]: totalGames,
+    });
+  };
 
   const handleOddsClick = (game: Game, selection: 'home' | 'draw' | 'away', odds: number) => {
     const selectionText = selection === 'home' 
@@ -372,11 +549,13 @@ export default function CreateSlip() {
                     <div className="divide-y">
                       {/* Group games by date */}
                       {Object.entries(
-                        selectedChampionship.games.reduce((acc, game) => {
-                          if (!acc[game.date]) acc[game.date] = [];
-                          acc[game.date].push(game);
-                          return acc;
-                        }, {} as Record<string, Game[]>)
+                        selectedChampionship.games
+                          .slice(0, getVisibleGamesCount(selectedChampionship.id))
+                          .reduce((acc, game) => {
+                            if (!acc[game.date]) acc[game.date] = [];
+                            acc[game.date].push(game);
+                            return acc;
+                          }, {} as Record<string, Game[]>)
                       ).map(([date, games]) => (
                         <div key={date} className="space-y-3 p-4">
                           <h3 className="text-sm font-medium text-muted-foreground">{date}</h3>
@@ -476,6 +655,19 @@ export default function CreateSlip() {
                           ))}
                         </div>
                       ))}
+                      
+                      {/* Load More Button */}
+                      {getVisibleGamesCount(selectedChampionship.id) < selectedChampionship.games.length && (
+                        <div className="p-4 flex justify-center">
+                          <Button
+                            variant="outline"
+                            onClick={() => handleLoadMore(selectedChampionship.id, selectedChampionship.games.length)}
+                            data-testid="button-load-more"
+                          >
+                            Load More ({selectedChampionship.games.length - getVisibleGamesCount(selectedChampionship.id)} more games)
+                          </Button>
+                        </div>
+                      )}
                     </div>
                   )}
                 </CardContent>
