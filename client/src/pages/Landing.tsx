@@ -146,52 +146,51 @@ export default function Landing() {
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
             {topTipsters.map((tipster) => (
-              <Card 
-                key={tipster.rank}
-                className="hover-elevate cursor-pointer relative"
-                data-testid={`card-champion-${tipster.rank}`}
-              >
-                <CardContent className="p-6 text-center">
-                  {/* Rank Badge - Top Left */}
-                  <div className="absolute top-3 left-3">
-                    <div className={`${getRankBadgeColor(tipster.rank)} text-white rounded-full w-10 h-10 flex items-center justify-center font-bold shadow-lg text-sm`}>
-                      {tipster.rank}<sup className="text-[10px]">{getRankSuffix(tipster.rank)}</sup>
+              <Link href="/explore" key={tipster.rank}>
+                <Card 
+                  className="hover-elevate cursor-pointer relative"
+                  data-testid={`card-champion-${tipster.rank}`}
+                >
+                  <CardContent className="p-6 text-center">
+                    {/* Rank Badge - Top Left */}
+                    <div className="absolute top-3 left-3">
+                      <div className={`${getRankBadgeColor(tipster.rank)} text-white rounded-full w-10 h-10 flex items-center justify-center font-bold shadow-lg text-sm`}>
+                        {tipster.rank}<sup className="text-[10px]">{getRankSuffix(tipster.rank)}</sup>
+                      </div>
                     </div>
-                  </div>
 
-                  {/* Avatar */}
-                  <div className="mt-2 mb-4 flex justify-center">
-                    <Avatar className="h-20 w-20">
-                      <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
-                        {tipster.username.slice(0, 2).toUpperCase()}
-                      </AvatarFallback>
-                    </Avatar>
-                  </div>
-
-                  {/* Name */}
-                  <h3 className="text-xl font-bold mb-1" data-testid={`text-champion-${tipster.rank}`}>
-                    {tipster.username}
-                  </h3>
-                  <p className="text-sm text-muted-foreground mb-4">{tipster.totalSlips} slips</p>
-
-                  {/* Stats Grid */}
-                  <div className="grid grid-cols-3 gap-3 mb-4">
-                    <div>
-                      <p className="text-xs text-muted-foreground mb-1">Slips</p>
-                      <p className="text-lg font-bold">{tipster.totalSlips}</p>
+                    {/* Avatar */}
+                    <div className="mt-2 mb-4 flex justify-center">
+                      <Avatar className="h-20 w-20">
+                        <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
+                          {tipster.username.slice(0, 2).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
                     </div>
-                    <div>
-                      <p className="text-xs text-muted-foreground mb-1">Win</p>
-                      <p className="text-lg font-bold text-green-600">{tipster.winRate}%</p>
-                    </div>
-                    <div>
-                      <p className="text-xs text-muted-foreground mb-1">Avg</p>
-                      <p className="text-lg font-bold text-primary">{tipster.avgOdds}x</p>
-                    </div>
-                  </div>
 
-                  {/* Profile Button */}
-                  <Link href="/explore">
+                    {/* Name */}
+                    <h3 className="text-xl font-bold mb-1" data-testid={`text-champion-${tipster.rank}`}>
+                      {tipster.username}
+                    </h3>
+                    <p className="text-sm text-muted-foreground mb-4">{tipster.totalSlips} slips</p>
+
+                    {/* Stats Grid */}
+                    <div className="grid grid-cols-3 gap-3 mb-4">
+                      <div>
+                        <p className="text-xs text-muted-foreground mb-1">Slips</p>
+                        <p className="text-lg font-bold">{tipster.totalSlips}</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground mb-1">Win</p>
+                        <p className="text-lg font-bold text-green-600">{tipster.winRate}%</p>
+                      </div>
+                      <div>
+                        <p className="text-xs text-muted-foreground mb-1">Avg</p>
+                        <p className="text-lg font-bold text-primary">{tipster.avgOdds}x</p>
+                      </div>
+                    </div>
+
+                    {/* Profile Button */}
                     <Button 
                       variant="outline" 
                       size="sm" 
@@ -200,9 +199,9 @@ export default function Landing() {
                     >
                       View Profile
                     </Button>
-                  </Link>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              </Link>
             ))}
           </div>
           
