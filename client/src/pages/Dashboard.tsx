@@ -109,10 +109,6 @@ export default function Dashboard() {
                           <span className="text-muted-foreground">Paid: </span>
                           <span className="font-semibold">${slip.price}</span>
                         </div>
-                        <div>
-                          <span className="text-muted-foreground">Potential: </span>
-                          <span className="font-semibold text-green-600">${slip.potentialWin}</span>
-                        </div>
                       </div>
                     </div>
                     <Link href={`/slip/${slip.id}`}>
