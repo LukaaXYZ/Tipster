@@ -10,10 +10,9 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Switch } from "@/components/ui/switch";
 import { Separator } from "@/components/ui/separator";
 import { useToast } from "@/hooks/use-toast";
-import { TrendingUp, Trophy, Calendar, Settings, Camera, Lock, Bell, LogOut, Trash2 } from "lucide-react";
+import { TrendingUp, Trophy, Calendar, Settings, Camera, Lock, LogOut, Trash2 } from "lucide-react";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from "recharts";
 
 const performanceData = [
@@ -37,8 +36,6 @@ export default function Profile() {
   const [, params] = useRoute("/profile/:username?");
   const username = params?.username || "ProTipster";
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [emailNotifications, setEmailNotifications] = useState(true);
-  const [pushNotifications, setPushNotifications] = useState(true);
 
   const handleSaveSettings = () => {
     toast({
@@ -276,48 +273,6 @@ export default function Profile() {
                     type="password"
                     placeholder="••••••••"
                     data-testid="input-confirm-password"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <Separator />
-
-            {/* Notification Settings */}
-            <div className="space-y-4">
-              <div className="flex items-center gap-2">
-                <Bell className="h-5 w-5 text-muted-foreground" />
-                <h3 className="text-lg font-semibold">Notifications</h3>
-              </div>
-              
-              <div className="space-y-4 pl-7">
-                <div className="flex items-center justify-between">
-                  <div className="space-y-0.5">
-                    <Label htmlFor="email-notifications">Email Notifications</Label>
-                    <p className="text-sm text-muted-foreground">
-                      Receive updates about your slips and earnings
-                    </p>
-                  </div>
-                  <Switch
-                    id="email-notifications"
-                    checked={emailNotifications}
-                    onCheckedChange={setEmailNotifications}
-                    data-testid="switch-email-notifications"
-                  />
-                </div>
-                
-                <div className="flex items-center justify-between">
-                  <div className="space-y-0.5">
-                    <Label htmlFor="push-notifications">Push Notifications</Label>
-                    <p className="text-sm text-muted-foreground">
-                      Get notified when someone purchases your slips
-                    </p>
-                  </div>
-                  <Switch
-                    id="push-notifications"
-                    checked={pushNotifications}
-                    onCheckedChange={setPushNotifications}
-                    data-testid="switch-push-notifications"
                   />
                 </div>
               </div>
