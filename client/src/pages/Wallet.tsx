@@ -23,7 +23,9 @@ export default function Wallet() {
   const { toast } = useToast();
   const [balance] = useState(245.50);
   const [addAmount, setAddAmount] = useState("");
+  const [withdrawAmount, setWithdrawAmount] = useState("");
   const [isPaymentDialogOpen, setIsPaymentDialogOpen] = useState(false);
+  const [isWithdrawDialogOpen, setIsWithdrawDialogOpen] = useState(false);
   const [showCardForm, setShowCardForm] = useState(false);
 
   const handleAddFunds = () => {
@@ -51,11 +53,17 @@ export default function Wallet() {
   };
 
   const handleWithdraw = () => {
+    setIsWithdrawDialogOpen(true);
+  };
+
+  const handleWithdrawComplete = (method: string) => {
     toast({
       title: "Withdrawal Initiated",
-      description: "Your withdrawal request has been submitted",
+      description: `$${withdrawAmount} withdrawal to ${method} has been submitted`,
     });
-    console.log("Withdraw requested");
+    setIsWithdrawDialogOpen(false);
+    setWithdrawAmount("");
+    console.log("Withdraw requested:", withdrawAmount, method);
   };
 
   return (
@@ -307,6 +315,65 @@ export default function Wallet() {
                   </Button>
                 </div>
               )}
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Withdrawal Dialog */}
+      <Dialog open={isWithdrawDialogOpen} onOpenChange={setIsWithdrawDialogOpen}>
+        <DialogContent className="max-w-md" data-testid="dialog-withdraw">
+          <DialogHeader>
+            <DialogTitle>Withdraw Funds</DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-4 pt-4">
+            <div className="space-y-2">
+              <Label htmlFor="withdraw-amount">Amount to Withdraw</Label>
+              <div className="relative">
+                <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                <Input
+                  id="withdraw-amount"
+                  type="number"
+                  placeholder="Enter amount"
+                  className="pl-9"
+                  value={withdrawAmount}
+                  onChange={(e) => setWithdrawAmount(e.target.value)}
+                  data-testid="input-withdraw-amount"
+                />
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Available balance: ${balance.toFixed(2)}
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <p className="text-sm font-medium text-muted-foreground">Select Withdrawal Method</p>
+              
+              {/* Bank Transfer */}
+              <Button 
+                className="w-full justify-start" 
+                size="lg"
+                variant="default"
+                onClick={() => handleWithdrawComplete("Bank Transfer")}
+                disabled={!withdrawAmount || parseFloat(withdrawAmount) <= 0}
+                data-testid="button-withdraw-bank"
+              >
+                <CreditCard className="h-5 w-5 mr-2" />
+                <span>Bank Transfer</span>
+              </Button>
+              
+              {/* PayPal */}
+              <Button 
+                className="w-full justify-start bg-[#0070ba] hover:bg-[#005ea6] text-white" 
+                size="lg"
+                onClick={() => handleWithdrawComplete("PayPal")}
+                disabled={!withdrawAmount || parseFloat(withdrawAmount) <= 0}
+                data-testid="button-withdraw-paypal"
+              >
+                <SiPaypal className="h-5 w-5 mr-2" />
+                <span>PayPal</span>
+              </Button>
             </div>
           </div>
         </DialogContent>
