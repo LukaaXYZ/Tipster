@@ -11,7 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
-import { Plus, Trash2, Eye } from "lucide-react";
+import { Plus, Trash2, Eye, TennisBall } from "lucide-react";
 import { SiNba, SiPremierleague, SiMlb, SiNhl } from "react-icons/si";
 
 interface BetLeg {
