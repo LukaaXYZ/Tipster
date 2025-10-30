@@ -330,17 +330,26 @@ export default function Wallet() {
           <div className="space-y-4 pt-4">
             <div className="space-y-2">
               <Label htmlFor="withdraw-amount">Amount to Withdraw</Label>
-              <div className="relative">
-                <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                <Input
-                  id="withdraw-amount"
-                  type="number"
-                  placeholder="Enter amount"
-                  className="pl-9"
-                  value={withdrawAmount}
-                  onChange={(e) => setWithdrawAmount(e.target.value)}
-                  data-testid="input-withdraw-amount"
-                />
+              <div className="flex gap-2">
+                <div className="relative flex-1">
+                  <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <Input
+                    id="withdraw-amount"
+                    type="number"
+                    placeholder="Enter amount"
+                    className="pl-9 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    value={withdrawAmount}
+                    onChange={(e) => setWithdrawAmount(e.target.value)}
+                    data-testid="input-withdraw-amount"
+                  />
+                </div>
+                <Button
+                  variant="outline"
+                  onClick={() => setWithdrawAmount(balance.toFixed(2))}
+                  data-testid="button-max-withdraw"
+                >
+                  Max
+                </Button>
               </div>
               <p className="text-xs text-muted-foreground">
                 Available balance: ${balance.toFixed(2)}
