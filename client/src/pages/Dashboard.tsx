@@ -31,6 +31,7 @@ const purchasedSlips = [
         odds: 2.4,
         sport: "basketball" as SportType,
         league: "NBA",
+        startTime: "7:30 PM EST",
       },
       {
         event: "Kansas City Chiefs vs Denver Broncos",
@@ -38,6 +39,7 @@ const purchasedSlips = [
         odds: 2.17,
         sport: "football" as SportType,
         league: "NFL",
+        startTime: "8:20 PM EST",
       },
     ],
     insight: "Lakers have dominated at home this season with a 12-3 record. Warriors are on a 3-game road losing streak. Chiefs have covered the spread in 8 of their last 10 games."
@@ -59,6 +61,7 @@ const purchasedSlips = [
         odds: 2.5,
         sport: "soccer" as SportType,
         league: "EPL",
+        startTime: "12:30 PM EST",
       },
       {
         event: "Manchester City vs Tottenham",
@@ -66,6 +69,7 @@ const purchasedSlips = [
         odds: 1.8,
         sport: "soccer" as SportType,
         league: "EPL",
+        startTime: "3:00 PM EST",
       },
       {
         event: "Newcastle vs Aston Villa",
@@ -73,6 +77,7 @@ const purchasedSlips = [
         odds: 2.1,
         sport: "soccer" as SportType,
         league: "EPL",
+        startTime: "5:30 PM EST",
       },
     ],
     insight: "All three matches feature strong home teams with excellent recent form. Arsenal unbeaten at home, City's attack is firing on all cylinders, and Newcastle dominant in front of their fans."
@@ -94,6 +99,7 @@ const purchasedSlips = [
         odds: 1.9,
         sport: "basketball" as SportType,
         league: "NBA",
+        startTime: "7:30 PM EST",
       },
       {
         event: "Dallas Mavericks vs Miami Heat",
@@ -101,6 +107,7 @@ const purchasedSlips = [
         odds: 1.85,
         sport: "basketball" as SportType,
         league: "NBA",
+        startTime: "8:00 PM EST",
       },
     ],
     insight: "Both games feature high-powered offenses. Suns and Celtics averaging 118+ PPG each. Mavericks with elite scoring, Heat playing up-tempo basketball recently."
@@ -238,6 +245,20 @@ export default function Dashboard() {
                         </DialogHeader>
 
                         <div className="space-y-6 pt-4">
+                          {/* Game Timing */}
+                          {slip.legs && slip.legs.length > 0 && slip.legs[0].startTime && (
+                            <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap pb-2">
+                              <div className="flex items-center gap-1">
+                                <Clock className="h-4 w-4" />
+                                <span>First game: {slip.legs[0].startTime}</span>
+                              </div>
+                              <div className="flex items-center gap-1">
+                                <Clock className="h-4 w-4" />
+                                <span>Last game: {slip.legs[slip.legs.length - 1].startTime}</span>
+                              </div>
+                            </div>
+                          )}
+
                           {/* Bet Legs - Unlocked */}
                           <div className="space-y-3">
                             <div className="flex items-center justify-between">
