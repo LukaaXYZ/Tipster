@@ -206,7 +206,7 @@ export default function Landing() {
           </div>
           
           <div className="text-center mt-8">
-            <Link href="/leaderboard">
+            <Link href="/explore">
               <Button variant="outline" size="lg" data-testid="button-view-full-leaderboard">
                 View Full Leaderboard
                 <ArrowRight className="ml-2 h-4 w-4" />
