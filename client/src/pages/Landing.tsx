@@ -10,10 +10,164 @@ import { TrendingUp, Shield, DollarSign, Trophy, ArrowRight, CheckCircle2, Star,
 import heroImage from "@assets/generated_images/Sports_betting_hero_background_9a1207b7.png";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { BetSlip } from "@/components/BetSlipCard";
+import SportIcon from "@/components/SportIcon";
+
+// Mock bet slips for tipsters
+const mockBetSlips: BetSlip[] = [
+  {
+    id: "bm1",
+    title: "Lakers & Chiefs Parlay Win",
+    sports: ["basketball", "football"],
+    odds: 5.2,
+    price: 10,
+    potentialPayout: 52,
+    creator: { username: "BetMaster", winRate: 72, rating: 4.9 },
+    legsCount: 2,
+  },
+  {
+    id: "bm2",
+    title: "Premier League Treble",
+    sports: ["soccer"],
+    odds: 7.5,
+    price: 15,
+    potentialPayout: 112,
+    creator: { username: "BetMaster", winRate: 72, rating: 4.9 },
+    legsCount: 3,
+  },
+  {
+    id: "bm3",
+    title: "NHL Multi-Game Parlay",
+    sports: ["hockey"],
+    odds: 6.8,
+    price: 12,
+    potentialPayout: 81,
+    creator: { username: "BetMaster", winRate: 72, rating: 4.9 },
+    legsCount: 4,
+  },
+  {
+    id: "pp1",
+    title: "NBA Total Points Over",
+    sports: ["basketball"],
+    odds: 3.1,
+    price: 8,
+    potentialPayout: 25,
+    creator: { username: "ProPredictor", winRate: 68, rating: 4.8 },
+    legsCount: 2,
+  },
+  {
+    id: "pp2",
+    title: "NFL Sunday Special",
+    sports: ["football"],
+    odds: 8.4,
+    price: 18,
+    potentialPayout: 151,
+    creator: { username: "ProPredictor", winRate: 68, rating: 4.8 },
+    legsCount: 4,
+  },
+  {
+    id: "og1",
+    title: "Multi-Sport Weekend",
+    sports: ["football", "basketball", "soccer"],
+    odds: 12.5,
+    price: 20,
+    potentialPayout: 250,
+    creator: { username: "OddsGuru", winRate: 65, rating: 4.7 },
+    legsCount: 5,
+  },
+  {
+    id: "og2",
+    title: "Champions League Picks",
+    sports: ["soccer"],
+    odds: 9.2,
+    price: 16,
+    potentialPayout: 147,
+    creator: { username: "OddsGuru", winRate: 65, rating: 4.7 },
+    legsCount: 3,
+  },
+];
+
+function CompactSlipCard({ slip }: { slip: BetSlip }) {
+  const getSportLabel = (sports: string[]) => {
+    const capitalize = (str: string) => str.charAt(0).toUpperCase() + str.slice(1);
+    if (sports.length === 1) {
+      return capitalize(sports[0]);
+    }
+    const counts: { [key: string]: number } = {};
+    sports.forEach(sport => {
+      counts[sport] = (counts[sport] || 0) + 1;
+    });
+    return Object.entries(counts)
+      .map(([sport, count]) => count > 1 ? `${capitalize(sport)} (${count})` : capitalize(sport))
+      .join(", ");
+  };
+
+  return (
+    <Card 
+      className="hover-elevate border-orange-500/50 h-full flex flex-col"
+      data-testid={`card-slip-${slip.id}`}
+    >
+      <CardContent className="p-4 flex flex-col flex-1 gap-3">
+        {/* Creator Header */}
+        <div className="flex items-center gap-2">
+          <Avatar className="h-10 w-10">
+            <AvatarFallback className="text-sm bg-primary text-primary-foreground">
+              {slip.creator.username.slice(0, 1).toUpperCase()}
+            </AvatarFallback>
+          </Avatar>
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-semibold truncate" data-testid={`text-creator-${slip.id}`}>
+              {slip.creator.username}
+            </p>
+          </div>
+        </div>
+
+        {/* Dashed Box - Leg Info */}
+        <div className="border-2 border-dashed border-muted-foreground/30 rounded-lg p-4 text-center space-y-1 flex-1 flex flex-col justify-center">
+          <h3 className="text-lg font-semibold">
+            {slip.legsCount} Leg{slip.legsCount !== 1 ? 's' : ''}
+          </h3>
+          <p className="text-sm text-muted-foreground line-clamp-2">
+            {getSportLabel(slip.sports)}
+          </p>
+          <p className="text-xs italic text-muted-foreground pt-1">
+            Purchase to reveal selections
+          </p>
+        </div>
+
+        {/* Bottom Section - Odds + Button */}
+        <div className="space-y-3">
+          {/* Combined Odds */}
+          <div>
+            <p className="text-xs text-muted-foreground mb-1">Combined Odds</p>
+            <p className="text-2xl font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
+              {slip.odds}x
+            </p>
+          </div>
+
+          {/* Purchase Button */}
+          <Link href={`/slip/${slip.id}`} onClick={(e) => e.stopPropagation()}>
+            <Button 
+              className="w-full" 
+              data-testid={`button-buy-${slip.id}`}
+            >
+              <ShoppingCart className="mr-2 h-4 w-4" />
+              Buy ${slip.price}
+            </Button>
+          </Link>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
 
 export default function Landing() {
   const [selectedTipster, setSelectedTipster] = useState<typeof topTipsters[0] | null>(null);
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
+
+  const getUserBetSlips = (username: string): BetSlip[] => {
+    return mockBetSlips.filter(slip => slip.creator.username === username);
+  };
   const features = [
     {
       icon: Shield,
@@ -304,12 +458,20 @@ export default function Landing() {
                   {/* Active Bet Slips */}
                   <div>
                     <h3 className="text-lg font-semibold mb-3">Active Bet Slips</h3>
-                    <Card>
-                      <CardContent className="p-8 text-center text-muted-foreground">
-                        <User className="h-12 w-12 mx-auto mb-3 opacity-50" />
-                        <p>No active bet slips available</p>
-                      </CardContent>
-                    </Card>
+                    {getUserBetSlips(selectedTipster.username).length > 0 ? (
+                      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                        {getUserBetSlips(selectedTipster.username).map((slip) => (
+                          <CompactSlipCard key={slip.id} slip={slip} />
+                        ))}
+                      </div>
+                    ) : (
+                      <Card>
+                        <CardContent className="p-8 text-center text-muted-foreground">
+                          <User className="h-12 w-12 mx-auto mb-3 opacity-50" />
+                          <p>No active bet slips available</p>
+                        </CardContent>
+                      </Card>
+                    )}
                   </div>
                 </div>
               </ScrollArea>
