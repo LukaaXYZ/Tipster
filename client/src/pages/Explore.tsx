@@ -833,41 +833,47 @@ export default function Explore() {
               </div>
             </div>
 
-            {/* Uniform Grid - All Users */}
-            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-3">
-              {displayedLeaders.map((tipster) => (
+            {/* Table-style Leaderboard */}
+            <div className="space-y-0 border rounded-lg overflow-hidden">
+              {displayedLeaders.map((tipster, index) => (
                 <Link key={tipster.rank} href={`/profile/${tipster.username}`}>
-                  <Card className="hover-elevate h-full cursor-pointer">
-                    <CardContent className="p-3">
-                      <div className="flex items-center gap-2 mb-2">
-                        <div className={`w-8 h-8 rounded-full bg-gradient-to-br ${getRankColor(tipster.rank)} flex items-center justify-center text-white font-bold text-xs shrink-0`}>
-                          #{tipster.rank}
-                        </div>
-                        <div className="flex-1 min-w-0">
-                          <h4 className="text-sm font-semibold truncate" data-testid={`text-tipster-${tipster.rank}`}>
-                            {tipster.username}
-                          </h4>
-                          <p className="text-xs text-muted-foreground">{tipster.totalSlips} slips</p>
-                        </div>
+                  <div 
+                    className={`flex items-center gap-4 p-4 hover-elevate cursor-pointer ${index !== displayedLeaders.length - 1 ? 'border-b' : ''}`}
+                    data-testid={`row-tipster-${tipster.rank}`}
+                  >
+                    {/* Avatar & Name */}
+                    <div className="flex items-center gap-3 flex-1 min-w-0">
+                      <Avatar className="h-12 w-12">
+                        <AvatarFallback className="text-sm bg-primary text-primary-foreground">
+                          {tipster.username.slice(0, 2).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1 min-w-0">
+                        <h4 className="font-semibold truncate" data-testid={`text-tipster-${tipster.rank}`}>
+                          {tipster.username}
+                        </h4>
+                        <p className="text-sm text-muted-foreground">{tipster.totalSlips} slips</p>
                       </div>
-                      
-                      <div className="grid grid-cols-2 gap-1.5 mb-2">
-                        <div>
-                          <p className="text-xs text-muted-foreground">Win</p>
-                          <p className="text-sm font-bold text-green-600">{tipster.winRate}%</p>
-                        </div>
-                        <div>
-                          <p className="text-xs text-muted-foreground">Odds</p>
-                          <p className="text-sm font-bold text-primary">{tipster.avgOdds}x</p>
-                        </div>
-                      </div>
-                      
-                      <div className="text-xs flex justify-between">
-                        <span className="text-muted-foreground">Profit:</span>
-                        <span className="font-semibold text-green-600">${tipster.profit.toLocaleString()}</span>
-                      </div>
-                    </CardContent>
-                  </Card>
+                    </div>
+
+                    {/* Win Rate */}
+                    <div className="text-right hidden sm:block">
+                      <p className="text-sm text-muted-foreground mb-1">Win Rate</p>
+                      <p className="text-lg font-bold text-green-600">+{tipster.winRate}%</p>
+                    </div>
+
+                    {/* Avg Odds */}
+                    <div className="text-right hidden md:block">
+                      <p className="text-sm text-muted-foreground mb-1">Avg Odds</p>
+                      <p className="text-lg font-bold">{tipster.avgOdds}x</p>
+                    </div>
+
+                    {/* Profit */}
+                    <div className="text-right">
+                      <p className="text-sm text-muted-foreground mb-1">Profit</p>
+                      <p className="text-lg font-bold text-green-600">${tipster.profit.toLocaleString()}</p>
+                    </div>
+                  </div>
                 </Link>
               ))}
             </div>
