@@ -12,7 +12,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
-import { Plus, Trash2, Eye, ChevronUp, ChevronDown } from "lucide-react";
+import { Plus, Trash2, ChevronUp, ChevronDown } from "lucide-react";
 import { GiSoccerBall, GiTennisBall, GiBasketballBall, GiBaseballBat, GiAmericanFootballBall, GiHockey } from "react-icons/gi";
 
 interface BetLeg {
@@ -347,23 +347,6 @@ export default function CreateSlip() {
   const calculateCombinedOdds = () => {
     if (legs.length === 0) return 0;
     return legs.reduce((acc, leg) => acc * leg.odds, 1);
-  };
-
-  const handleSubmit = () => {
-    if (!title || legs.length === 0 || !price) {
-      toast({
-        title: "Incomplete Slip",
-        description: "Please add a title, at least one leg, and set a price",
-        variant: "destructive",
-      });
-      return;
-    }
-    
-    toast({
-      title: "Slip Created!",
-      description: `Your slip "${title}" has been published to the marketplace.`,
-    });
-    console.log("Created slip:", { title, price, legs, insight });
   };
 
   return (
@@ -708,16 +691,6 @@ export default function CreateSlip() {
                   </CardContent>
                 </Card>
               )}
-
-              <div className="flex gap-4">
-                <Button variant="outline" className="flex-1" data-testid="button-preview">
-                  <Eye className="mr-2 h-4 w-4" />
-                  Preview
-                </Button>
-                <Button onClick={handleSubmit} className="flex-1" data-testid="button-publish">
-                  Publish Slip
-                </Button>
-              </div>
             </div>
           </div>
         </div>
