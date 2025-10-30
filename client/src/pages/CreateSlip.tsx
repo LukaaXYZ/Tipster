@@ -387,7 +387,7 @@ export default function CreateSlip() {
                               className="pb-3"
                               data-testid={`game-${game.id}`}
                             >
-                              <div className="flex items-center justify-between gap-6">
+                              <div className="flex items-start justify-between gap-6">
                                 {/* Left side - Time and Teams */}
                                 <div className="flex-1 space-y-2">
                                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
@@ -417,55 +417,57 @@ export default function CreateSlip() {
                                   </div>
                                 </div>
 
-                                {/* Center - 1x2 label */}
-                                <div className="text-xs text-muted-foreground">
-                                  1x2
-                                </div>
-
-                                {/* Right side - Odds buttons */}
-                                <div className="flex items-center gap-2">
-                                  {/* Home Win */}
-                                  <Button
-                                    variant="outline"
-                                    size="sm"
-                                    className="min-w-[90px] flex flex-col items-center gap-1 h-auto py-2"
-                                    onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
-                                    data-testid={`button-odds-home-${game.id}`}
-                                  >
-                                    <span className="text-xs text-muted-foreground">{game.homeTeam.name}</span>
-                                    <span className="text-sm font-semibold text-primary">{game.homeOdds.toFixed(2)}</span>
-                                  </Button>
-
-                                  {/* Draw (if applicable) */}
-                                  {game.drawOdds && (
+                                {/* Right side - 1x2 label and Odds buttons */}
+                                <div className="space-y-2">
+                                  {/* 1x2 label centered above odds */}
+                                  <div className="text-xs text-muted-foreground text-center">
+                                    1x2
+                                  </div>
+                                  
+                                  <div className="flex items-center gap-2">
+                                    {/* Home Win */}
                                     <Button
                                       variant="outline"
                                       size="sm"
                                       className="min-w-[90px] flex flex-col items-center gap-1 h-auto py-2"
-                                      onClick={() => handleOddsClick(game, 'draw', game.drawOdds!)}
-                                      data-testid={`button-odds-draw-${game.id}`}
+                                      onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
+                                      data-testid={`button-odds-home-${game.id}`}
                                     >
-                                      <span className="text-xs text-muted-foreground">Draw</span>
-                                      <span className="text-sm font-semibold text-primary">{game.drawOdds.toFixed(2)}</span>
+                                      <span className="text-xs text-muted-foreground">{game.homeTeam.name}</span>
+                                      <span className="text-sm font-semibold text-primary">{game.homeOdds.toFixed(2)}</span>
                                     </Button>
-                                  )}
 
-                                  {/* Away Win */}
-                                  <Button
-                                    variant="outline"
-                                    size="sm"
-                                    className="min-w-[90px] flex flex-col items-center gap-1 h-auto py-2"
-                                    onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
-                                    data-testid={`button-odds-away-${game.id}`}
-                                  >
-                                    <span className="text-xs text-muted-foreground">{game.awayTeam.name}</span>
-                                    <span className="text-sm font-semibold text-primary">{game.awayOdds.toFixed(2)}</span>
-                                  </Button>
+                                    {/* Draw (if applicable) */}
+                                    {game.drawOdds && (
+                                      <Button
+                                        variant="outline"
+                                        size="sm"
+                                        className="min-w-[90px] flex flex-col items-center gap-1 h-auto py-2"
+                                        onClick={() => handleOddsClick(game, 'draw', game.drawOdds!)}
+                                        data-testid={`button-odds-draw-${game.id}`}
+                                      >
+                                        <span className="text-xs text-muted-foreground">Draw</span>
+                                        <span className="text-sm font-semibold text-primary">{game.drawOdds.toFixed(2)}</span>
+                                      </Button>
+                                    )}
 
-                                  {/* Additional Bets Indicator */}
-                                  <Badge variant="secondary">
-                                    +{game.additionalBets}
-                                  </Badge>
+                                    {/* Away Win */}
+                                    <Button
+                                      variant="outline"
+                                      size="sm"
+                                      className="min-w-[90px] flex flex-col items-center gap-1 h-auto py-2"
+                                      onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
+                                      data-testid={`button-odds-away-${game.id}`}
+                                    >
+                                      <span className="text-xs text-muted-foreground">{game.awayTeam.name}</span>
+                                      <span className="text-sm font-semibold text-primary">{game.awayOdds.toFixed(2)}</span>
+                                    </Button>
+
+                                    {/* Additional Bets Indicator */}
+                                    <Badge variant="secondary">
+                                      +{game.additionalBets}
+                                    </Badge>
+                                  </div>
                                 </div>
                               </div>
                             </div>
