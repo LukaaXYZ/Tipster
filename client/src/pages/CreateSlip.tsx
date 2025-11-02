@@ -653,9 +653,9 @@ export default function CreateSlip() {
                               <h3 className="text-lg font-semibold">{selectedGame.homeTeam.name}</h3>
                             </div>
                           </div>
-                          <div className="flex flex-col items-center gap-1">
-                            <span className="text-2xl font-bold text-muted-foreground">vs</span>
+                          <div className="flex flex-col items-center gap-2">
                             <p className="text-sm text-muted-foreground">{selectedGame.time}</p>
+                            <span className="text-2xl font-bold text-muted-foreground">vs</span>
                           </div>
                           <div className="flex items-center gap-4">
                             <div className="text-right">
