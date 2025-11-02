@@ -305,7 +305,7 @@ export default function CreateSlip() {
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   
   // Mock user authentication check - replace with actual auth later
-  const [isUserRegistered, setIsUserRegistered] = useState(false);
+  const [isUserRegistered, setIsUserRegistered] = useState(true);
   const [selectedChampionship, setSelectedChampionship] = useState<Championship>(mockChampionships[0]);
   const [visibleGamesCount, setVisibleGamesCount] = useState<Record<string, number>>({});
   const [selectedGame, setSelectedGame] = useState<Game | null>(null);
