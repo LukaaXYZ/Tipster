@@ -455,10 +455,10 @@ export default function CreateSlip() {
   };
 
   return (
-    <div className="flex flex-col min-h-screen">
+    <div className="flex flex-col h-screen overflow-hidden">
       <Header />
       
-      <main className="flex-1 flex">
+      <main className="flex-1 flex overflow-hidden">
         {/* Left Sidebar */}
         <aside className="w-72 border-r bg-card p-4 space-y-4 overflow-y-auto">
           <div>
