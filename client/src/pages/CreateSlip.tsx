@@ -348,6 +348,10 @@ export default function CreateSlip() {
     setLegs(legs.filter(leg => leg.id !== id));
   };
 
+  const clearAllLegs = () => {
+    setLegs([]);
+  };
+
   const calculateCombinedOdds = () => {
     if (legs.length === 0) return 0;
     return legs.reduce((acc, leg) => acc * leg.odds, 1);
@@ -954,10 +958,21 @@ export default function CreateSlip() {
               <div className="p-4 space-y-4">
                 {/* Header */}
                 <div className="flex items-center justify-between">
-                  <h2 className="text-lg font-semibold">Bet Slip</h2>
-                  <Badge variant="secondary" className="text-xs">
-                    {legs.length}
-                  </Badge>
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-lg font-semibold">Bet Slip</h2>
+                    <Badge variant="secondary" className="text-xs">
+                      {legs.length}
+                    </Badge>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    onClick={clearAllLegs}
+                    data-testid="button-close-bet-slip"
+                    className="h-8 w-8"
+                  >
+                    <Trash2 className="h-4 w-4" />
+                  </Button>
                 </div>
 
                 {/* Bet Type Tabs */}
