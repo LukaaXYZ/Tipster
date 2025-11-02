@@ -994,31 +994,56 @@ export default function CreateSlip() {
               {/* Scrollable Bet Legs */}
               <div className="flex-1 overflow-y-auto p-4">
                 <div className="space-y-3">
-                  {legs.map((leg) => (
-                    <Card key={leg.id}>
+                  {Object.entries(
+                    legs.reduce((acc, leg) => {
+                      if (!acc[leg.event]) {
+                        acc[leg.event] = [];
+                      }
+                      acc[leg.event].push(leg);
+                      return acc;
+                    }, {} as Record<string, BetLeg[]>)
+                  ).map(([event, eventLegs]) => (
+                    <Card key={event}>
                       <CardContent className="p-4">
                         {/* Match Info */}
                         <div className="flex items-start justify-between mb-3">
                           <div className="flex-1">
-                            <div className="flex items-center gap-2 mb-1">
-                              <span className="text-sm font-medium text-muted-foreground">{leg.event}</span>
-                            </div>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="absolute top-2 right-2 h-6 w-6"
-                              onClick={() => removeLeg(leg.id)}
-                              data-testid={`button-remove-leg-${leg.id}`}
-                            >
-                              <Trash2 className="h-3 w-3" />
-                            </Button>
+                            <span className="text-sm font-medium text-muted-foreground">{event}</span>
                           </div>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-6 w-6 -mt-1"
+                            onClick={() => {
+                              eventLegs.forEach(leg => removeLeg(leg.id));
+                            }}
+                            data-testid={`button-remove-match-${event}`}
+                          >
+                            <X className="h-3 w-3" />
+                          </Button>
                         </div>
 
-                        {/* Selection */}
-                        <div className="flex items-center justify-between p-2 bg-accent rounded-md">
-                          <span className="text-sm font-medium">{leg.selection}</span>
-                          <span className="text-sm font-semibold text-primary">{leg.odds.toFixed(2)}</span>
+                        {/* Selections */}
+                        <div className="space-y-3">
+                          {eventLegs.map((leg, index) => (
+                            <div key={leg.id}>
+                              {index > 0 && (
+                                <div className="border-t border-dotted border-muted my-3"></div>
+                              )}
+                              <div className="space-y-1">
+                                <div className="text-xs text-muted-foreground">
+                                  {leg.selection.includes('to win') ? '1x2' : 
+                                   leg.selection.includes('Draw No Bet') ? 'Draw No Bet' :
+                                   leg.selection.includes('Double Chance') ? 'Double Chance' : 
+                                   'Bet Type'}
+                                </div>
+                                <div className="flex items-center justify-between">
+                                  <span className="text-sm font-semibold">{leg.selection}</span>
+                                  <span className="text-sm font-semibold text-primary">{leg.odds.toFixed(2)}</span>
+                                </div>
+                              </div>
+                            </div>
+                          ))}
                         </div>
                       </CardContent>
                     </Card>
