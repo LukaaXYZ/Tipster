@@ -382,18 +382,17 @@ export default function CreateSlip() {
     // Save the bet slip to localStorage
     const newBetSlip = {
       id: `slip-${Date.now()}`,
-      title: legs.length === 1 ? legs[0].description : `${legs.length}-Leg Parlay`,
+      title: legs.length === 1 ? legs[0].selection : `${legs.length}-Leg Parlay`,
       status: "active",
       price: 10, // Default price
       sold: 0,
       odds: calculateCombinedOdds().toFixed(2),
       legsCount: legs.length,
       legs: legs.map(leg => ({
-        event: leg.matchup,
-        selection: leg.description,
+        event: leg.event,
+        selection: leg.selection,
         odds: leg.odds,
         sport: leg.sport,
-        league: leg.league,
       })),
       createdAt: new Date().toISOString(),
     };
