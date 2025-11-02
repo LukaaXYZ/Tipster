@@ -651,14 +651,15 @@ export default function CreateSlip() {
                             </Avatar>
                             <div>
                               <h3 className="text-lg font-semibold">{selectedGame.homeTeam.name}</h3>
-                              <p className="text-sm text-muted-foreground">{selectedGame.time}</p>
                             </div>
                           </div>
-                          <span className="text-2xl font-bold text-muted-foreground">vs</span>
+                          <div className="flex flex-col items-center gap-1">
+                            <span className="text-2xl font-bold text-muted-foreground">vs</span>
+                            <p className="text-sm text-muted-foreground">{selectedGame.time}</p>
+                          </div>
                           <div className="flex items-center gap-4">
                             <div className="text-right">
                               <h3 className="text-lg font-semibold">{selectedGame.awayTeam.name}</h3>
-                              <p className="text-sm text-muted-foreground">{selectedGame.time}</p>
                             </div>
                             <Avatar className="h-12 w-12">
                               <AvatarImage src={selectedGame.awayTeam.logo} alt={selectedGame.awayTeam.name} />
