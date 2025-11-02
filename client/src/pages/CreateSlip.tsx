@@ -605,15 +605,16 @@ export default function CreateSlip() {
         </aside>
 
         {/* Main Content */}
-        <div className="flex-1 overflow-y-auto">
-          <div className="container mx-auto px-4 py-8">
-            <div className="max-w-4xl mx-auto space-y-6">
-              <div>
-                <h1 className="text-3xl font-bold mb-2">Create Bet Slip</h1>
-                <p className="text-muted-foreground">
-                  Share your betting predictions and earn from successful tips
-                </p>
-              </div>
+        <div className="flex-1 overflow-y-auto flex">
+          <div className={`flex-1 overflow-y-auto transition-all duration-300 ${legs.length > 0 ? 'pr-4' : ''}`}>
+            <div className="container mx-auto px-4 py-8">
+              <div className="max-w-4xl mx-auto space-y-6">
+                <div>
+                  <h1 className="text-3xl font-bold mb-2">Create Bet Slip</h1>
+                  <p className="text-muted-foreground">
+                    Share your betting predictions and earn from successful tips
+                  </p>
+                </div>
 
               {/* Championship & Games Selection */}
               <Card>
@@ -943,44 +944,111 @@ export default function CreateSlip() {
                   )}
                 </CardContent>
               </Card>
-
-              {/* Current Bet Slip */}
-              {legs.length > 0 && (
-                <Card>
-                  <CardHeader>
-                    <div className="flex items-center justify-between">
-                      <h2 className="text-xl font-semibold">Your Bet Slip ({legs.length})</h2>
-                      <Badge variant="secondary" className="text-sm">
-                        Combined Odds: {calculateCombinedOdds().toFixed(2)}x
-                      </Badge>
-                    </div>
-                  </CardHeader>
-                  <CardContent className="space-y-3">
-                    {legs.map((leg) => (
-                      <div key={leg.id} className="border rounded-md p-4 flex items-start justify-between gap-3">
-                        <div className="flex-1 space-y-1">
-                          <div className="flex items-center gap-2">
-                            <SportIcon sport={leg.sport} size="sm" />
-                            <span className="text-sm font-medium">{leg.event}</span>
-                          </div>
-                          <p className="text-sm text-muted-foreground">{leg.selection}</p>
-                          <p className="text-sm font-semibold text-primary">{leg.odds}x</p>
-                        </div>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => removeLeg(leg.id)}
-                          data-testid={`button-remove-leg-${leg.id}`}
-                        >
-                          <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
-                      </div>
-                    ))}
-                  </CardContent>
-                </Card>
-              )}
             </div>
           </div>
+        </div>
+
+        {/* Right Sidebar - Bet Slip */}
+          {legs.length > 0 && (
+            <aside className="w-96 border-l bg-card overflow-y-auto">
+              <div className="p-4 space-y-4">
+                {/* Header */}
+                <div className="flex items-center justify-between">
+                  <h2 className="text-lg font-semibold">Bet Slip</h2>
+                  <Badge variant="secondary" className="text-xs">
+                    {legs.length}
+                  </Badge>
+                </div>
+
+                {/* Bet Type Tabs */}
+                <div className="flex gap-2">
+                  <Button variant="default" size="sm" className="flex-1" data-testid="button-single-bet">
+                    Single Bet
+                  </Button>
+                  <Button variant="outline" size="sm" className="flex-1" data-testid="button-multi-bet">
+                    Multi
+                  </Button>
+                </div>
+
+                {/* Bet Legs */}
+                <div className="space-y-3">
+                  {legs.map((leg) => (
+                    <Card key={leg.id}>
+                      <CardContent className="p-4">
+                        {/* Match Info */}
+                        <div className="flex items-start justify-between mb-3">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 mb-1">
+                              <SportIcon sport={leg.sport} size="sm" />
+                              <span className="text-sm font-medium text-muted-foreground">{leg.event}</span>
+                            </div>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="absolute top-2 right-2 h-6 w-6"
+                              onClick={() => removeLeg(leg.id)}
+                              data-testid={`button-remove-leg-${leg.id}`}
+                            >
+                              <Trash2 className="h-3 w-3" />
+                            </Button>
+                          </div>
+                        </div>
+
+                        {/* Selection */}
+                        <div className="flex items-center justify-between mb-3 p-2 bg-accent rounded-md">
+                          <span className="text-sm font-medium">{leg.selection}</span>
+                          <span className="text-sm font-semibold text-primary">{leg.odds.toFixed(2)}</span>
+                        </div>
+
+                        {/* Stake Input */}
+                        <div className="space-y-2">
+                          <Label htmlFor={`stake-${leg.id}`} className="text-xs text-muted-foreground">Enter Stake</Label>
+                          <Input
+                            id={`stake-${leg.id}`}
+                            type="number"
+                            placeholder="0.00"
+                            className="h-9"
+                            data-testid={`input-stake-${leg.id}`}
+                          />
+                        </div>
+
+                        {/* Estimated Payout */}
+                        <div className="flex items-center justify-between mt-3 text-sm">
+                          <span className="text-muted-foreground">Est. Payout</span>
+                          <span className="font-semibold">$0.00</span>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  ))}
+                </div>
+
+                {/* Summary */}
+                <Card>
+                  <CardContent className="p-4 space-y-2">
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Total Stake</span>
+                      <span className="font-semibold">$0.00</span>
+                    </div>
+                    <div className="flex items-center justify-between text-sm">
+                      <span className="text-muted-foreground">Est. Payout</span>
+                      <span className="font-semibold">$0.00</span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium">Combined Odds</span>
+                      <Badge variant="secondary" className="text-sm">
+                        {calculateCombinedOdds().toFixed(2)}x
+                      </Badge>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Action Button */}
+                <Button className="w-full" size="lg" data-testid="button-place-bet">
+                  Place Bet
+                </Button>
+              </div>
+            </aside>
+          )}
         </div>
       </main>
       
