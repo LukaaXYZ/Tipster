@@ -995,7 +995,6 @@ export default function CreateSlip() {
                         <div className="flex items-start justify-between mb-3">
                           <div className="flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <SportIcon sport={leg.sport} size="sm" />
                               <span className="text-sm font-medium text-muted-foreground">{leg.event}</span>
                             </div>
                             <Button
