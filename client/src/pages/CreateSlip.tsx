@@ -989,23 +989,6 @@ export default function CreateSlip() {
                     Multi
                   </Button>
                 </div>
-
-                {/* Summary */}
-                <Card>
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium">Combined Odds</span>
-                      <Badge variant="secondary" className="text-sm">
-                        {calculateCombinedOdds().toFixed(2)}x
-                      </Badge>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Action Button */}
-                <Button className="w-full" size="lg" data-testid="button-place-bet">
-                  Place Bet
-                </Button>
               </div>
 
               {/* Scrollable Bet Legs */}
@@ -1059,6 +1042,26 @@ export default function CreateSlip() {
                     </Card>
                   ))}
                 </div>
+              </div>
+
+              {/* Fixed Footer */}
+              <div className="border-t bg-card p-4 space-y-4">
+                {/* Summary */}
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium">Combined Odds</span>
+                      <Badge variant="secondary" className="text-sm">
+                        {calculateCombinedOdds().toFixed(2)}x
+                      </Badge>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Action Button */}
+                <Button className="w-full" size="lg" data-testid="button-place-bet">
+                  Place Bet
+                </Button>
               </div>
             </aside>
           )}
