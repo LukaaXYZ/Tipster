@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { useLocation } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import StatCard from "@/components/StatCard";
@@ -152,14 +151,13 @@ const leaderboardData = [
 
 export default function Profile() {
   const { toast } = useToast();
-  const [location] = useLocation();
   const [selectedTipster, setSelectedTipster] = useState<typeof leaderboardData[0] | null>(null);
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const username = "ProTipster";
   
-  // Get tab from URL parameter
-  const urlParams = new URLSearchParams(location.split('?')[1]);
+  // Get tab from URL parameter using window.location.search
+  const urlParams = new URLSearchParams(window.location.search);
   const tabFromUrl = urlParams.get('tab');
   const [activeTab, setActiveTab] = useState(tabFromUrl || 'purchased');
   
@@ -167,14 +165,14 @@ export default function Profile() {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, []);
-  
-  // Update active tab when URL changes
-  useEffect(() => {
-    if (tabFromUrl) {
-      setActiveTab(tabFromUrl);
+    
+    // Update active tab when URL changes
+    const params = new URLSearchParams(window.location.search);
+    const tab = params.get('tab');
+    if (tab) {
+      setActiveTab(tab);
     }
-  }, [tabFromUrl]);
+  }, []);
 
   const handleSaveSettings = () => {
     toast({
