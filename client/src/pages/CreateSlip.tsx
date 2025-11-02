@@ -1016,27 +1016,9 @@ export default function CreateSlip() {
                         </div>
 
                         {/* Selection */}
-                        <div className="flex items-center justify-between mb-3 p-2 bg-accent rounded-md">
+                        <div className="flex items-center justify-between p-2 bg-accent rounded-md">
                           <span className="text-sm font-medium">{leg.selection}</span>
                           <span className="text-sm font-semibold text-primary">{leg.odds.toFixed(2)}</span>
-                        </div>
-
-                        {/* Stake Input */}
-                        <div className="space-y-2">
-                          <Label htmlFor={`stake-${leg.id}`} className="text-xs text-muted-foreground">Enter Stake</Label>
-                          <Input
-                            id={`stake-${leg.id}`}
-                            type="number"
-                            placeholder="0.00"
-                            className="h-9"
-                            data-testid={`input-stake-${leg.id}`}
-                          />
-                        </div>
-
-                        {/* Estimated Payout */}
-                        <div className="flex items-center justify-between mt-3 text-sm">
-                          <span className="text-muted-foreground">Est. Payout</span>
-                          <span className="font-semibold">$0.00</span>
                         </div>
                       </CardContent>
                     </Card>
