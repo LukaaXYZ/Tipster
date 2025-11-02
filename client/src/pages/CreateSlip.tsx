@@ -1039,15 +1039,7 @@ export default function CreateSlip() {
 
                 {/* Summary */}
                 <Card>
-                  <CardContent className="p-4 space-y-2">
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">Total Stake</span>
-                      <span className="font-semibold">$0.00</span>
-                    </div>
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-muted-foreground">Est. Payout</span>
-                      <span className="font-semibold">$0.00</span>
-                    </div>
+                  <CardContent className="p-4">
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium">Combined Odds</span>
                       <Badge variant="secondary" className="text-sm">
