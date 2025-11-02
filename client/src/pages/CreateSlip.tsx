@@ -301,6 +301,8 @@ export default function CreateSlip() {
   const [legs, setLegs] = useState<BetLeg[]>([]);
   const [selectedChampionship, setSelectedChampionship] = useState<Championship>(mockChampionships[0]);
   const [visibleGamesCount, setVisibleGamesCount] = useState<Record<string, number>>({});
+  const [expandedGameId, setExpandedGameId] = useState<string | null>(null);
+  const [selectedBetTab, setSelectedBetTab] = useState("main");
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -315,6 +317,11 @@ export default function CreateSlip() {
       ...visibleGamesCount,
       [championshipId]: totalGames,
     });
+  };
+
+  const toggleGameDetails = (gameId: string) => {
+    setExpandedGameId(expandedGameId === gameId ? null : gameId);
+    setSelectedBetTab("main");
   };
 
   const handleOddsClick = (game: Game, selection: 'home' | 'draw' | 'away', odds: number) => {
@@ -553,7 +560,11 @@ export default function CreateSlip() {
                                   </div>
                                   
                                   {/* Home Team */}
-                                  <div className="flex items-center gap-2">
+                                  <div 
+                                    className="flex items-center gap-2 cursor-pointer hover-elevate rounded-md p-1 -ml-1"
+                                    onClick={() => toggleGameDetails(game.id)}
+                                    data-testid={`button-home-team-${game.id}`}
+                                  >
                                     <Avatar className="h-6 w-6">
                                       <AvatarImage src={game.homeTeam.logo} alt={game.homeTeam.name} />
                                       <AvatarFallback className="text-xs">
@@ -564,7 +575,11 @@ export default function CreateSlip() {
                                   </div>
                                   
                                   {/* Away Team */}
-                                  <div className="flex items-center gap-2">
+                                  <div 
+                                    className="flex items-center gap-2 cursor-pointer hover-elevate rounded-md p-1 -ml-1"
+                                    onClick={() => toggleGameDetails(game.id)}
+                                    data-testid={`button-away-team-${game.id}`}
+                                  >
                                     <Avatar className="h-6 w-6">
                                       <AvatarImage src={game.awayTeam.logo} alt={game.awayTeam.name} />
                                       <AvatarFallback className="text-xs">
@@ -625,11 +640,170 @@ export default function CreateSlip() {
                                   </div>
 
                                   {/* Additional Bets Indicator */}
-                                  <Badge variant="secondary" className="mb-2">
+                                  <Badge 
+                                    variant="secondary" 
+                                    className="mb-2 cursor-pointer"
+                                    onClick={() => toggleGameDetails(game.id)}
+                                    data-testid={`button-additional-bets-${game.id}`}
+                                  >
                                     +{game.additionalBets}
                                   </Badge>
                                 </div>
                               </div>
+
+                              {/* Expanded Detailed Betting Section */}
+                              {expandedGameId === game.id && (
+                                <div className="mt-4 space-y-4" data-testid={`detailed-bets-${game.id}`}>
+                                  {/* Tabs */}
+                                  <div className="flex gap-2 overflow-x-auto pb-2">
+                                    {['Main', 'Same Game Multi', 'Goals', 'Asian Lines', 'Half', 'Corners', 'Cards', 'Play'].map((tab) => (
+                                      <Button
+                                        key={tab}
+                                        variant={selectedBetTab === tab.toLowerCase().replace(/\s+/g, '-') ? "default" : "outline"}
+                                        size="sm"
+                                        onClick={() => setSelectedBetTab(tab.toLowerCase().replace(/\s+/g, '-'))}
+                                        className="whitespace-nowrap"
+                                        data-testid={`tab-${tab.toLowerCase().replace(/\s+/g, '-')}`}
+                                      >
+                                        {tab}
+                                      </Button>
+                                    ))}
+                                  </div>
+
+                                  {/* Search Bar */}
+                                  <div className="relative">
+                                    <Input
+                                      placeholder="Search"
+                                      className="pl-10"
+                                      data-testid="input-bet-search"
+                                    />
+                                    <div className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                        <circle cx="11" cy="11" r="8"></circle>
+                                        <path d="m21 21-4.3-4.3"></path>
+                                      </svg>
+                                    </div>
+                                  </div>
+
+                                  {/* Main Tab Content */}
+                                  {selectedBetTab === 'main' && (
+                                    <Accordion type="multiple" className="w-full" defaultValue={['1x2', 'draw-no-bet', 'double-chance']}>
+                                      {/* 1x2 Section */}
+                                      <AccordionItem value="1x2">
+                                        <AccordionTrigger className="text-base font-medium" data-testid="accordion-1x2">
+                                          1x2
+                                        </AccordionTrigger>
+                                        <AccordionContent>
+                                          <div className="grid grid-cols-3 gap-2">
+                                            <Button
+                                              variant="outline"
+                                              className="flex flex-col items-center gap-1 h-auto py-3"
+                                              onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
+                                              data-testid="detailed-bet-home"
+                                            >
+                                              <span className="text-xs text-muted-foreground">{game.homeTeam.name}</span>
+                                              <span className="text-sm font-semibold text-primary">{game.homeOdds.toFixed(2)}</span>
+                                            </Button>
+                                            {game.drawOdds && (
+                                              <Button
+                                                variant="outline"
+                                                className="flex flex-col items-center gap-1 h-auto py-3"
+                                                onClick={() => handleOddsClick(game, 'draw', game.drawOdds!)}
+                                                data-testid="detailed-bet-draw"
+                                              >
+                                                <span className="text-xs text-muted-foreground">Draw</span>
+                                                <span className="text-sm font-semibold text-primary">{game.drawOdds.toFixed(2)}</span>
+                                              </Button>
+                                            )}
+                                            <Button
+                                              variant="outline"
+                                              className="flex flex-col items-center gap-1 h-auto py-3"
+                                              onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
+                                              data-testid="detailed-bet-away"
+                                            >
+                                              <span className="text-xs text-muted-foreground">{game.awayTeam.name}</span>
+                                              <span className="text-sm font-semibold text-primary">{game.awayOdds.toFixed(2)}</span>
+                                            </Button>
+                                          </div>
+                                        </AccordionContent>
+                                      </AccordionItem>
+
+                                      {/* Draw No Bet Section */}
+                                      {game.drawOdds && (
+                                        <AccordionItem value="draw-no-bet">
+                                          <AccordionTrigger className="text-base font-medium" data-testid="accordion-draw-no-bet">
+                                            Draw No Bet
+                                          </AccordionTrigger>
+                                          <AccordionContent>
+                                            <div className="grid grid-cols-2 gap-2">
+                                              <Button
+                                                variant="outline"
+                                                className="flex flex-col items-center gap-1 h-auto py-3"
+                                                data-testid="detailed-bet-dnb-home"
+                                              >
+                                                <span className="text-xs text-muted-foreground">{game.homeTeam.name}</span>
+                                                <span className="text-sm font-semibold text-primary">{(game.homeOdds * 0.85).toFixed(2)}</span>
+                                              </Button>
+                                              <Button
+                                                variant="outline"
+                                                className="flex flex-col items-center gap-1 h-auto py-3"
+                                                data-testid="detailed-bet-dnb-away"
+                                              >
+                                                <span className="text-xs text-muted-foreground">{game.awayTeam.name}</span>
+                                                <span className="text-sm font-semibold text-primary">{(game.awayOdds * 0.85).toFixed(2)}</span>
+                                              </Button>
+                                            </div>
+                                          </AccordionContent>
+                                        </AccordionItem>
+                                      )}
+
+                                      {/* Double Chance Section */}
+                                      {game.drawOdds && (
+                                        <AccordionItem value="double-chance">
+                                          <AccordionTrigger className="text-base font-medium" data-testid="accordion-double-chance">
+                                            Double Chance
+                                          </AccordionTrigger>
+                                          <AccordionContent>
+                                            <div className="grid grid-cols-3 gap-2">
+                                              <Button
+                                                variant="outline"
+                                                className="flex flex-col items-center gap-1 h-auto py-3"
+                                                data-testid="detailed-bet-dc-home-draw"
+                                              >
+                                                <span className="text-xs text-muted-foreground">{game.homeTeam.name} or Draw</span>
+                                                <span className="text-sm font-semibold text-primary">{(game.homeOdds * 0.65).toFixed(2)}</span>
+                                              </Button>
+                                              <Button
+                                                variant="outline"
+                                                className="flex flex-col items-center gap-1 h-auto py-3"
+                                                data-testid="detailed-bet-dc-draw-away"
+                                              >
+                                                <span className="text-xs text-muted-foreground">Draw or {game.awayTeam.name}</span>
+                                                <span className="text-sm font-semibold text-primary">{(game.drawOdds * 0.60).toFixed(2)}</span>
+                                              </Button>
+                                              <Button
+                                                variant="outline"
+                                                className="flex flex-col items-center gap-1 h-auto py-3"
+                                                data-testid="detailed-bet-dc-home-away"
+                                              >
+                                                <span className="text-xs text-muted-foreground">{game.homeTeam.name} or {game.awayTeam.name}</span>
+                                                <span className="text-sm font-semibold text-primary">{(game.homeOdds * 0.70).toFixed(2)}</span>
+                                              </Button>
+                                            </div>
+                                          </AccordionContent>
+                                        </AccordionItem>
+                                      )}
+                                    </Accordion>
+                                  )}
+
+                                  {/* Placeholder for other tabs */}
+                                  {selectedBetTab !== 'main' && (
+                                    <div className="text-center py-8 text-muted-foreground">
+                                      More betting options coming soon
+                                    </div>
+                                  )}
+                                </div>
+                              )}
                             </div>
                           ))}
                         </div>
