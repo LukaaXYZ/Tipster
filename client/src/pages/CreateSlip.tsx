@@ -610,7 +610,7 @@ export default function CreateSlip() {
         </aside>
 
         {/* Main Content */}
-        <div className="flex-1 overflow-y-auto flex">
+        <div className="flex-1 flex overflow-hidden">
           <div className={`flex-1 overflow-y-auto transition-all duration-300 ${legs.length > 0 ? 'pr-4' : ''}`}>
             <div className="container mx-auto px-4 py-8">
               <div className="max-w-4xl mx-auto space-y-6">
@@ -955,7 +955,7 @@ export default function CreateSlip() {
 
         {/* Right Sidebar - Bet Slip */}
           {legs.length > 0 && (
-            <aside className="w-96 border-l bg-card flex flex-col">
+            <aside className="w-96 border-l bg-card flex flex-col h-full">
               {/* Scrollable Content */}
               <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 {/* Header */}
