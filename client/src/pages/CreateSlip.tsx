@@ -955,8 +955,9 @@ export default function CreateSlip() {
 
         {/* Right Sidebar - Bet Slip */}
           {legs.length > 0 && (
-            <aside className="w-96 border-l bg-card overflow-y-auto">
-              <div className="p-4 space-y-4">
+            <aside className="w-96 border-l bg-card flex flex-col">
+              {/* Scrollable Content */}
+              <div className="flex-1 overflow-y-auto p-4 space-y-4">
                 {/* Header */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -1036,7 +1037,10 @@ export default function CreateSlip() {
                     </Card>
                   ))}
                 </div>
+              </div>
 
+              {/* Fixed Footer */}
+              <div className="border-t bg-card p-4 space-y-4">
                 {/* Summary */}
                 <Card>
                   <CardContent className="p-4">
