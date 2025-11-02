@@ -118,6 +118,34 @@ const purchasedSlips = [
   },
 ];
 
+//todo: Mock data - toggle this to show empty state vs active seller state
+const createdSlips = [
+  {
+    id: "c1",
+    title: "NBA Weekend Special",
+    status: "active",
+    price: 15,
+    sold: 47,
+    legs: 3,
+  },
+  {
+    id: "c2",
+    title: "Premier League Lock",
+    status: "active",
+    price: 20,
+    sold: 32,
+    legs: 2,
+  },
+  {
+    id: "c3",
+    title: "NFL Sunday Parlay",
+    status: "settled",
+    price: 12,
+    sold: 68,
+    legs: 4,
+  },
+];
+
 // Leaderboard data for creator profiles
 const leaderboardData = [
   { 
@@ -153,9 +181,6 @@ export default function Profile() {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const username = "ProTipster";
   
-  // Get created bet slips from localStorage
-  const [createdSlips, setCreatedSlips] = useState<any[]>([]);
-  
   // Get tab from URL parameter using window.location.search
   const urlParams = new URLSearchParams(window.location.search);
   const tabFromUrl = urlParams.get('tab');
@@ -166,27 +191,12 @@ export default function Profile() {
   useEffect(() => {
     window.scrollTo(0, 0);
     
-    // Load created bet slips from localStorage
-    const loadCreatedSlips = () => {
-      const slips = JSON.parse(localStorage.getItem('createdBetSlips') || '[]');
-      setCreatedSlips(slips);
-    };
-    
-    loadCreatedSlips();
-    
     // Update active tab when URL changes
     const params = new URLSearchParams(window.location.search);
     const tab = params.get('tab');
     if (tab) {
       setActiveTab(tab);
     }
-    
-    // Listen for storage changes (when bet slips are created)
-    window.addEventListener('storage', loadCreatedSlips);
-    
-    return () => {
-      window.removeEventListener('storage', loadCreatedSlips);
-    };
   }, []);
 
   const handleSaveSettings = () => {
