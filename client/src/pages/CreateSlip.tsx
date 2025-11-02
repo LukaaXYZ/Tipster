@@ -956,8 +956,8 @@ export default function CreateSlip() {
         {/* Right Sidebar - Bet Slip */}
           {legs.length > 0 && (
             <aside className="w-96 border-l bg-card flex flex-col h-full">
-              {/* Scrollable Content */}
-              <div className="flex-1 overflow-y-auto p-4 space-y-4">
+              {/* Fixed Header */}
+              <div className="border-b bg-card p-4 space-y-4">
                 {/* Header */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -987,7 +987,26 @@ export default function CreateSlip() {
                   </Button>
                 </div>
 
-                {/* Bet Legs */}
+                {/* Summary */}
+                <Card>
+                  <CardContent className="p-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium">Combined Odds</span>
+                      <Badge variant="secondary" className="text-sm">
+                        {calculateCombinedOdds().toFixed(2)}x
+                      </Badge>
+                    </div>
+                  </CardContent>
+                </Card>
+
+                {/* Action Button */}
+                <Button className="w-full" size="lg" data-testid="button-place-bet">
+                  Place Bet
+                </Button>
+              </div>
+
+              {/* Scrollable Bet Legs */}
+              <div className="flex-1 overflow-y-auto p-4">
                 <div className="space-y-3">
                   {legs.map((leg) => (
                     <Card key={leg.id}>
@@ -1037,26 +1056,6 @@ export default function CreateSlip() {
                     </Card>
                   ))}
                 </div>
-              </div>
-
-              {/* Fixed Footer */}
-              <div className="border-t bg-card p-4 space-y-4">
-                {/* Summary */}
-                <Card>
-                  <CardContent className="p-4">
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium">Combined Odds</span>
-                      <Badge variant="secondary" className="text-sm">
-                        {calculateCombinedOdds().toFixed(2)}x
-                      </Badge>
-                    </div>
-                  </CardContent>
-                </Card>
-
-                {/* Action Button */}
-                <Button className="w-full" size="lg" data-testid="button-place-bet">
-                  Place Bet
-                </Button>
               </div>
             </aside>
           )}
