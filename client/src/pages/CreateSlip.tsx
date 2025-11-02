@@ -379,7 +379,34 @@ export default function CreateSlip() {
   };
 
   const confirmListSlip = () => {
-    // Logic to list the slip for sale
+    // Save the bet slip to localStorage
+    const newBetSlip = {
+      id: `slip-${Date.now()}`,
+      title: legs.length === 1 ? legs[0].description : `${legs.length}-Leg Parlay`,
+      status: "active",
+      price: 10, // Default price
+      sold: 0,
+      odds: calculateCombinedOdds().toFixed(2),
+      legsCount: legs.length,
+      legs: legs.map(leg => ({
+        event: leg.matchup,
+        selection: leg.description,
+        odds: leg.odds,
+        sport: leg.sport,
+        league: leg.league,
+      })),
+      createdAt: new Date().toISOString(),
+    };
+
+    // Get existing created slips from localStorage
+    const existingSlips = JSON.parse(localStorage.getItem('createdBetSlips') || '[]');
+    
+    // Add new slip to the beginning
+    const updatedSlips = [newBetSlip, ...existingSlips];
+    
+    // Save back to localStorage
+    localStorage.setItem('createdBetSlips', JSON.stringify(updatedSlips));
+    
     toast({
       title: "Bet Slip Listed!",
       description: "Your bet slip has been successfully listed for sale.",

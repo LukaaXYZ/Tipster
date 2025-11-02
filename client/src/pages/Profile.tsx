@@ -118,9 +118,6 @@ const purchasedSlips = [
   },
 ];
 
-//todo: Mock data - toggle this to show empty state vs active seller state
-const createdSlips: any[] = [];
-
 // Leaderboard data for creator profiles
 const leaderboardData = [
   { 
