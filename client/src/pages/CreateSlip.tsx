@@ -960,7 +960,7 @@ export default function CreateSlip() {
           {legs.length > 0 && (
             <aside className="w-96 border-l bg-card flex flex-col h-full">
               {/* Fixed Header */}
-              <div className="border-b bg-card p-4 space-y-4">
+              <div className="border-b bg-card p-4">
                 {/* Header */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -977,16 +977,6 @@ export default function CreateSlip() {
                     className="h-8 w-8"
                   >
                     <X className="h-4 w-4" />
-                  </Button>
-                </div>
-
-                {/* Bet Type Tabs */}
-                <div className="flex gap-2">
-                  <Button variant="default" size="sm" className="flex-1" data-testid="button-single-bet">
-                    Single Bet
-                  </Button>
-                  <Button variant="outline" size="sm" className="flex-1" data-testid="button-multi-bet">
-                    Multi
                   </Button>
                 </div>
               </div>
