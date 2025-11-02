@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -298,6 +298,7 @@ const mockChampionships: Championship[] = [
 
 export default function CreateSlip() {
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
   const [title, setTitle] = useState("");
   const [price, setPrice] = useState("");
   const [insight, setInsight] = useState("");
@@ -387,6 +388,10 @@ export default function CreateSlip() {
     setShowConfirmDialog(false);
     // Reset the slip after listing
     setLegs([]);
+    // Redirect to explore page to see the listed slip
+    setTimeout(() => {
+      setLocation('/explore');
+    }, 500);
   };
 
   // Generate additional bet types for a game
