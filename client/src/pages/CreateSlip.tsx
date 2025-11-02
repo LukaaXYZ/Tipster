@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -948,6 +949,9 @@ export default function CreateSlip() {
                   )}
                 </CardContent>
               </Card>
+              
+              {/* Footer - scrolls with middle content */}
+              <Footer />
             </div>
           </div>
         </div>
