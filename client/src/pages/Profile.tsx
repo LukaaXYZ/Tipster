@@ -119,32 +119,7 @@ const purchasedSlips = [
 ];
 
 //todo: Mock data - toggle this to show empty state vs active seller state
-const createdSlips = [
-  {
-    id: "c1",
-    title: "NBA Weekend Special",
-    status: "active",
-    price: 15,
-    sold: 47,
-    legs: 3,
-  },
-  {
-    id: "c2",
-    title: "Premier League Lock",
-    status: "active",
-    price: 20,
-    sold: 32,
-    legs: 2,
-  },
-  {
-    id: "c3",
-    title: "NFL Sunday Parlay",
-    status: "settled",
-    price: 12,
-    sold: 68,
-    legs: 4,
-  },
-];
+const createdSlips: any[] = [];
 
 // Leaderboard data for creator profiles
 const leaderboardData = [
