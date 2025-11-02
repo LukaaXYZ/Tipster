@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Link } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
@@ -11,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
 import { Plus, Trash2, ChevronUp, ChevronDown, ArrowLeft, Search, X } from "lucide-react";
@@ -300,6 +302,10 @@ export default function CreateSlip() {
   const [price, setPrice] = useState("");
   const [insight, setInsight] = useState("");
   const [legs, setLegs] = useState<BetLeg[]>([]);
+  const [showConfirmDialog, setShowConfirmDialog] = useState(false);
+  
+  // Mock user authentication check - replace with actual auth later
+  const [isUserRegistered, setIsUserRegistered] = useState(false);
   const [selectedChampionship, setSelectedChampionship] = useState<Championship>(mockChampionships[0]);
   const [visibleGamesCount, setVisibleGamesCount] = useState<Record<string, number>>({});
   const [selectedGame, setSelectedGame] = useState<Game | null>(null);
@@ -365,6 +371,22 @@ export default function CreateSlip() {
 
   const handleBackToList = () => {
     setSelectedGame(null);
+  };
+
+  const handleListSlip = () => {
+    setShowConfirmDialog(true);
+  };
+
+  const confirmListSlip = () => {
+    // Logic to list the slip for sale
+    toast({
+      title: "Bet Slip Listed!",
+      description: "Your bet slip has been successfully listed for sale.",
+      duration: 3000,
+    });
+    setShowConfirmDialog(false);
+    // Reset the slip after listing
+    setLegs([]);
   };
 
   // Generate additional bet types for a game
@@ -1056,14 +1078,128 @@ export default function CreateSlip() {
                 </Card>
 
                 {/* Action Button */}
-                <Button className="w-full" size="lg" data-testid="button-place-bet">
-                  Place Bet
+                <Button 
+                  className="w-full" 
+                  size="lg" 
+                  onClick={handleListSlip}
+                  data-testid="button-list-slip"
+                >
+                  List Bet Slip for Sale
                 </Button>
               </div>
             </aside>
           )}
         </div>
       </main>
+
+      {/* Confirmation Dialog */}
+      <Dialog open={showConfirmDialog} onOpenChange={setShowConfirmDialog}>
+        <DialogContent data-testid="dialog-confirm-listing">
+          <DialogHeader>
+            <DialogTitle>
+              {isUserRegistered ? "Confirm Listing" : "Registration Required"}
+            </DialogTitle>
+            <DialogDescription>
+              {isUserRegistered 
+                ? "Are you sure you want to list this bet slip for sale?"
+                : "You need to create an account to list bet slips for sale."}
+            </DialogDescription>
+          </DialogHeader>
+
+          {isUserRegistered ? (
+            // Registered user - show bet slip summary
+            <div className="space-y-4 py-4">
+              <div className="space-y-2">
+                <h4 className="font-semibold text-sm">Your Bet Slip</h4>
+                <div className="space-y-2 max-h-60 overflow-y-auto">
+                  {Object.entries(
+                    legs.reduce((acc, leg) => {
+                      if (!acc[leg.event]) {
+                        acc[leg.event] = [];
+                      }
+                      acc[leg.event].push(leg);
+                      return acc;
+                    }, {} as Record<string, BetLeg[]>)
+                  ).map(([event, eventLegs]) => (
+                    <div key={event} className="text-sm border rounded-md p-3">
+                      <div className="font-medium text-muted-foreground mb-2">{event}</div>
+                      {eventLegs.map((leg) => (
+                        <div key={leg.id} className="flex justify-between items-center">
+                          <span>{leg.selection}</span>
+                          <span className="text-primary font-semibold">{leg.odds.toFixed(2)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="flex items-center justify-between pt-2 border-t">
+                <span className="font-semibold">Combined Odds:</span>
+                <Badge variant="secondary" className="text-base">
+                  {calculateCombinedOdds().toFixed(2)}x
+                </Badge>
+              </div>
+            </div>
+          ) : (
+            // Unregistered user - show registration prompt
+            <div className="py-4 space-y-4">
+              <p className="text-sm text-muted-foreground">
+                Create a free account to start listing your bet slips and earn from successful predictions.
+              </p>
+              <ul className="space-y-2 text-sm">
+                <li className="flex items-center gap-2">
+                  <div className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  <span>List unlimited bet slips</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  <span>Earn from winning tips</span>
+                </li>
+                <li className="flex items-center gap-2">
+                  <div className="h-1.5 w-1.5 rounded-full bg-primary" />
+                  <span>Build your reputation</span>
+                </li>
+              </ul>
+            </div>
+          )}
+
+          <DialogFooter>
+            {isUserRegistered ? (
+              <>
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowConfirmDialog(false)}
+                  data-testid="button-cancel-listing"
+                >
+                  Cancel
+                </Button>
+                <Button 
+                  onClick={confirmListSlip}
+                  data-testid="button-confirm-listing"
+                >
+                  Confirm & List
+                </Button>
+              </>
+            ) : (
+              <>
+                <Button 
+                  variant="outline" 
+                  onClick={() => setShowConfirmDialog(false)}
+                  data-testid="button-cancel-registration"
+                >
+                  Maybe Later
+                </Button>
+                <Link href="/auth">
+                  <Button data-testid="button-sign-up">
+                    Sign Up Free
+                  </Button>
+                </Link>
+              </>
+            )}
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
