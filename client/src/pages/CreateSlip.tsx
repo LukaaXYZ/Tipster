@@ -388,9 +388,9 @@ export default function CreateSlip() {
     setShowConfirmDialog(false);
     // Reset the slip after listing
     setLegs([]);
-    // Redirect to explore page to see the listed slip
+    // Redirect to profile page with created slips tab open
     setTimeout(() => {
-      setLocation('/explore');
+      setLocation('/profile?tab=created');
     }, 500);
   };
 
