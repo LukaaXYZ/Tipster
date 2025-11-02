@@ -1150,7 +1150,7 @@ export default function CreateSlip() {
               <ul className="space-y-2 text-sm">
                 <li className="flex items-center gap-2">
                   <div className="h-1.5 w-1.5 rounded-full bg-primary" />
-                  <span>List unlimited bet slips</span>
+                  <span>Share your betting insights</span>
                 </li>
                 <li className="flex items-center gap-2">
                   <div className="h-1.5 w-1.5 rounded-full bg-primary" />
@@ -1182,20 +1182,11 @@ export default function CreateSlip() {
                 </Button>
               </>
             ) : (
-              <>
-                <Button 
-                  variant="outline" 
-                  onClick={() => setShowConfirmDialog(false)}
-                  data-testid="button-cancel-registration"
-                >
-                  Maybe Later
+              <Link href="/auth" className="w-full">
+                <Button className="w-full" data-testid="button-sign-up">
+                  Sign Up Free
                 </Button>
-                <Link href="/auth">
-                  <Button data-testid="button-sign-up">
-                    Sign Up Free
-                  </Button>
-                </Link>
-              </>
+              </Link>
             )}
           </DialogFooter>
         </DialogContent>
