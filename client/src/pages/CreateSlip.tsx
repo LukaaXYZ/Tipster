@@ -383,7 +383,7 @@ export default function CreateSlip() {
     toast({
       title: "Bet Slip Listed!",
       description: "Your bet slip has been successfully listed for sale.",
-      duration: 3000,
+      duration: 1000,
     });
     setShowConfirmDialog(false);
     // Reset the slip after listing
