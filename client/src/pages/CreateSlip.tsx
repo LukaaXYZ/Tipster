@@ -340,7 +340,8 @@ export default function CreateSlip() {
     setLegs([...legs, leg]);
     toast({ 
       title: "Bet Added", 
-      description: `${selectionText} (${odds}x)` 
+      description: `${selectionText} (${odds}x)`,
+      duration: 2000
     });
   };
 
