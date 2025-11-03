@@ -245,7 +245,7 @@ export default function SlipDetail() {
                     <div>
                       <p className="font-medium text-sm">Risk-Free Guarantee</p>
                       <p className="text-xs text-muted-foreground">
-                        You will be automatically refunded if the betslip loses.
+                        You will be automatically refunded to your wallet if the betslip loses.
                       </p>
                     </div>
                   </div>
