@@ -101,7 +101,7 @@ const mockChampionships: Championship[] = [
         homeOdds: 2.15,
         drawOdds: 3.45,
         awayOdds: 3.25,
-        additionalBets: 118,
+        additionalBets: 7,
       },
       {
         id: "5",
