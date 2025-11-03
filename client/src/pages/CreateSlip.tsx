@@ -1070,12 +1070,33 @@ export default function CreateSlip() {
               <div className="border-t bg-card p-4 space-y-4">
                 {/* Summary */}
                 <Card>
-                  <CardContent className="p-4">
+                  <CardContent className="p-4 space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-medium">Combined Odds</span>
                       <Badge variant="secondary" className="text-sm">
                         {calculateCombinedOdds().toFixed(2)}x
                       </Badge>
+                    </div>
+                    
+                    {/* Price Input */}
+                    <div className="space-y-2">
+                      <Label htmlFor="listing-price" className="text-sm font-medium">
+                        Listing Price
+                      </Label>
+                      <div className="relative">
+                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                        <Input
+                          id="listing-price"
+                          type="number"
+                          placeholder="0.00"
+                          value={price}
+                          onChange={(e) => setPrice(e.target.value)}
+                          className="pl-7"
+                          min="0"
+                          step="0.01"
+                          data-testid="input-listing-price"
+                        />
+                      </div>
                     </div>
                   </CardContent>
                 </Card>
@@ -1086,6 +1107,7 @@ export default function CreateSlip() {
                   size="lg" 
                   onClick={handleListSlip}
                   data-testid="button-list-slip"
+                  disabled={!price || parseFloat(price) <= 0}
                 >
                   List Bet Slip for Sale
                 </Button>
@@ -1137,11 +1159,17 @@ export default function CreateSlip() {
                 </div>
               </div>
               
-              <div className="flex items-center justify-between pt-2 border-t">
-                <span className="font-semibold">Combined Odds:</span>
-                <Badge variant="secondary" className="text-base">
-                  {calculateCombinedOdds().toFixed(2)}x
-                </Badge>
+              <div className="space-y-2 pt-2 border-t">
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold">Combined Odds:</span>
+                  <Badge variant="secondary" className="text-base">
+                    {calculateCombinedOdds().toFixed(2)}x
+                  </Badge>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold">Listing Price:</span>
+                  <span className="text-lg font-bold text-primary">${price}</span>
+                </div>
               </div>
             </div>
           ) : (
