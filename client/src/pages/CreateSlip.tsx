@@ -639,82 +639,88 @@ export default function CreateSlip() {
         {/* Main Content */}
         <div className="flex-1 flex overflow-hidden">
           <div className={`flex-1 overflow-y-auto transition-all duration-300 ${legs.length > 0 ? 'pr-4' : ''}`}>
-            <div className="container mx-auto px-4 py-8">
-              <div className="max-w-4xl mx-auto space-y-6">
+            <div className="container mx-auto px-2 md:px-4 py-3 md:py-8">
+              <div className="max-w-4xl mx-auto space-y-3 md:space-y-6">
                 {/* Mobile Sports Selector (only visible on mobile) */}
                 <div className="md:hidden">
-                  <h3 className="text-sm font-semibold text-muted-foreground mb-3">Top Sports</h3>
-                  <div className="flex gap-3 overflow-x-auto pb-3 -mx-4 px-4 scrollbar-hide">
+                  <h3 className="text-xs font-semibold text-muted-foreground mb-2">Top Sports</h3>
+                  <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
                     {/* Soccer */}
                     <Button
+                      size="sm"
                       variant={selectedChampionship.sport === 'soccer' ? 'default' : 'outline'}
-                      className="flex-shrink-0 gap-2"
+                      className="flex-shrink-0 gap-1.5 text-xs"
                       onClick={() => setSelectedChampionship(mockChampionships[0])}
                       data-testid="button-mobile-soccer"
                     >
-                      <GiSoccerBall className="h-4 w-4" />
+                      <GiSoccerBall className="h-3.5 w-3.5" />
                       Soccer
                     </Button>
 
                     {/* Basketball */}
                     <Button
+                      size="sm"
                       variant={selectedChampionship.sport === 'basketball' ? 'default' : 'outline'}
-                      className="flex-shrink-0 gap-2"
+                      className="flex-shrink-0 gap-1.5 text-xs"
                       onClick={() => setSelectedChampionship(mockChampionships[2])}
                       data-testid="button-mobile-basketball"
                     >
-                      <GiBasketballBall className="h-4 w-4" />
+                      <GiBasketballBall className="h-3.5 w-3.5" />
                       Basketball
                     </Button>
 
                     {/* Tennis */}
                     <Button
+                      size="sm"
                       variant="outline"
-                      className="flex-shrink-0 gap-2"
+                      className="flex-shrink-0 gap-1.5 text-xs"
                       data-testid="button-mobile-tennis"
                     >
-                      <GiTennisBall className="h-4 w-4" />
+                      <GiTennisBall className="h-3.5 w-3.5" />
                       Tennis
                     </Button>
 
                     {/* Baseball */}
                     <Button
+                      size="sm"
                       variant="outline"
-                      className="flex-shrink-0 gap-2"
+                      className="flex-shrink-0 gap-1.5 text-xs"
                       data-testid="button-mobile-baseball"
                     >
-                      <GiBaseballBat className="h-4 w-4" />
+                      <GiBaseballBat className="h-3.5 w-3.5" />
                       Baseball
                     </Button>
 
                     {/* American Football */}
                     <Button
+                      size="sm"
                       variant="outline"
-                      className="flex-shrink-0 gap-2"
+                      className="flex-shrink-0 gap-1.5 text-xs"
                       data-testid="button-mobile-football"
                     >
-                      <GiAmericanFootballBall className="h-4 w-4" />
+                      <GiAmericanFootballBall className="h-3.5 w-3.5" />
                       Football
                     </Button>
 
                     {/* Ice Hockey */}
                     <Button
+                      size="sm"
                       variant="outline"
-                      className="flex-shrink-0 gap-2"
+                      className="flex-shrink-0 gap-1.5 text-xs"
                       data-testid="button-mobile-hockey"
                     >
-                      <GiHockey className="h-4 w-4" />
+                      <GiHockey className="h-3.5 w-3.5" />
                       Hockey
                     </Button>
                   </div>
 
                   {/* League Selector for Soccer */}
                   {selectedChampionship.sport === 'soccer' && (
-                    <div className="mt-3">
-                      <div className="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 scrollbar-hide">
+                    <div className="mt-2">
+                      <div className="flex gap-1.5 overflow-x-auto pb-2 scrollbar-hide">
                         <Badge
                           variant={selectedChampionship.id === 'premier-league' ? 'default' : 'secondary'}
-                          className="flex-shrink-0 cursor-pointer px-3 py-1.5"
+                          className="flex-shrink-0 cursor-pointer px-2.5 py-1 text-xs"
                           onClick={() => setSelectedChampionship(mockChampionships[0])}
                           data-testid="badge-mobile-premier-league"
                         >
@@ -722,7 +728,7 @@ export default function CreateSlip() {
                         </Badge>
                         <Badge
                           variant={selectedChampionship.id === 'la-liga' ? 'default' : 'secondary'}
-                          className="flex-shrink-0 cursor-pointer px-3 py-1.5"
+                          className="flex-shrink-0 cursor-pointer px-2.5 py-1 text-xs"
                           onClick={() => setSelectedChampionship(mockChampionships[1])}
                           data-testid="badge-mobile-la-liga"
                         >
@@ -730,7 +736,7 @@ export default function CreateSlip() {
                         </Badge>
                         <Badge
                           variant="secondary"
-                          className="flex-shrink-0 cursor-pointer px-3 py-1.5"
+                          className="flex-shrink-0 cursor-pointer px-2.5 py-1 text-xs"
                           data-testid="badge-mobile-champions-league"
                         >
                           Champions League
@@ -741,8 +747,8 @@ export default function CreateSlip() {
                 </div>
 
                 <div>
-                  <h1 className="text-3xl font-bold mb-2">Create Bet Slip</h1>
-                  <p className="text-muted-foreground">
+                  <h1 className="text-xl md:text-3xl font-bold mb-1 md:mb-2">Create Bet Slip</h1>
+                  <p className="text-xs md:text-base text-muted-foreground">
                     Share your betting predictions and earn from successful tips
                   </p>
                 </div>
@@ -752,7 +758,7 @@ export default function CreateSlip() {
                 <CardContent className="p-0">
                   {/* Championship Header */}
                   <div 
-                    className="flex items-center justify-between p-4 border-b"
+                    className="flex items-center justify-between p-2 md:p-4 border-b"
                     data-testid="button-championship-header"
                   >
                     {selectedGame && (
@@ -763,11 +769,11 @@ export default function CreateSlip() {
                         data-testid="button-back-to-list"
                         className="mr-2"
                       >
-                        <ArrowLeft className="h-4 w-4 mr-2" />
-                        Back
+                        <ArrowLeft className="h-3 w-3 md:h-4 md:w-4 mr-1 md:mr-2" />
+                        <span className="text-xs md:text-sm">Back</span>
                       </Button>
                     )}
-                    <h2 className="text-xl font-semibold">{selectedChampionship.name}</h2>
+                    <h2 className="text-base md:text-xl font-semibold">{selectedChampionship.name}</h2>
                   </div>
 
                   {/* Detailed Match View */}
@@ -946,8 +952,8 @@ export default function CreateSlip() {
                             return acc;
                           }, {} as Record<string, Game[]>)
                       ).map(([date, games]) => (
-                        <div key={date} className="space-y-3 p-4">
-                          <h3 className="text-sm font-medium text-muted-foreground">{date}</h3>
+                        <div key={date} className="space-y-2 md:space-y-3 p-2 md:p-4">
+                          <h3 className="text-xs md:text-sm font-medium text-muted-foreground">{date}</h3>
                           
                           {games.map((game) => (
                             <div 
@@ -955,97 +961,98 @@ export default function CreateSlip() {
                               className="pb-3"
                               data-testid={`game-${game.id}`}
                             >
-                              <div className="flex items-start justify-between gap-6">
+                              <div className="flex items-start justify-between gap-2 md:gap-6">
                                 {/* Left side - Time and Teams */}
-                                <div className="flex-1 space-y-2">
-                                  <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                                    <span>{game.time}</span>
+                                <div className="flex-1 space-y-1 md:space-y-2">
+                                  <div className="flex items-center gap-2 text-xs md:text-sm text-muted-foreground">
+                                    <span className="hidden md:inline">{game.time}</span>
+                                    <span className="md:hidden text-[10px]">{game.time.split(' ').slice(-2).join(' ')}</span>
                                   </div>
                                   
                                   {/* Home Team - Clickable */}
                                   <button
                                     onClick={() => handleGameClick(game)}
-                                    className="flex items-center gap-2 hover-elevate active-elevate-2 rounded-md p-1 -ml-1 w-full text-left"
+                                    className="flex items-center gap-1.5 md:gap-2 hover-elevate active-elevate-2 rounded-md p-1 -ml-1 w-full text-left"
                                     data-testid={`button-home-team-${game.id}`}
                                   >
-                                    <Avatar className="h-6 w-6">
+                                    <Avatar className="h-5 w-5 md:h-6 md:w-6">
                                       <AvatarImage src={game.homeTeam.logo} alt={game.homeTeam.name} />
-                                      <AvatarFallback className="text-xs">
+                                      <AvatarFallback className="text-[10px] md:text-xs">
                                         {game.homeTeam.abbr}
                                       </AvatarFallback>
                                     </Avatar>
-                                    <span className="text-sm font-medium">{game.homeTeam.name}</span>
+                                    <span className="text-xs md:text-sm font-medium truncate">{game.homeTeam.name}</span>
                                   </button>
                                   
                                   {/* Away Team - Clickable */}
                                   <button
                                     onClick={() => handleGameClick(game)}
-                                    className="flex items-center gap-2 hover-elevate active-elevate-2 rounded-md p-1 -ml-1 w-full text-left"
+                                    className="flex items-center gap-1.5 md:gap-2 hover-elevate active-elevate-2 rounded-md p-1 -ml-1 w-full text-left"
                                     data-testid={`button-away-team-${game.id}`}
                                   >
-                                    <Avatar className="h-6 w-6">
+                                    <Avatar className="h-5 w-5 md:h-6 md:w-6">
                                       <AvatarImage src={game.awayTeam.logo} alt={game.awayTeam.name} />
-                                      <AvatarFallback className="text-xs">
+                                      <AvatarFallback className="text-[10px] md:text-xs">
                                         {game.awayTeam.abbr}
                                       </AvatarFallback>
                                     </Avatar>
-                                    <span className="text-sm font-medium">{game.awayTeam.name}</span>
+                                    <span className="text-xs md:text-sm font-medium truncate">{game.awayTeam.name}</span>
                                   </button>
                                 </div>
 
                                 {/* Right side - Odds buttons with 1x2 label above Draw */}
-                                <div className="flex items-end gap-2">
+                                <div className="flex items-end gap-1 md:gap-2">
                                   {/* Home Win */}
-                                  <div className="flex flex-col gap-2">
-                                    <div className="h-4"></div>
+                                  <div className="flex flex-col gap-1 md:gap-2">
+                                    <div className="h-3 md:h-4"></div>
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="w-[110px] flex flex-col items-center gap-1 h-auto py-2 px-2"
+                                      className="w-[70px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-1 md:px-2"
                                       onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
                                       data-testid={`button-odds-home-${game.id}`}
                                     >
-                                      <span className="text-xs text-muted-foreground truncate w-full text-center">{game.homeTeam.name}</span>
-                                      <span className="text-sm font-semibold text-primary">{game.homeOdds.toFixed(2)}</span>
+                                      <span className="text-[10px] md:text-xs text-muted-foreground truncate w-full text-center">{game.homeTeam.abbr}</span>
+                                      <span className="text-xs md:text-sm font-semibold text-primary">{game.homeOdds.toFixed(2)}</span>
                                     </Button>
                                   </div>
 
                                   {/* Draw (if applicable) with 1x2 label above */}
                                   {game.drawOdds && (
-                                    <div className="flex flex-col items-center gap-2">
-                                      <div className="text-xs text-muted-foreground h-4 flex items-center">1x2</div>
+                                    <div className="flex flex-col items-center gap-1 md:gap-2">
+                                      <div className="text-[10px] md:text-xs text-muted-foreground h-3 md:h-4 flex items-center">1x2</div>
                                       <Button
                                         variant="outline"
                                         size="sm"
-                                        className="w-[110px] flex flex-col items-center gap-1 h-auto py-2 px-2"
+                                        className="w-[70px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-1 md:px-2"
                                         onClick={() => handleOddsClick(game, 'draw', game.drawOdds!)}
                                         data-testid={`button-odds-draw-${game.id}`}
                                       >
-                                        <span className="text-xs text-muted-foreground">Draw</span>
-                                        <span className="text-sm font-semibold text-primary">{game.drawOdds.toFixed(2)}</span>
+                                        <span className="text-[10px] md:text-xs text-muted-foreground">Draw</span>
+                                        <span className="text-xs md:text-sm font-semibold text-primary">{game.drawOdds.toFixed(2)}</span>
                                       </Button>
                                     </div>
                                   )}
 
                                   {/* Away Win */}
-                                  <div className="flex flex-col gap-2">
-                                    <div className="h-4"></div>
+                                  <div className="flex flex-col gap-1 md:gap-2">
+                                    <div className="h-3 md:h-4"></div>
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="w-[110px] flex flex-col items-center gap-1 h-auto py-2 px-2"
+                                      className="w-[70px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-1 md:px-2"
                                       onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
                                       data-testid={`button-odds-away-${game.id}`}
                                     >
-                                      <span className="text-xs text-muted-foreground truncate w-full text-center">{game.awayTeam.name}</span>
-                                      <span className="text-sm font-semibold text-primary">{game.awayOdds.toFixed(2)}</span>
+                                      <span className="text-[10px] md:text-xs text-muted-foreground truncate w-full text-center">{game.awayTeam.abbr}</span>
+                                      <span className="text-xs md:text-sm font-semibold text-primary">{game.awayOdds.toFixed(2)}</span>
                                     </Button>
                                   </div>
 
                                   {/* Additional Bets Indicator - Clickable */}
                                   <Badge 
                                     variant="secondary" 
-                                    className="mb-2 cursor-pointer hover-elevate active-elevate-2"
+                                    className="mb-1.5 md:mb-2 cursor-pointer hover-elevate active-elevate-2 text-[10px] md:text-xs px-1.5 md:px-2"
                                     onClick={() => handleGameClick(game)}
                                     data-testid={`badge-additional-bets-${game.id}`}
                                   >
