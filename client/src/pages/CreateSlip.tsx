@@ -1052,7 +1052,7 @@ export default function CreateSlip() {
                                   {/* Additional Bets Indicator - Clickable */}
                                   <Badge 
                                     variant="secondary" 
-                                    className="mb-1.5 md:mb-2 cursor-pointer hover-elevate active-elevate-2 text-[9px] md:text-xs px-0.5 md:px-2 py-0.5 shrink-0 ml-0.5"
+                                    className="mb-1.5 md:mb-2 cursor-pointer hover-elevate active-elevate-2 text-[11px] md:text-xs px-1 md:px-2 py-0.5 shrink-0 ml-0.5"
                                     onClick={() => handleGameClick(game)}
                                     data-testid={`badge-additional-bets-${game.id}`}
                                   >
