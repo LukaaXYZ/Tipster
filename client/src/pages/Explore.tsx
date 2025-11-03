@@ -954,6 +954,38 @@ export default function Explore() {
       <Header />
       
       <main className="flex-1">
+        {/* Value Proposition Section */}
+        <section className="bg-gradient-to-b from-background to-orange-50/50 dark:to-orange-950/10 py-16 border-b">
+          <div className="container mx-auto px-4 text-center">
+            <Badge className="mx-auto bg-primary/20 text-primary border-primary/30 mb-6">
+              Risk-Free Betting Tips
+            </Badge>
+            
+            <h1 className="text-3xl md:text-5xl font-bold mb-4 max-w-3xl mx-auto">
+              Never Pay for a Losing Bet Slip Again
+            </h1>
+            
+            <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
+              The marketplace where you only pay for winning tips. Buy expert predictions or earn by sharing yours.
+            </p>
+            
+            <div className="flex flex-wrap gap-8 justify-center pt-4">
+              <div>
+                <p className="text-3xl font-bold text-primary">10,000+</p>
+                <p className="text-sm text-muted-foreground">Successful Slips</p>
+              </div>
+              <div>
+                <p className="text-3xl font-bold text-primary">$250K+</p>
+                <p className="text-sm text-muted-foreground">Total Payouts</p>
+              </div>
+              <div>
+                <p className="text-3xl font-bold text-primary">500+</p>
+                <p className="text-sm text-muted-foreground">Active Tipsters</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Trending Slips Section */}
         <section className="bg-gradient-to-b from-orange-50 to-background dark:from-orange-950/20 dark:to-background border-b">
           <div className="container mx-auto px-4 py-12">
