@@ -225,10 +225,10 @@ export default function Profile() {
   };
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden">
+    <div className="flex flex-col min-h-screen">
       <Header />
       
-      <main className="flex-1 overflow-y-auto container mx-auto px-4 py-8">
+      <main className="flex-1 container mx-auto px-4 py-8">
         <div className="mb-8">
           <Card className="mb-8">
             <CardContent className="p-8">

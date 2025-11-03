@@ -908,10 +908,10 @@ export default function Explore() {
   const hasMoreSlips = displayedSlips.length < trendingSlips.length;
 
   return (
-    <div className="flex flex-col h-screen overflow-hidden">
+    <div className="flex flex-col min-h-screen">
       <Header />
       
-      <main className="flex-1 overflow-y-auto">
+      <main className="flex-1">
         {/* Value Proposition Section */}
         <section className="bg-gradient-to-b from-background to-orange-50/50 dark:to-orange-950/10 py-16 border-b">
           <div className="container mx-auto px-4 text-center">
