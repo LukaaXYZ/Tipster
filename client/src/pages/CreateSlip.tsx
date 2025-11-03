@@ -1393,11 +1393,25 @@ export default function CreateSlip() {
       <Sheet open={isMobileBetSlipOpen} onOpenChange={setIsMobileBetSlipOpen}>
         <SheetContent side="bottom" className="h-[85vh] p-0 flex flex-col">
           <SheetHeader className="border-b p-4">
-            <div className="flex items-center gap-2">
-              <SheetTitle>Bet Slip</SheetTitle>
-              <Badge variant="secondary" className="text-xs">
-                {legs.length}
-              </Badge>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <SheetTitle>Bet Slip</SheetTitle>
+                <Badge variant="secondary" className="text-xs">
+                  {legs.length}
+                </Badge>
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => {
+                  clearAllLegs();
+                  setIsMobileBetSlipOpen(false);
+                }}
+                data-testid="button-mobile-delete-bet-slip"
+                className="h-8 w-8 mr-10"
+              >
+                <Trash2 className="h-4 w-4" />
+              </Button>
             </div>
           </SheetHeader>
 
