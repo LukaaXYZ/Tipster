@@ -126,7 +126,7 @@ export default function SlipDetail() {
 
               <div className="flex items-center gap-2 mb-3 flex-wrap">
                 {mockSlipDetails.isTrending && (
-                  <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white gap-1">
+                  <Badge variant="default" className="bg-trending gap-1">
                     <Flame className="h-3 w-3" />
                     Trending
                   </Badge>
@@ -148,9 +148,9 @@ export default function SlipDetail() {
                     </div>
                   )}
                   {isPurchased && (
-                    <div className="flex items-center gap-1 text-sm text-green-600">
-                      <Unlock className="h-4 w-4" />
-                      <span>Unlocked</span>
+                    <div className="flex items-center gap-1 text-sm">
+                      <Unlock className="h-4 w-4 text-foreground" />
+                      <span className="font-medium">Unlocked</span>
                     </div>
                   )}
                 </div>
