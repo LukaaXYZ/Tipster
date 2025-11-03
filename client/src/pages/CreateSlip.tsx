@@ -638,7 +638,7 @@ export default function CreateSlip() {
 
         {/* Main Content */}
         <div className="flex-1 flex overflow-hidden">
-          <div className={`flex-1 overflow-y-auto transition-all duration-300 ${legs.length > 0 ? 'pr-4' : ''}`}>
+          <div className={`flex-1 overflow-y-auto transition-all duration-300 ${legs.length > 0 ? 'md:pr-4' : ''}`}>
             <div className="container mx-auto px-2 md:px-4 py-3 md:py-8">
               <div className="max-w-4xl mx-auto space-y-3 md:space-y-6">
                 {/* Mobile Sports Selector (only visible on mobile) */}
