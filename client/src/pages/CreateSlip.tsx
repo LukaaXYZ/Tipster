@@ -1001,14 +1001,14 @@ export default function CreateSlip() {
                                 </div>
 
                                 {/* Right side - Odds buttons with 1x2 label above Draw */}
-                                <div className="flex items-end gap-0.5 md:gap-2">
+                                <div className="flex items-end gap-0 md:gap-2">
                                   {/* Home Win */}
                                   <div className="flex flex-col gap-1 md:gap-2">
                                     <div className="h-3 md:h-4"></div>
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="w-[62px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2"
+                                      className="w-[58px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2 shrink-0"
                                       onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
                                       data-testid={`button-odds-home-${game.id}`}
                                     >
@@ -1024,7 +1024,7 @@ export default function CreateSlip() {
                                       <Button
                                         variant="outline"
                                         size="sm"
-                                        className="w-[62px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2"
+                                        className="w-[58px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2 shrink-0"
                                         onClick={() => handleOddsClick(game, 'draw', game.drawOdds!)}
                                         data-testid={`button-odds-draw-${game.id}`}
                                       >
@@ -1040,7 +1040,7 @@ export default function CreateSlip() {
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="w-[62px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2"
+                                      className="w-[58px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2 shrink-0"
                                       onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
                                       data-testid={`button-odds-away-${game.id}`}
                                     >
@@ -1052,7 +1052,7 @@ export default function CreateSlip() {
                                   {/* Additional Bets Indicator - Clickable */}
                                   <Badge 
                                     variant="secondary" 
-                                    className="mb-1.5 md:mb-2 cursor-pointer hover-elevate active-elevate-2 text-[9px] md:text-xs px-1 md:px-2 py-0.5"
+                                    className="mb-1.5 md:mb-2 cursor-pointer hover-elevate active-elevate-2 text-[9px] md:text-xs px-0.5 md:px-2 py-0.5 shrink-0 ml-0.5"
                                     onClick={() => handleGameClick(game)}
                                     data-testid={`badge-additional-bets-${game.id}`}
                                   >
