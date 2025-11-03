@@ -304,6 +304,7 @@ export default function CreateSlip() {
   const [insight, setInsight] = useState("");
   const [legs, setLegs] = useState<BetLeg[]>([]);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
+  const [showSuccessDialog, setShowSuccessDialog] = useState(false);
   
   // Mock user authentication check - replace with actual auth later
   const [isUserRegistered, setIsUserRegistered] = useState(true);
@@ -380,18 +381,15 @@ export default function CreateSlip() {
 
   const confirmListSlip = () => {
     // Logic to list the slip for sale
-    toast({
-      title: "Bet Slip Listed!",
-      description: "Your bet slip has been successfully listed for sale.",
-      duration: 1000,
-    });
     setShowConfirmDialog(false);
+    setShowSuccessDialog(true);
     // Reset the slip after listing
     setLegs([]);
-    // Redirect to profile page with created slips tab open
-    setTimeout(() => {
-      setLocation('/profile?tab=created');
-    }, 500);
+  };
+
+  const goToMySlips = () => {
+    setShowSuccessDialog(false);
+    setLocation('/profile?tab=created');
   };
 
   // Generate additional bet types for a game
@@ -1193,6 +1191,46 @@ export default function CreateSlip() {
                 </Button>
               </Link>
             )}
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
+
+      {/* Success Dialog */}
+      <Dialog open={showSuccessDialog} onOpenChange={setShowSuccessDialog}>
+        <DialogContent className="max-w-md" data-testid="dialog-success">
+          <DialogHeader>
+            <div className="flex flex-col items-center text-center">
+              <div className="rounded-full bg-green-100 dark:bg-green-900/20 p-4 mb-4">
+                <svg
+                  className="h-12 w-12 text-green-600 dark:text-green-500"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M5 13l4 4L19 7"
+                  />
+                </svg>
+              </div>
+              <DialogTitle className="text-2xl mb-2">
+                Bet Slip Listed!
+              </DialogTitle>
+              <DialogDescription className="text-base">
+                Your bet slip has been successfully listed for sale. Start earning from your winning predictions!
+              </DialogDescription>
+            </div>
+          </DialogHeader>
+          <DialogFooter className="sm:justify-center mt-4">
+            <Button 
+              onClick={goToMySlips}
+              className="w-full sm:w-auto"
+              data-testid="button-go-to-my-slips"
+            >
+              Go to My Slips
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
