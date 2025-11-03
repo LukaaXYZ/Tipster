@@ -50,7 +50,7 @@ export default function BetSlipCard({ slip, variant = "default", onClick }: BetS
   if (isCompact) {
     return (
       <Card 
-        className="hover-elevate cursor-pointer border-[hsl(var(--trending))]/50"
+        className="hover-elevate cursor-pointer border-orange-500/50"
         onClick={onClick}
         data-testid={`card-slip-${slip.id}`}
       >
@@ -66,7 +66,7 @@ export default function BetSlipCard({ slip, variant = "default", onClick }: BetS
                 </Badge>
               )}
             </div>
-            <Badge variant="default" className="bg-trending gap-1 shrink-0">
+            <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white gap-1 shrink-0">
               <Flame className="h-3 w-3" />
               Hot
             </Badge>
@@ -106,8 +106,8 @@ export default function BetSlipCard({ slip, variant = "default", onClick }: BetS
           </div>
 
           {slip.salesCount !== undefined && (
-            <div className="flex items-center gap-1 text-xs font-medium">
-              <Flame className="h-3 w-3 text-foreground" />
+            <div className="flex items-center gap-1 text-xs text-orange-600 font-medium">
+              <Flame className="h-3 w-3" />
               <span>{slip.salesCount} sold</span>
             </div>
           )}
@@ -118,7 +118,7 @@ export default function BetSlipCard({ slip, variant = "default", onClick }: BetS
 
   return (
     <Card 
-      className={`hover-elevate ${isTrending ? 'border-[hsl(var(--trending))]/50' : ''}`}
+      className={`hover-elevate ${isTrending ? 'border-orange-500/50' : ''}`}
       data-testid={`card-slip-${slip.id}`}
     >
       <CardHeader className="space-y-3 pb-3">
@@ -130,7 +130,7 @@ export default function BetSlipCard({ slip, variant = "default", onClick }: BetS
           </div>
           <div className="flex gap-1.5 items-center">
             {isTrending && (
-              <Badge variant="default" className="bg-trending gap-1">
+              <Badge variant="default" className="bg-orange-500 hover:bg-orange-600 text-white gap-1">
                 <Flame className="h-3 w-3" />
                 Trending
               </Badge>
@@ -216,8 +216,8 @@ export default function BetSlipCard({ slip, variant = "default", onClick }: BetS
         </div>
 
         {isTrending && slip.salesCount !== undefined && (
-          <div className="flex items-center gap-1 text-sm font-medium">
-            <Flame className="h-4 w-4 text-foreground" />
+          <div className="flex items-center gap-1 text-sm text-orange-600 font-medium">
+            <Flame className="h-4 w-4" />
             <span>{slip.salesCount} purchased today</span>
           </div>
         )}

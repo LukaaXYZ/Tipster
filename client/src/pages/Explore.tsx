@@ -919,7 +919,7 @@ export default function Explore() {
               Risk-Free Betting Tips
             </Badge>
             
-            <h1 className="mb-4 max-w-3xl mx-auto text-4xl md:text-5xl">
+            <h1 className="text-3xl md:text-5xl font-bold mb-4 max-w-3xl mx-auto">
               Never Pay for a Losing Bet Slip Again
             </h1>
             
@@ -948,11 +948,11 @@ export default function Explore() {
         <section className="bg-gradient-to-b from-orange-50 to-background dark:from-orange-950/20 dark:to-background border-b">
           <div className="container mx-auto px-4 py-12">
             <div className="flex items-center gap-3 mb-6">
-              <div className="rounded-full bg-trending p-2">
+              <div className="rounded-full bg-orange-500 p-2">
                 <Flame className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h2>Trending Bet Slips</h2>
+                <h2 className="text-3xl font-bold">Trending Bet Slips</h2>
                 <p className="text-muted-foreground">
                   Hot picks with the most purchases today
                 </p>
@@ -977,12 +977,12 @@ export default function Explore() {
                     <DialogHeader>
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1">
-                          <DialogTitle className="mb-2">{slip.title}</DialogTitle>
+                          <DialogTitle className="text-2xl mb-2">{slip.title}</DialogTitle>
                           <div className="flex items-center gap-2 flex-wrap">
                             {slip.sports.map((sport, idx) => (
                               <SportIcon key={idx} sport={sport} size="sm" />
                             ))}
-                            <Badge variant="default" className="bg-trending gap-1">
+                            <Badge variant="default" className="bg-orange-500 text-white gap-1">
                               <Flame className="h-3 w-3" />
                               Trending
                             </Badge>
@@ -1136,7 +1136,7 @@ export default function Explore() {
                   <Trophy className="h-6 w-6 text-primary-foreground" />
                 </div>
                 <div>
-                  <h2>Top Tipsters</h2>
+                  <h2 className="text-3xl font-bold">Top Tipsters</h2>
                   <p className="text-muted-foreground">
                     Ranked by win rate and average odds
                   </p>
