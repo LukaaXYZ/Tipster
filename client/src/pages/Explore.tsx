@@ -1167,7 +1167,7 @@ export default function Explore() {
             </div>
 
             {/* Top 3 Champions */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+            <div className="grid grid-cols-3 gap-2 md:gap-4 mb-8">
               {displayedLeaders.slice(0, 3).map((tipster) => {
                 const getRankBadgeColor = (rank: number) => {
                   if (rank === 1) return "bg-gradient-to-br from-yellow-400 to-yellow-600";
@@ -1193,42 +1193,42 @@ export default function Explore() {
                     }}
                     data-testid={`card-champion-${tipster.rank}`}
                   >
-                    <CardContent className="p-6 text-center">
+                    <CardContent className="p-2 md:p-6 text-center">
                       {/* Rank Badge - Top Left */}
-                      <div className="absolute top-3 left-3">
-                        <div className={`${getRankBadgeColor(tipster.rank)} text-white rounded-full w-10 h-10 flex items-center justify-center font-bold shadow-lg text-sm`}>
-                          {tipster.rank}<sup className="text-[10px]">{getRankSuffix(tipster.rank)}</sup>
+                      <div className="absolute top-1 left-1 md:top-3 md:left-3">
+                        <div className={`${getRankBadgeColor(tipster.rank)} text-white rounded-full w-6 h-6 md:w-10 md:h-10 flex items-center justify-center font-bold shadow-lg text-[9px] md:text-sm`}>
+                          {tipster.rank}<sup className="text-[7px] md:text-[10px]">{getRankSuffix(tipster.rank)}</sup>
                         </div>
                       </div>
 
                       {/* Avatar */}
-                      <div className="mt-2 mb-4 flex justify-center">
-                        <Avatar className="h-20 w-20">
-                          <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
+                      <div className="mt-1 mb-1 md:mt-2 md:mb-4 flex justify-center">
+                        <Avatar className="h-12 w-12 md:h-20 md:w-20">
+                          <AvatarFallback className="text-sm md:text-2xl bg-primary text-primary-foreground">
                             {tipster.username.slice(0, 2).toUpperCase()}
                           </AvatarFallback>
                         </Avatar>
                       </div>
 
                       {/* Name */}
-                      <h3 className="text-xl font-bold mb-1" data-testid={`text-champion-${tipster.rank}`}>
+                      <h3 className="text-[10px] md:text-xl font-bold mb-0.5 md:mb-1 truncate px-1" data-testid={`text-champion-${tipster.rank}`}>
                         {tipster.username}
                       </h3>
-                      <p className="text-sm text-muted-foreground mb-4">{tipster.totalSlips} slips</p>
+                      <p className="text-[9px] md:text-sm text-muted-foreground mb-2 md:mb-4">{tipster.totalSlips} slips</p>
 
                       {/* Stats Grid */}
-                      <div className="grid grid-cols-3 gap-3 mb-4">
+                      <div className="grid grid-cols-3 gap-1 md:gap-3 mb-2 md:mb-4">
                         <div>
-                          <p className="text-xs text-muted-foreground mb-1">Slips</p>
-                          <p className="text-lg font-bold">{tipster.totalSlips}</p>
+                          <p className="text-[8px] md:text-xs text-muted-foreground mb-0.5 md:mb-1">Slips</p>
+                          <p className="text-xs md:text-lg font-bold">{tipster.totalSlips}</p>
                         </div>
                         <div>
-                          <p className="text-xs text-muted-foreground mb-1">Win</p>
-                          <p className="text-lg font-bold text-green-600">{tipster.winRate}%</p>
+                          <p className="text-[8px] md:text-xs text-muted-foreground mb-0.5 md:mb-1">Win</p>
+                          <p className="text-xs md:text-lg font-bold text-green-600">{tipster.winRate}%</p>
                         </div>
                         <div>
-                          <p className="text-xs text-muted-foreground mb-1">Avg</p>
-                          <p className="text-lg font-bold text-primary">{tipster.avgOdds}x</p>
+                          <p className="text-[8px] md:text-xs text-muted-foreground mb-0.5 md:mb-1">Avg</p>
+                          <p className="text-xs md:text-lg font-bold text-primary">{tipster.avgOdds}x</p>
                         </div>
                       </div>
 
@@ -1236,7 +1236,7 @@ export default function Explore() {
                       <Button 
                         variant="outline" 
                         size="sm" 
-                        className="w-full" 
+                        className="w-full text-[9px] md:text-sm h-6 md:h-8" 
                         data-testid={`button-profile-${tipster.rank}`}
                         onClick={(e) => {
                           e.stopPropagation();
