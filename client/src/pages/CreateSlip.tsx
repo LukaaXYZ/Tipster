@@ -486,8 +486,8 @@ export default function CreateSlip() {
       <Header />
       
       <main className="flex-1 flex overflow-hidden">
-        {/* Left Sidebar */}
-        <aside className="w-72 border-r bg-card p-4 space-y-4 overflow-y-auto">
+        {/* Left Sidebar (Desktop only) */}
+        <aside className="hidden md:block w-72 border-r bg-card p-4 space-y-4 overflow-y-auto">
           <div>
             <h3 className="text-sm font-semibold text-muted-foreground mb-3 px-3">Top Sports</h3>
             
@@ -641,6 +641,105 @@ export default function CreateSlip() {
           <div className={`flex-1 overflow-y-auto transition-all duration-300 ${legs.length > 0 ? 'pr-4' : ''}`}>
             <div className="container mx-auto px-4 py-8">
               <div className="max-w-4xl mx-auto space-y-6">
+                {/* Mobile Sports Selector (only visible on mobile) */}
+                <div className="md:hidden">
+                  <h3 className="text-sm font-semibold text-muted-foreground mb-3">Top Sports</h3>
+                  <div className="flex gap-3 overflow-x-auto pb-3 -mx-4 px-4 scrollbar-hide">
+                    {/* Soccer */}
+                    <Button
+                      variant={selectedChampionship.sport === 'soccer' ? 'default' : 'outline'}
+                      className="flex-shrink-0 gap-2"
+                      onClick={() => setSelectedChampionship(mockChampionships[0])}
+                      data-testid="button-mobile-soccer"
+                    >
+                      <GiSoccerBall className="h-4 w-4" />
+                      Soccer
+                    </Button>
+
+                    {/* Basketball */}
+                    <Button
+                      variant={selectedChampionship.sport === 'basketball' ? 'default' : 'outline'}
+                      className="flex-shrink-0 gap-2"
+                      onClick={() => setSelectedChampionship(mockChampionships[2])}
+                      data-testid="button-mobile-basketball"
+                    >
+                      <GiBasketballBall className="h-4 w-4" />
+                      Basketball
+                    </Button>
+
+                    {/* Tennis */}
+                    <Button
+                      variant="outline"
+                      className="flex-shrink-0 gap-2"
+                      data-testid="button-mobile-tennis"
+                    >
+                      <GiTennisBall className="h-4 w-4" />
+                      Tennis
+                    </Button>
+
+                    {/* Baseball */}
+                    <Button
+                      variant="outline"
+                      className="flex-shrink-0 gap-2"
+                      data-testid="button-mobile-baseball"
+                    >
+                      <GiBaseballBat className="h-4 w-4" />
+                      Baseball
+                    </Button>
+
+                    {/* American Football */}
+                    <Button
+                      variant="outline"
+                      className="flex-shrink-0 gap-2"
+                      data-testid="button-mobile-football"
+                    >
+                      <GiAmericanFootballBall className="h-4 w-4" />
+                      Football
+                    </Button>
+
+                    {/* Ice Hockey */}
+                    <Button
+                      variant="outline"
+                      className="flex-shrink-0 gap-2"
+                      data-testid="button-mobile-hockey"
+                    >
+                      <GiHockey className="h-4 w-4" />
+                      Hockey
+                    </Button>
+                  </div>
+
+                  {/* League Selector for Soccer */}
+                  {selectedChampionship.sport === 'soccer' && (
+                    <div className="mt-3">
+                      <div className="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 scrollbar-hide">
+                        <Badge
+                          variant={selectedChampionship.id === 'premier-league' ? 'default' : 'secondary'}
+                          className="flex-shrink-0 cursor-pointer px-3 py-1.5"
+                          onClick={() => setSelectedChampionship(mockChampionships[0])}
+                          data-testid="badge-mobile-premier-league"
+                        >
+                          Premier League
+                        </Badge>
+                        <Badge
+                          variant={selectedChampionship.id === 'la-liga' ? 'default' : 'secondary'}
+                          className="flex-shrink-0 cursor-pointer px-3 py-1.5"
+                          onClick={() => setSelectedChampionship(mockChampionships[1])}
+                          data-testid="badge-mobile-la-liga"
+                        >
+                          La Liga
+                        </Badge>
+                        <Badge
+                          variant="secondary"
+                          className="flex-shrink-0 cursor-pointer px-3 py-1.5"
+                          data-testid="badge-mobile-champions-league"
+                        >
+                          Champions League
+                        </Badge>
+                      </div>
+                    </div>
+                  )}
+                </div>
+
                 <div>
                   <h1 className="text-3xl font-bold mb-2">Create Bet Slip</h1>
                   <p className="text-muted-foreground">
