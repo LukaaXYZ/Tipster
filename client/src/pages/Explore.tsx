@@ -7,10 +7,11 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight, ShoppingCart, CheckCircle, TrendingUpIcon, Plus, Minus, User, ChevronDown, ChevronUp, Clock } from "lucide-react";
+import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight, ShoppingCart, CheckCircle, TrendingUpIcon, Plus, Minus, User, ChevronDown, ChevronUp, Clock, Calendar, CalendarDays } from "lucide-react";
 import { Link } from "wouter";
 import SportIcon from "@/components/SportIcon";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 const trendingSlips: BetSlip[] = [
   {
@@ -926,6 +927,7 @@ export default function Explore() {
   const [selectedTipster, setSelectedTipster] = useState<typeof leaderboardData[0] | null>(null);
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
   const [slipBeforeProfile, setSlipBeforeProfile] = useState<BetSlip | null>(null);
+  const [timePeriod, setTimePeriod] = useState<"weekly" | "monthly" | "ytd">("monthly");
   
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -1172,16 +1174,36 @@ export default function Explore() {
         {/* Leaderboard Section */}
         <section className="py-12 bg-background">
           <div className="container mx-auto px-4">
-            <div className="flex items-center gap-3 mb-8">
-              <div className="rounded-full bg-primary p-2">
-                <Trophy className="h-6 w-6 text-primary-foreground" />
+            <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
+              <div className="flex items-center gap-3">
+                <div className="rounded-full bg-primary p-2">
+                  <Trophy className="h-6 w-6 text-primary-foreground" />
+                </div>
+                <div>
+                  <h2 className="text-3xl font-bold">Top Tipsters</h2>
+                  <p className="text-muted-foreground">
+                    Ranked by win rate and average odds
+                  </p>
+                </div>
               </div>
-              <div>
-                <h2 className="text-3xl font-bold">Top Tipsters</h2>
-                <p className="text-muted-foreground">
-                  Ranked by win rate and average odds
-                </p>
-              </div>
+
+              {/* Time Period Filter */}
+              <Tabs value={timePeriod} onValueChange={(value) => setTimePeriod(value as "weekly" | "monthly" | "ytd")}>
+                <TabsList data-testid="tabs-time-period">
+                  <TabsTrigger value="weekly" data-testid="tab-weekly">
+                    <Calendar className="h-4 w-4 mr-2" />
+                    Weekly
+                  </TabsTrigger>
+                  <TabsTrigger value="monthly" data-testid="tab-monthly">
+                    <CalendarDays className="h-4 w-4 mr-2" />
+                    Monthly
+                  </TabsTrigger>
+                  <TabsTrigger value="ytd" data-testid="tab-ytd">
+                    <Clock className="h-4 w-4 mr-2" />
+                    Year to Date
+                  </TabsTrigger>
+                </TabsList>
+              </Tabs>
             </div>
 
             {/* Top 3 Champions */}
