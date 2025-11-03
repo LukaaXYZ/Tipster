@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
-import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight, ShoppingCart, CheckCircle, TrendingUpIcon, Plus, Minus, User, ChevronDown, ChevronUp, Clock, Calendar, CalendarDays } from "lucide-react";
+import { Flame, Trophy, TrendingUp, Star, Lock, ArrowRight, ShoppingCart, CheckCircle, TrendingUpIcon, Plus, Minus, User, ChevronDown, ChevronUp, Clock, Calendar, CalendarDays, Infinity } from "lucide-react";
 import { Link } from "wouter";
 import SportIcon from "@/components/SportIcon";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -715,135 +715,80 @@ const trendingSlips: BetSlip[] = [
   },
 ];
 
-const leaderboardData = [
-  { 
-    rank: 1, 
-    username: "BetMaster", 
-    winRate: 72, 
-    avgOdds: 4.2,
-    totalSlips: 234, 
-    profit: 12450
-  },
-  { 
-    rank: 2, 
-    username: "ProPredictor", 
-    winRate: 68, 
-    avgOdds: 5.1,
-    totalSlips: 198, 
-    profit: 10230
-  },
-  { 
-    rank: 3, 
-    username: "OddsGuru", 
-    winRate: 65, 
-    avgOdds: 6.8,
-    totalSlips: 276, 
-    profit: 8920
-  },
-  { 
-    rank: 4, 
-    username: "SportsSage", 
-    winRate: 71, 
-    avgOdds: 3.9,
-    totalSlips: 156, 
-    profit: 7840
-  },
-  { 
-    rank: 5, 
-    username: "AllSportsPro", 
-    winRate: 75, 
-    avgOdds: 7.2,
-    totalSlips: 145, 
-    profit: 8200
-  },
-  { 
-    rank: 6, 
-    username: "TipKing", 
-    winRate: 64, 
-    avgOdds: 5.5,
-    totalSlips: 189, 
-    profit: 6550
-  },
-  { 
-    rank: 7, 
-    username: "BetGenius", 
-    winRate: 69, 
-    avgOdds: 4.8,
-    totalSlips: 145, 
-    profit: 5920
-  },
-  { 
-    rank: 8, 
-    username: "ProTipster", 
-    winRate: 68, 
-    avgOdds: 5.2,
-    totalSlips: 156, 
-    profit: 4890
-  },
-  { 
-    rank: 9, 
-    username: "WinStreak", 
-    winRate: 66, 
-    avgOdds: 4.5,
-    totalSlips: 142, 
-    profit: 4320
-  },
-  { 
-    rank: 10, 
-    username: "BetBoss", 
-    winRate: 70, 
-    avgOdds: 5.8,
-    totalSlips: 178, 
-    profit: 4150
-  },
-  { 
-    rank: 11, 
-    username: "OddsKing", 
-    winRate: 63, 
-    avgOdds: 6.2,
-    totalSlips: 134, 
-    profit: 3890
-  },
-  { 
-    rank: 12, 
-    username: "SmartBets", 
-    winRate: 67, 
-    avgOdds: 4.9,
-    totalSlips: 165, 
-    profit: 3740
-  },
-  { 
-    rank: 13, 
-    username: "ParleyPro", 
-    winRate: 64, 
-    avgOdds: 5.6,
-    totalSlips: 147, 
-    profit: 3520
-  },
-  { 
-    rank: 14, 
-    username: "ChampTips", 
-    winRate: 69, 
-    avgOdds: 4.3,
-    totalSlips: 129, 
-    profit: 3390
-  },
-  { 
-    rank: 15, 
-    username: "GoldenPick", 
-    winRate: 62, 
-    avgOdds: 5.4,
-    totalSlips: 156, 
-    profit: 3210
-  },
-  { 
-    rank: 16, 
-    username: "AceTipper", 
-    winRate: 65, 
-    avgOdds: 4.7,
-    totalSlips: 138, 
-    profit: 3050
-  },
+const weeklyLeaderboard = [
+  { rank: 1, username: "AllSportsPro", winRate: 75, avgOdds: 7.2, totalSlips: 12, profit: 890 },
+  { rank: 2, username: "SportsSage", winRate: 71, avgOdds: 3.9, totalSlips: 15, profit: 780 },
+  { rank: 3, username: "BetMaster", winRate: 72, avgOdds: 4.2, totalSlips: 18, profit: 720 },
+  { rank: 4, username: "BetBoss", winRate: 70, avgOdds: 5.8, totalSlips: 14, profit: 650 },
+  { rank: 5, username: "ChampTips", winRate: 69, avgOdds: 4.3, totalSlips: 16, profit: 580 },
+  { rank: 6, username: "BetGenius", winRate: 69, avgOdds: 4.8, totalSlips: 11, profit: 540 },
+  { rank: 7, username: "ProTipster", winRate: 68, avgOdds: 5.2, totalSlips: 13, profit: 490 },
+  { rank: 8, username: "ProPredictor", winRate: 68, avgOdds: 5.1, totalSlips: 10, profit: 450 },
+  { rank: 9, username: "SmartBets", winRate: 67, avgOdds: 4.9, totalSlips: 14, profit: 420 },
+  { rank: 10, username: "WinStreak", winRate: 66, avgOdds: 4.5, totalSlips: 12, profit: 380 },
+  { rank: 11, username: "OddsGuru", winRate: 65, avgOdds: 6.8, totalSlips: 9, profit: 360 },
+  { rank: 12, username: "AceTipper", winRate: 65, avgOdds: 4.7, totalSlips: 11, profit: 340 },
+  { rank: 13, username: "TipKing", winRate: 64, avgOdds: 5.5, totalSlips: 13, profit: 320 },
+  { rank: 14, username: "ParleyPro", winRate: 64, avgOdds: 5.6, totalSlips: 10, profit: 290 },
+  { rank: 15, username: "OddsKing", winRate: 63, avgOdds: 6.2, totalSlips: 8, profit: 270 },
+  { rank: 16, username: "GoldenPick", winRate: 62, avgOdds: 5.4, totalSlips: 12, profit: 250 },
+];
+
+const monthlyLeaderboard = [
+  { rank: 1, username: "BetMaster", winRate: 72, avgOdds: 4.2, totalSlips: 52, profit: 3200 },
+  { rank: 2, username: "AllSportsPro", winRate: 75, avgOdds: 7.2, totalSlips: 48, profit: 2950 },
+  { rank: 3, username: "SportsSage", winRate: 71, avgOdds: 3.9, totalSlips: 56, profit: 2740 },
+  { rank: 4, username: "ProPredictor", winRate: 68, avgOdds: 5.1, totalSlips: 49, profit: 2580 },
+  { rank: 5, username: "ChampTips", winRate: 69, avgOdds: 4.3, totalSlips: 45, profit: 2420 },
+  { rank: 6, username: "BetGenius", winRate: 69, avgOdds: 4.8, totalSlips: 42, profit: 2180 },
+  { rank: 7, username: "BetBoss", winRate: 70, avgOdds: 5.8, totalSlips: 51, profit: 2050 },
+  { rank: 8, username: "ProTipster", winRate: 68, avgOdds: 5.2, totalSlips: 44, profit: 1920 },
+  { rank: 9, username: "OddsGuru", winRate: 65, avgOdds: 6.8, totalSlips: 38, profit: 1780 },
+  { rank: 10, username: "SmartBets", winRate: 67, avgOdds: 4.9, totalSlips: 47, profit: 1650 },
+  { rank: 11, username: "WinStreak", winRate: 66, avgOdds: 4.5, totalSlips: 43, profit: 1540 },
+  { rank: 12, username: "TipKing", winRate: 64, avgOdds: 5.5, totalSlips: 41, profit: 1430 },
+  { rank: 13, username: "AceTipper", winRate: 65, avgOdds: 4.7, totalSlips: 39, profit: 1320 },
+  { rank: 14, username: "ParleyPro", winRate: 64, avgOdds: 5.6, totalSlips: 37, profit: 1210 },
+  { rank: 15, username: "OddsKing", winRate: 63, avgOdds: 6.2, totalSlips: 35, profit: 1120 },
+  { rank: 16, username: "GoldenPick", winRate: 62, avgOdds: 5.4, totalSlips: 40, profit: 1050 },
+];
+
+const ytdLeaderboard = [
+  { rank: 1, username: "BetMaster", winRate: 72, avgOdds: 4.2, totalSlips: 189, profit: 9850 },
+  { rank: 2, username: "ProPredictor", winRate: 68, avgOdds: 5.1, totalSlips: 165, profit: 8640 },
+  { rank: 3, username: "AllSportsPro", winRate: 75, avgOdds: 7.2, totalSlips: 142, profit: 7920 },
+  { rank: 4, username: "OddsGuru", winRate: 65, avgOdds: 6.8, totalSlips: 198, profit: 7450 },
+  { rank: 5, username: "SportsSage", winRate: 71, avgOdds: 3.9, totalSlips: 134, profit: 6780 },
+  { rank: 6, username: "TipKing", winRate: 64, avgOdds: 5.5, totalSlips: 156, profit: 5920 },
+  { rank: 7, username: "BetGenius", winRate: 69, avgOdds: 4.8, totalSlips: 128, profit: 5340 },
+  { rank: 8, username: "BetBoss", winRate: 70, avgOdds: 5.8, totalSlips: 145, profit: 4780 },
+  { rank: 9, username: "ProTipster", winRate: 68, avgOdds: 5.2, totalSlips: 137, profit: 4420 },
+  { rank: 10, username: "SmartBets", winRate: 67, avgOdds: 4.9, totalSlips: 149, profit: 3950 },
+  { rank: 11, username: "WinStreak", winRate: 66, avgOdds: 4.5, totalSlips: 124, profit: 3680 },
+  { rank: 12, username: "ChampTips", winRate: 69, avgOdds: 4.3, totalSlips: 116, profit: 3420 },
+  { rank: 13, username: "ParleyPro", winRate: 64, avgOdds: 5.6, totalSlips: 132, profit: 3180 },
+  { rank: 14, username: "OddsKing", winRate: 63, avgOdds: 6.2, totalSlips: 121, profit: 2940 },
+  { rank: 15, username: "GoldenPick", winRate: 62, avgOdds: 5.4, totalSlips: 139, profit: 2750 },
+  { rank: 16, username: "AceTipper", winRate: 65, avgOdds: 4.7, totalSlips: 127, profit: 2580 },
+];
+
+const allTimeLeaderboard = [
+  { rank: 1, username: "BetMaster", winRate: 72, avgOdds: 4.2, totalSlips: 234, profit: 12450 },
+  { rank: 2, username: "ProPredictor", winRate: 68, avgOdds: 5.1, totalSlips: 198, profit: 10230 },
+  { rank: 3, username: "OddsGuru", winRate: 65, avgOdds: 6.8, totalSlips: 276, profit: 8920 },
+  { rank: 4, username: "SportsSage", winRate: 71, avgOdds: 3.9, totalSlips: 156, profit: 7840 },
+  { rank: 5, username: "AllSportsPro", winRate: 75, avgOdds: 7.2, totalSlips: 145, profit: 8200 },
+  { rank: 6, username: "TipKing", winRate: 64, avgOdds: 5.5, totalSlips: 189, profit: 6550 },
+  { rank: 7, username: "BetGenius", winRate: 69, avgOdds: 4.8, totalSlips: 145, profit: 5920 },
+  { rank: 8, username: "ProTipster", winRate: 68, avgOdds: 5.2, totalSlips: 156, profit: 4890 },
+  { rank: 9, username: "WinStreak", winRate: 66, avgOdds: 4.5, totalSlips: 142, profit: 4320 },
+  { rank: 10, username: "BetBoss", winRate: 70, avgOdds: 5.8, totalSlips: 178, profit: 4150 },
+  { rank: 11, username: "OddsKing", winRate: 63, avgOdds: 6.2, totalSlips: 134, profit: 3890 },
+  { rank: 12, username: "SmartBets", winRate: 67, avgOdds: 4.9, totalSlips: 165, profit: 3740 },
+  { rank: 13, username: "ParleyPro", winRate: 64, avgOdds: 5.6, totalSlips: 147, profit: 3520 },
+  { rank: 14, username: "ChampTips", winRate: 69, avgOdds: 4.3, totalSlips: 129, profit: 3390 },
+  { rank: 15, username: "GoldenPick", winRate: 62, avgOdds: 5.4, totalSlips: 156, profit: 3210 },
+  { rank: 16, username: "AceTipper", winRate: 65, avgOdds: 4.7, totalSlips: 138, profit: 3050 },
 ];
 
 function CompactSlipCard({ slip }: { slip: BetSlip }) {
@@ -924,10 +869,10 @@ export default function Explore() {
   const [selectedSlip, setSelectedSlip] = useState<BetSlip | null>(null);
   const [showAllLeaders, setShowAllLeaders] = useState(false);
   const [visibleSlipRows, setVisibleSlipRows] = useState(1);
-  const [selectedTipster, setSelectedTipster] = useState<typeof leaderboardData[0] | null>(null);
+  const [selectedTipster, setSelectedTipster] = useState<typeof weeklyLeaderboard[0] | null>(null);
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
   const [slipBeforeProfile, setSlipBeforeProfile] = useState<BetSlip | null>(null);
-  const [timePeriod, setTimePeriod] = useState<"weekly" | "monthly" | "ytd">("monthly");
+  const [timePeriod, setTimePeriod] = useState<"weekly" | "monthly" | "ytd" | "all">("weekly");
   
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -946,6 +891,17 @@ export default function Explore() {
     }
   };
 
+  const getLeaderboardData = () => {
+    switch (timePeriod) {
+      case "weekly": return weeklyLeaderboard;
+      case "monthly": return monthlyLeaderboard;
+      case "ytd": return ytdLeaderboard;
+      case "all": return allTimeLeaderboard;
+      default: return weeklyLeaderboard;
+    }
+  };
+
+  const leaderboardData = getLeaderboardData();
   const displayedLeaders = showAllLeaders ? leaderboardData : leaderboardData.slice(0, 8);
   const slipsPerRow = 6;
   const displayedSlips = trendingSlips.slice(0, visibleSlipRows * slipsPerRow);
@@ -1188,7 +1144,7 @@ export default function Explore() {
               </div>
 
               {/* Time Period Filter */}
-              <Tabs value={timePeriod} onValueChange={(value) => setTimePeriod(value as "weekly" | "monthly" | "ytd")}>
+              <Tabs value={timePeriod} onValueChange={(value) => setTimePeriod(value as "weekly" | "monthly" | "ytd" | "all")}>
                 <TabsList data-testid="tabs-time-period">
                   <TabsTrigger value="weekly" data-testid="tab-weekly">
                     <Calendar className="h-4 w-4 mr-2" />
@@ -1201,6 +1157,10 @@ export default function Explore() {
                   <TabsTrigger value="ytd" data-testid="tab-ytd">
                     <Clock className="h-4 w-4 mr-2" />
                     Year to Date
+                  </TabsTrigger>
+                  <TabsTrigger value="all" data-testid="tab-all">
+                    <Infinity className="h-4 w-4 mr-2" />
+                    All Time
                   </TabsTrigger>
                 </TabsList>
               </Tabs>
