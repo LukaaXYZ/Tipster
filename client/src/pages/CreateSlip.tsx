@@ -1001,7 +1001,7 @@ export default function CreateSlip() {
                                 </div>
 
                                 {/* Right side - Odds buttons with 1x2 label above Draw */}
-                                <div className="flex items-end gap-0 md:gap-2 shrink-0">
+                                <div className="flex items-center gap-0 md:gap-2 shrink-0">
                                   {/* Home Win */}
                                   <div className="flex flex-col gap-1 md:gap-2">
                                     <div className="h-3 md:h-4"></div>
@@ -1052,7 +1052,7 @@ export default function CreateSlip() {
                                   {/* Additional Bets Indicator - Clickable */}
                                   <Badge 
                                     variant="secondary" 
-                                    className="mb-1.5 md:mb-2 cursor-pointer hover-elevate active-elevate-2 text-[11px] md:text-xs px-1 md:px-2 py-0.5 shrink-0 ml-0.5"
+                                    className="cursor-pointer hover-elevate active-elevate-2 text-[11px] md:text-xs px-1 md:px-2 py-0.5 shrink-0 ml-0.5"
                                     onClick={() => handleGameClick(game)}
                                     data-testid={`badge-additional-bets-${game.id}`}
                                   >
