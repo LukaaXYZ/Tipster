@@ -642,9 +642,9 @@ export default function CreateSlip() {
             <div className="container mx-auto px-2 md:px-4 py-3 md:py-8">
               <div className="max-w-4xl mx-auto space-y-3 md:space-y-6">
                 {/* Mobile Sports Selector (only visible on mobile) */}
-                <div className="md:hidden">
-                  <h3 className="text-xs font-semibold text-muted-foreground mb-2">Top Sports</h3>
-                  <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+                <div className="md:hidden -mx-2">
+                  <h3 className="text-xs font-semibold text-muted-foreground mb-2 px-2">Top Sports</h3>
+                  <div className="flex gap-2 overflow-x-auto pb-2 px-2 scrollbar-hide">
                     {/* Soccer */}
                     <Button
                       size="sm"
@@ -717,7 +717,7 @@ export default function CreateSlip() {
                   {/* League Selector for Soccer */}
                   {selectedChampionship.sport === 'soccer' && (
                     <div className="mt-2">
-                      <div className="flex gap-1.5 overflow-x-auto pb-2 scrollbar-hide">
+                      <div className="flex gap-1.5 overflow-x-auto pb-2 px-2 scrollbar-hide">
                         <Badge
                           variant={selectedChampionship.id === 'premier-league' ? 'default' : 'secondary'}
                           className="flex-shrink-0 cursor-pointer px-2.5 py-1 text-xs"
@@ -1001,18 +1001,18 @@ export default function CreateSlip() {
                                 </div>
 
                                 {/* Right side - Odds buttons with 1x2 label above Draw */}
-                                <div className="flex items-end gap-1 md:gap-2">
+                                <div className="flex items-end gap-0.5 md:gap-2">
                                   {/* Home Win */}
                                   <div className="flex flex-col gap-1 md:gap-2">
                                     <div className="h-3 md:h-4"></div>
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="w-[70px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-1 md:px-2"
+                                      className="w-[62px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2"
                                       onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
                                       data-testid={`button-odds-home-${game.id}`}
                                     >
-                                      <span className="text-[10px] md:text-xs text-muted-foreground truncate w-full text-center">{game.homeTeam.abbr}</span>
+                                      <span className="text-[9px] md:text-xs text-muted-foreground truncate w-full text-center">{game.homeTeam.abbr}</span>
                                       <span className="text-xs md:text-sm font-semibold text-primary">{game.homeOdds.toFixed(2)}</span>
                                     </Button>
                                   </div>
@@ -1020,15 +1020,15 @@ export default function CreateSlip() {
                                   {/* Draw (if applicable) with 1x2 label above */}
                                   {game.drawOdds && (
                                     <div className="flex flex-col items-center gap-1 md:gap-2">
-                                      <div className="text-[10px] md:text-xs text-muted-foreground h-3 md:h-4 flex items-center">1x2</div>
+                                      <div className="text-[9px] md:text-xs text-muted-foreground h-3 md:h-4 flex items-center">1x2</div>
                                       <Button
                                         variant="outline"
                                         size="sm"
-                                        className="w-[70px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-1 md:px-2"
+                                        className="w-[62px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2"
                                         onClick={() => handleOddsClick(game, 'draw', game.drawOdds!)}
                                         data-testid={`button-odds-draw-${game.id}`}
                                       >
-                                        <span className="text-[10px] md:text-xs text-muted-foreground">Draw</span>
+                                        <span className="text-[9px] md:text-xs text-muted-foreground">Draw</span>
                                         <span className="text-xs md:text-sm font-semibold text-primary">{game.drawOdds.toFixed(2)}</span>
                                       </Button>
                                     </div>
@@ -1040,11 +1040,11 @@ export default function CreateSlip() {
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="w-[70px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-1 md:px-2"
+                                      className="w-[62px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2"
                                       onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
                                       data-testid={`button-odds-away-${game.id}`}
                                     >
-                                      <span className="text-[10px] md:text-xs text-muted-foreground truncate w-full text-center">{game.awayTeam.abbr}</span>
+                                      <span className="text-[9px] md:text-xs text-muted-foreground truncate w-full text-center">{game.awayTeam.abbr}</span>
                                       <span className="text-xs md:text-sm font-semibold text-primary">{game.awayOdds.toFixed(2)}</span>
                                     </Button>
                                   </div>
@@ -1052,7 +1052,7 @@ export default function CreateSlip() {
                                   {/* Additional Bets Indicator - Clickable */}
                                   <Badge 
                                     variant="secondary" 
-                                    className="mb-1.5 md:mb-2 cursor-pointer hover-elevate active-elevate-2 text-[10px] md:text-xs px-1.5 md:px-2"
+                                    className="mb-1.5 md:mb-2 cursor-pointer hover-elevate active-elevate-2 text-[9px] md:text-xs px-1 md:px-2 py-0.5"
                                     onClick={() => handleGameClick(game)}
                                     data-testid={`badge-additional-bets-${game.id}`}
                                   >
