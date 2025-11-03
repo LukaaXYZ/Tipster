@@ -961,9 +961,9 @@ export default function CreateSlip() {
                               className="pb-3"
                               data-testid={`game-${game.id}`}
                             >
-                              <div className="flex items-start justify-between gap-2 md:gap-6">
+                              <div className="flex items-start gap-2 md:gap-6">
                                 {/* Left side - Time and Teams */}
-                                <div className="flex-1 space-y-1 md:space-y-2">
+                                <div className="flex-1 min-w-0 space-y-1 md:space-y-2">
                                   <div className="flex items-center gap-2 text-xs md:text-sm text-muted-foreground">
                                     <span className="hidden md:inline">{game.time}</span>
                                     <span className="md:hidden text-[10px]">{game.time.split(' ').slice(-2).join(' ')}</span>
@@ -975,7 +975,7 @@ export default function CreateSlip() {
                                     className="flex items-center gap-1.5 md:gap-2 hover-elevate active-elevate-2 rounded-md p-1 -ml-1 w-full text-left"
                                     data-testid={`button-home-team-${game.id}`}
                                   >
-                                    <Avatar className="h-5 w-5 md:h-6 md:w-6">
+                                    <Avatar className="h-5 w-5 md:h-6 md:w-6 shrink-0">
                                       <AvatarImage src={game.homeTeam.logo} alt={game.homeTeam.name} />
                                       <AvatarFallback className="text-[10px] md:text-xs">
                                         {game.homeTeam.abbr}
@@ -990,7 +990,7 @@ export default function CreateSlip() {
                                     className="flex items-center gap-1.5 md:gap-2 hover-elevate active-elevate-2 rounded-md p-1 -ml-1 w-full text-left"
                                     data-testid={`button-away-team-${game.id}`}
                                   >
-                                    <Avatar className="h-5 w-5 md:h-6 md:w-6">
+                                    <Avatar className="h-5 w-5 md:h-6 md:w-6 shrink-0">
                                       <AvatarImage src={game.awayTeam.logo} alt={game.awayTeam.name} />
                                       <AvatarFallback className="text-[10px] md:text-xs">
                                         {game.awayTeam.abbr}
@@ -1001,7 +1001,7 @@ export default function CreateSlip() {
                                 </div>
 
                                 {/* Right side - Odds buttons with 1x2 label above Draw */}
-                                <div className="flex items-end gap-0 md:gap-2">
+                                <div className="flex items-end gap-0 md:gap-2 shrink-0">
                                   {/* Home Win */}
                                   <div className="flex flex-col gap-1 md:gap-2">
                                     <div className="h-3 md:h-4"></div>
