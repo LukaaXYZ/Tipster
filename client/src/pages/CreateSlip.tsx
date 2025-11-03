@@ -13,9 +13,10 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
-import { Plus, Trash2, ChevronUp, ChevronDown, ArrowLeft, Search, X } from "lucide-react";
+import { Plus, Trash2, ChevronUp, ChevronDown, ArrowLeft, Search, X, ShoppingCart } from "lucide-react";
 import { GiSoccerBall, GiTennisBall, GiBasketballBall, GiBaseballBat, GiAmericanFootballBall, GiHockey } from "react-icons/gi";
 
 interface BetLeg {
@@ -305,6 +306,7 @@ export default function CreateSlip() {
   const [legs, setLegs] = useState<BetLeg[]>([]);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
   const [showSuccessDialog, setShowSuccessDialog] = useState(false);
+  const [isMobileBetSlipOpen, setIsMobileBetSlipOpen] = useState(false);
   
   // Mock user authentication check - replace with actual auth later
   const [isUserRegistered, setIsUserRegistered] = useState(true);
@@ -981,9 +983,9 @@ export default function CreateSlip() {
           </div>
         </div>
 
-        {/* Right Sidebar - Bet Slip */}
+        {/* Right Sidebar - Bet Slip (Desktop only) */}
           {legs.length > 0 && (
-            <aside className="w-96 border-l bg-card flex flex-col h-full">
+            <aside className="hidden md:flex w-96 border-l bg-card flex-col h-full">
               {/* Fixed Header */}
               <div className="border-b bg-card p-4">
                 {/* Header */}
@@ -1262,6 +1264,159 @@ export default function CreateSlip() {
           </DialogFooter>
         </DialogContent>
       </Dialog>
+
+      {/* Mobile Bet Slip Button (only visible on mobile) */}
+      {legs.length > 0 && (
+        <div className="md:hidden fixed bottom-4 left-1/2 -translate-x-1/2 z-50">
+          <Button 
+            size="lg"
+            onClick={() => setIsMobileBetSlipOpen(true)}
+            className="shadow-lg gap-2"
+            data-testid="button-mobile-bet-slip"
+          >
+            <ShoppingCart className="h-5 w-5" />
+            Bet Slip
+            <Badge variant="secondary" className="ml-1">
+              {legs.length}
+            </Badge>
+          </Button>
+        </div>
+      )}
+
+      {/* Mobile Bet Slip Sheet */}
+      <Sheet open={isMobileBetSlipOpen} onOpenChange={setIsMobileBetSlipOpen}>
+        <SheetContent side="bottom" className="h-[85vh] p-0 flex flex-col">
+          <SheetHeader className="border-b p-4">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2">
+                <SheetTitle>Bet Slip</SheetTitle>
+                <Badge variant="secondary" className="text-xs">
+                  {legs.length}
+                </Badge>
+              </div>
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={clearAllLegs}
+                data-testid="button-mobile-close-bet-slip"
+                className="h-8 w-8"
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+          </SheetHeader>
+
+          {/* Scrollable Bet Legs */}
+          <div className="flex-1 overflow-y-auto p-4">
+            <div className="space-y-3">
+              {Object.entries(
+                legs.reduce((acc, leg) => {
+                  if (!acc[leg.event]) {
+                    acc[leg.event] = [];
+                  }
+                  acc[leg.event].push(leg);
+                  return acc;
+                }, {} as Record<string, BetLeg[]>)
+              ).map(([event, eventLegs]) => (
+                <Card key={event}>
+                  <CardContent className="p-4">
+                    {/* Match Info */}
+                    <div className="flex items-start justify-between mb-3">
+                      <div className="flex-1">
+                        <span className="text-sm font-medium text-muted-foreground">{event}</span>
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-6 w-6 -mt-1"
+                        onClick={() => {
+                          eventLegs.forEach(leg => removeLeg(leg.id));
+                        }}
+                        data-testid={`button-mobile-remove-match-${event}`}
+                      >
+                        <X className="h-3 w-3" />
+                      </Button>
+                    </div>
+
+                    {/* Selections */}
+                    <div className="space-y-3">
+                      {eventLegs.map((leg, index) => (
+                        <div key={leg.id}>
+                          {index > 0 && (
+                            <div className="border-t border-dotted border-muted my-3"></div>
+                          )}
+                          <div className="space-y-1">
+                            <div className="text-xs text-muted-foreground">
+                              {leg.selection.includes('to win') ? '1x2' : 
+                               leg.selection.includes('Draw No Bet') ? 'Draw No Bet' :
+                               leg.selection.includes('Double Chance') ? 'Double Chance' : 
+                               'Bet Type'}
+                            </div>
+                            <div className="flex items-center justify-between">
+                              <span className="text-sm font-semibold">{leg.selection}</span>
+                              <span className="text-sm font-semibold text-primary">{leg.odds.toFixed(2)}</span>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Fixed Footer */}
+          <div className="border-t bg-card p-4 space-y-4">
+            {/* Summary */}
+            <Card>
+              <CardContent className="p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm font-medium">Combined Odds</span>
+                  <Badge variant="secondary" className="text-sm">
+                    {calculateCombinedOdds().toFixed(2)}x
+                  </Badge>
+                </div>
+                
+                {/* Price Input */}
+                <div className="space-y-2">
+                  <Label htmlFor="mobile-listing-price" className="text-sm font-medium">
+                    Listing Price
+                  </Label>
+                  <div className="relative">
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
+                    <Input
+                      id="mobile-listing-price"
+                      type="number"
+                      placeholder="0.00"
+                      value={price}
+                      onChange={(e) => setPrice(e.target.value)}
+                      className="pl-7"
+                      min="0"
+                      step="0.01"
+                      data-testid="input-mobile-listing-price"
+                    />
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Action Button */}
+            <Button 
+              className="w-full" 
+              size="lg" 
+              onClick={() => {
+                setIsMobileBetSlipOpen(false);
+                handleListSlip();
+              }}
+              data-testid="button-mobile-list-slip"
+              disabled={!price || parseFloat(price) <= 0}
+            >
+              List Bet Slip for Sale
+            </Button>
+          </div>
+        </SheetContent>
+      </Sheet>
     </div>
   );
 }
