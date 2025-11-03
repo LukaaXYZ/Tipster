@@ -1184,9 +1184,16 @@ export default function Explore() {
               </div>
             </div>
 
-            {/* Top 3 Champions */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
-              {displayedLeaders.slice(0, 3).map((tipster) => {
+            {/* Top 3 Podium */}
+            <div className="flex items-end justify-center gap-3 mb-8 max-w-3xl mx-auto">
+              {/* Podium order: 2nd, 1st, 3rd */}
+              {[
+                displayedLeaders[1], // 2nd place
+                displayedLeaders[0], // 1st place (center, elevated)
+                displayedLeaders[2], // 3rd place
+              ].map((tipster, index) => {
+                if (!tipster) return null;
+                
                 const getRankBadgeColor = (rank: number) => {
                   if (rank === 1) return "bg-gradient-to-br from-yellow-400 to-yellow-600";
                   if (rank === 2) return "bg-gradient-to-br from-gray-300 to-gray-500";
@@ -1201,60 +1208,63 @@ export default function Explore() {
                   return "th";
                 };
 
+                // Different heights for podium effect
+                const getPodiumHeight = (rank: number) => {
+                  if (rank === 1) return "mt-0"; // Highest (no margin top)
+                  if (rank === 2) return "mt-8"; // Medium
+                  if (rank === 3) return "mt-12"; // Lowest
+                  return "mt-12";
+                };
+
                 return (
                   <Card 
                     key={tipster.rank}
-                    className="hover-elevate cursor-pointer relative"
+                    className={`hover-elevate cursor-pointer relative flex-1 max-w-[200px] ${getPodiumHeight(tipster.rank)}`}
                     onClick={() => {
                       setSelectedTipster(tipster);
                       setIsProfileDialogOpen(true);
                     }}
                     data-testid={`card-champion-${tipster.rank}`}
                   >
-                    <CardContent className="p-6 text-center">
-                      {/* Rank Badge - Top Left */}
-                      <div className="absolute top-3 left-3">
-                        <div className={`${getRankBadgeColor(tipster.rank)} text-white rounded-full w-10 h-10 flex items-center justify-center font-bold shadow-lg text-sm`}>
-                          {tipster.rank}<sup className="text-[10px]">{getRankSuffix(tipster.rank)}</sup>
+                    <CardContent className="p-4 text-center">
+                      {/* Rank Badge - Centered at top */}
+                      <div className="flex justify-center mb-3">
+                        <div className={`${getRankBadgeColor(tipster.rank)} text-white rounded-full w-8 h-8 flex items-center justify-center font-bold shadow-lg text-xs`}>
+                          {tipster.rank}<sup className="text-[8px]">{getRankSuffix(tipster.rank)}</sup>
                         </div>
                       </div>
 
                       {/* Avatar */}
-                      <div className="mt-2 mb-4 flex justify-center">
-                        <Avatar className="h-20 w-20">
-                          <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
+                      <div className="mb-3 flex justify-center">
+                        <Avatar className={tipster.rank === 1 ? "h-16 w-16" : "h-14 w-14"}>
+                          <AvatarFallback className={`${tipster.rank === 1 ? 'text-xl' : 'text-lg'} bg-primary text-primary-foreground`}>
                             {tipster.username.slice(0, 2).toUpperCase()}
                           </AvatarFallback>
                         </Avatar>
                       </div>
 
                       {/* Name */}
-                      <h3 className="text-xl font-bold mb-1" data-testid={`text-champion-${tipster.rank}`}>
+                      <h3 className={`${tipster.rank === 1 ? 'text-base' : 'text-sm'} font-bold mb-1 truncate`} data-testid={`text-champion-${tipster.rank}`}>
                         {tipster.username}
                       </h3>
-                      <p className="text-sm text-muted-foreground mb-4">{tipster.totalSlips} slips</p>
 
-                      {/* Stats Grid */}
-                      <div className="grid grid-cols-3 gap-3 mb-4">
-                        <div>
-                          <p className="text-xs text-muted-foreground mb-1">Slips</p>
-                          <p className="text-lg font-bold">{tipster.totalSlips}</p>
+                      {/* Key Stats - Condensed */}
+                      <div className="space-y-1.5 mb-3">
+                        <div className="flex items-center justify-center gap-1 text-xs">
+                          <span className="text-green-600 font-bold">{tipster.winRate}%</span>
+                          <span className="text-muted-foreground">win</span>
                         </div>
-                        <div>
-                          <p className="text-xs text-muted-foreground mb-1">Win</p>
-                          <p className="text-lg font-bold text-green-600">{tipster.winRate}%</p>
-                        </div>
-                        <div>
-                          <p className="text-xs text-muted-foreground mb-1">Avg</p>
-                          <p className="text-lg font-bold text-primary">{tipster.avgOdds}x</p>
+                        <div className="flex items-center justify-center gap-1 text-xs">
+                          <span className="text-primary font-bold">{tipster.avgOdds}x</span>
+                          <span className="text-muted-foreground">avg</span>
                         </div>
                       </div>
 
-                      {/* Profile Button */}
+                      {/* Profile Button - Compact */}
                       <Button 
                         variant="outline" 
                         size="sm" 
-                        className="w-full" 
+                        className="w-full text-xs h-7" 
                         data-testid={`button-profile-${tipster.rank}`}
                         onClick={(e) => {
                           e.stopPropagation();
@@ -1262,7 +1272,7 @@ export default function Explore() {
                           setIsProfileDialogOpen(true);
                         }}
                       >
-                        Profile
+                        View
                       </Button>
                     </CardContent>
                   </Card>
