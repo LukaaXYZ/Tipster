@@ -6,10 +6,10 @@ export default function Header() {
   const [location] = useLocation();
 
   const navItems = [
-    { path: "/explore", label: "Explore" },
-    { path: "/create", label: "Create Slip" },
-    { path: "/profile", label: "Profile" },
-    { path: "/wallet", label: "Wallet" },
+    { path: "/explore", label: "Explore", mobileLabel: "Explore", isSpecial: false },
+    { path: "/create", label: "Create Slip", mobileLabel: "Create", isSpecial: false },
+    { path: "/wallet", label: "Wallet", mobileLabel: "Wallet", isSpecial: false },
+    { path: "/profile", label: "Profile", mobileLabel: "Me", isSpecial: true },
   ];
 
   return (
@@ -25,18 +25,20 @@ export default function Header() {
           </Link>
 
           {/* Navigation - Always visible */}
-          <nav className="flex items-center gap-0.5 md:gap-1 flex-1 justify-end">
+          <nav className="flex items-center gap-1 md:gap-1 flex-1 justify-end">
             {navItems.map((item) => (
               <Link key={item.path} href={item.path} data-testid={`link-nav-${item.label.toLowerCase().replace(" ", "-")}`}>
                 <Button
-                  variant={location === item.path ? "secondary" : "ghost"}
+                  variant={
+                    item.isSpecial 
+                      ? (location === item.path ? "default" : "outline")
+                      : (location === item.path ? "secondary" : "ghost")
+                  }
                   size="sm"
-                  className="text-[10px] md:text-sm px-2 md:px-3"
+                  className="text-xs md:text-sm px-2.5 md:px-3 min-h-9"
                 >
                   <span className="hidden sm:inline">{item.label}</span>
-                  <span className="sm:hidden">
-                    {item.label === "Create Slip" ? "Create" : item.label === "Profile" ? "Me" : item.label}
-                  </span>
+                  <span className="sm:hidden">{item.mobileLabel}</span>
                 </Button>
               </Link>
             ))}
