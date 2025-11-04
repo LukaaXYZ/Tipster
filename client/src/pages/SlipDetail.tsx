@@ -101,45 +101,47 @@ export default function SlipDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
             <div>
-              {/* Creator Info */}
-              <Card className="mb-6">
-                <CardContent className="p-4">
-                  <div className="flex items-center gap-4">
-                    <Avatar className="h-16 w-16">
-                      <AvatarFallback className="bg-primary text-primary-foreground text-xl">
-                        {mockSlipDetails.creator.username.slice(0, 2).toUpperCase()}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="flex-1">
-                      <p className="font-semibold text-lg mb-1" data-testid="text-creator-name">
-                        {mockSlipDetails.creator.username}
-                      </p>
-                      <div className="flex items-center gap-4 text-sm">
-                        <div className="flex items-center gap-1">
-                          <Star className="h-4 w-4 fill-yellow-500 text-yellow-500" />
-                          <span className="font-medium">{mockSlipDetails.creator.rating}</span>
-                        </div>
-                        <div>
-                          <span className="text-muted-foreground">Win Rate: </span>
-                          <span className="font-semibold">{mockSlipDetails.creator.winRate}%</span>
-                        </div>
-                        <div>
-                          <span className="text-muted-foreground">Total Slips: </span>
-                          <span className="font-semibold">{mockSlipDetails.creator.totalSlips}</span>
+              {/* Creator Info - Only show for other people's slips */}
+              {!isOwnSlip && (
+                <Card className="mb-6">
+                  <CardContent className="p-4">
+                    <div className="flex items-center gap-4">
+                      <Avatar className="h-16 w-16">
+                        <AvatarFallback className="bg-primary text-primary-foreground text-xl">
+                          {mockSlipDetails.creator.username.slice(0, 2).toUpperCase()}
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="flex-1">
+                        <p className="font-semibold text-lg mb-1" data-testid="text-creator-name">
+                          {mockSlipDetails.creator.username}
+                        </p>
+                        <div className="flex items-center gap-4 text-sm">
+                          <div className="flex items-center gap-1">
+                            <Star className="h-4 w-4 fill-yellow-500 text-yellow-500" />
+                            <span className="font-medium">{mockSlipDetails.creator.rating}</span>
+                          </div>
+                          <div>
+                            <span className="text-muted-foreground">Win Rate: </span>
+                            <span className="font-semibold">{mockSlipDetails.creator.winRate}%</span>
+                          </div>
+                          <div>
+                            <span className="text-muted-foreground">Total Slips: </span>
+                            <span className="font-semibold">{mockSlipDetails.creator.totalSlips}</span>
+                          </div>
                         </div>
                       </div>
+                      <Button 
+                        variant="outline" 
+                        size="sm" 
+                        data-testid="button-view-profile"
+                        onClick={() => setIsProfileDialogOpen(true)}
+                      >
+                        View Profile
+                      </Button>
                     </div>
-                    <Button 
-                      variant="outline" 
-                      size="sm" 
-                      data-testid="button-view-profile"
-                      onClick={() => setIsProfileDialogOpen(true)}
-                    >
-                      View Profile
-                    </Button>
-                  </div>
-                </CardContent>
-              </Card>
+                  </CardContent>
+                </Card>
+              )}
 
               <div className="flex items-center gap-2 mb-3 flex-wrap">
                 {mockSlipDetails.isTrending && (
