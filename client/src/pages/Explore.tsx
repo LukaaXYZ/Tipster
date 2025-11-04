@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import BetSlipCard, { BetSlip } from "@/components/BetSlipCard";
-import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -867,7 +866,6 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
 }
 
 export default function Explore() {
-  const { t } = useLanguage();
   const [selectedSlip, setSelectedSlip] = useState<BetSlip | null>(null);
   const [showAllLeaders, setShowAllLeaders] = useState(false);
   const [visibleSlipRows, setVisibleSlipRows] = useState(1);
@@ -954,7 +952,7 @@ export default function Explore() {
                 <Flame className="h-6 w-6 text-white" />
               </div>
               <div>
-                <h2 className="text-3xl font-bold">{t("explore.trendingSlips")}</h2>
+                <h2 className="text-3xl font-bold">Trending Bet Slips</h2>
                 <p className="text-muted-foreground">
                   Hot picks with the most purchases today
                 </p>
@@ -1138,7 +1136,7 @@ export default function Explore() {
                   <Trophy className="h-6 w-6 text-primary-foreground" />
                 </div>
                 <div>
-                  <h2 className="text-3xl font-bold">{t("explore.topTipsters")}</h2>
+                  <h2 className="text-3xl font-bold">Top Tipsters</h2>
                   <p className="text-muted-foreground">
                     Ranked by win rate and average odds
                   </p>

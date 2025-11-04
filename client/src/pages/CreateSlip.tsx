@@ -2,7 +2,6 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -299,7 +298,6 @@ const mockChampionships: Championship[] = [
 ];
 
 export default function CreateSlip() {
-  const { t } = useLanguage();
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const [title, setTitle] = useState("");
@@ -1030,7 +1028,7 @@ export default function CreateSlip() {
                                         onClick={() => handleOddsClick(game, 'draw', game.drawOdds!)}
                                         data-testid={`button-odds-draw-${game.id}`}
                                       >
-                                        <span className="text-[9px] md:text-xs text-muted-foreground">{t("create.draw")}</span>
+                                        <span className="text-[9px] md:text-xs text-muted-foreground">Draw</span>
                                         <span className="text-xs md:text-sm font-semibold text-primary">{game.drawOdds.toFixed(2)}</span>
                                       </Button>
                                     </div>
@@ -1099,7 +1097,7 @@ export default function CreateSlip() {
                 {/* Header */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <h2 className="text-lg font-semibold">{t("create.yourSlip")}</h2>
+                    <h2 className="text-lg font-semibold">Bet Slip</h2>
                     <Badge variant="secondary" className="text-xs">
                       {legs.length}
                     </Badge>
@@ -1182,7 +1180,7 @@ export default function CreateSlip() {
                 <Card>
                   <CardContent className="p-4 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium">{t("create.totalOdds")}</span>
+                      <span className="text-sm font-medium">Combined Odds</span>
                       <Badge variant="secondary" className="text-sm">
                         {calculateCombinedOdds().toFixed(2)}x
                       </Badge>
@@ -1190,7 +1188,7 @@ export default function CreateSlip() {
                     
                     {/* Fixed Price Display */}
                     <div className="flex items-center justify-between pt-2 border-t">
-                      <span className="text-sm font-medium">{t("create.listPrice")}</span>
+                      <span className="text-sm font-medium">Listing Price</span>
                       <span className="text-lg font-bold text-primary">₾10</span>
                     </div>
                   </CardContent>
@@ -1203,7 +1201,7 @@ export default function CreateSlip() {
                   onClick={handleListSlip}
                   data-testid="button-list-slip"
                 >
-                  {t("create.listForSale")}
+                  List Bet Slip for Sale
                 </Button>
               </div>
             </aside>
@@ -1367,7 +1365,7 @@ export default function CreateSlip() {
             data-testid="button-mobile-bet-slip"
           >
             <ShoppingCart className="h-5 w-5" />
-            {t("create.yourSlip")}
+            Bet Slip
             <Badge variant="secondary" className="ml-1">
               {legs.length}
             </Badge>
@@ -1381,7 +1379,7 @@ export default function CreateSlip() {
           <SheetHeader className="border-b p-4 pr-14">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <SheetTitle>{t("create.yourSlip")}</SheetTitle>
+                <SheetTitle>Bet Slip</SheetTitle>
                 <Badge variant="secondary" className="text-xs">
                   {legs.length}
                 </Badge>
@@ -1467,7 +1465,7 @@ export default function CreateSlip() {
             <Card>
               <CardContent className="p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-sm font-medium">{t("create.totalOdds")}</span>
+                  <span className="text-sm font-medium">Combined Odds</span>
                   <Badge variant="secondary" className="text-sm">
                     {calculateCombinedOdds().toFixed(2)}x
                   </Badge>
@@ -1475,7 +1473,7 @@ export default function CreateSlip() {
                 
                 {/* Fixed Price Display */}
                 <div className="flex items-center justify-between pt-2 border-t">
-                  <span className="text-sm font-medium">{t("create.listPrice")}</span>
+                  <span className="text-sm font-medium">Listing Price</span>
                   <span className="text-lg font-bold text-primary">₾10</span>
                 </div>
               </CardContent>
