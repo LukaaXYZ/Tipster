@@ -152,7 +152,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
               data-testid={`button-buy-${slip.id}`}
             >
               <ShoppingCart className="mr-2 h-4 w-4" />
-              Buy ${slip.price}
+              Buy ₾{slip.price}
             </Button>
           </Link>
         </div>
@@ -260,7 +260,7 @@ export default function Landing() {
               <p className="text-sm text-white/80">Successful Slips</p>
             </div>
             <div>
-              <p className="text-3xl font-bold">$250K+</p>
+              <p className="text-3xl font-bold">₾250K+</p>
               <p className="text-sm text-white/80">Total Payouts</p>
             </div>
             <div>
@@ -449,7 +449,7 @@ export default function Landing() {
                       <Card>
                         <CardContent className="p-4 text-center">
                           <p className="text-sm text-muted-foreground mb-1">Total Sales</p>
-                          <p className="text-2xl font-bold text-green-600">${selectedTipster.profit.toLocaleString()}</p>
+                          <p className="text-2xl font-bold text-green-600">₾{selectedTipster.profit.toLocaleString()}</p>
                         </CardContent>
                       </Card>
                     </div>
