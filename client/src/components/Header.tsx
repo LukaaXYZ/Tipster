@@ -59,7 +59,8 @@ export default function Header() {
               title={language === "en" ? t("header.language.ka") : t("header.language.en")}
             >
               <Languages className="h-3.5 w-3.5 md:h-4 md:w-4" />
-              <span className="font-semibold">{language === "en" ? "ქარ" : "ENG"}</span>
+              <span className="font-semibold hidden sm:inline">{language === "en" ? t("header.language.ka") : t("header.language.en")}</span>
+              <span className="font-semibold sm:hidden">{language === "en" ? t("header.language.ka.short") : t("header.language.en.short")}</span>
             </Button>
           </nav>
         </div>

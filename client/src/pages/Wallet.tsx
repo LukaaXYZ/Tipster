@@ -11,13 +11,21 @@ import { useToast } from "@/hooks/use-toast";
 import { Wallet as WalletIcon, Plus, ArrowUpRight, ArrowDownLeft, CreditCard } from "lucide-react";
 import { SiApplepay, SiPaypal } from "react-icons/si";
 
-const transactions = [
-  { id: "1", type: "credit", amount: 50, description: "Funds added", date: "2025-01-20" },
-  { id: "2", type: "debit", amount: 10, description: "Purchased slip: Lakers Parlay", date: "2025-01-19" },
-  { id: "3", type: "credit", amount: 52, description: "Winning slip payout", date: "2025-01-18" },
-  { id: "4", type: "debit", amount: 15, description: "Purchased slip: Soccer Treble", date: "2025-01-17" },
-  { id: "5", type: "credit", amount: 100, description: "Funds added", date: "2025-01-15" },
-  { id: "6", type: "credit", amount: 120, description: "Slip sales earnings", date: "2025-01-14" },
+interface Transaction {
+  id: string;
+  type: "credit" | "debit";
+  amount: number;
+  descriptionKey: string;
+  date: string;
+}
+
+const transactionsData: Transaction[] = [
+  { id: "1", type: "credit", amount: 50, descriptionKey: "wallet.fundsAdded", date: "2025-01-20" },
+  { id: "2", type: "debit", amount: 10, descriptionKey: "wallet.purchasedSlip", date: "2025-01-19" },
+  { id: "3", type: "credit", amount: 52, descriptionKey: "wallet.winningPayout", date: "2025-01-18" },
+  { id: "4", type: "debit", amount: 15, descriptionKey: "wallet.purchasedSlip", date: "2025-01-17" },
+  { id: "5", type: "credit", amount: 100, descriptionKey: "wallet.fundsAdded", date: "2025-01-15" },
+  { id: "6", type: "credit", amount: 120, descriptionKey: "wallet.slipSalesEarnings", date: "2025-01-14" },
 ];
 
 export default function Wallet() {
@@ -174,11 +182,11 @@ export default function Wallet() {
 
           <Card>
             <CardHeader>
-              <h2 className="text-xl font-semibold">Transaction History</h2>
+              <h2 className="text-xl font-semibold">{t("wallet.transactionHistory")}</h2>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
-                {transactions.map((transaction) => (
+                {transactionsData.map((transaction) => (
                   <div
                     key={transaction.id}
                     className="flex items-center justify-between p-4 border rounded-md hover-elevate"
@@ -197,7 +205,7 @@ export default function Wallet() {
                       </div>
                       <div>
                         <p className="font-medium" data-testid={`text-transaction-${transaction.id}`}>
-                          {transaction.description}
+                          {t(transaction.descriptionKey)}
                         </p>
                         <p className="text-sm text-muted-foreground">{transaction.date}</p>
                       </div>
@@ -228,11 +236,11 @@ export default function Wallet() {
       }}>
         <DialogContent className="max-w-md" data-testid="dialog-payment-methods">
           <DialogHeader>
-            <DialogTitle>Add ₾{addAmount}</DialogTitle>
+            <DialogTitle>{t("wallet.dialogAddTitle")} ₾{addAmount}</DialogTitle>
           </DialogHeader>
           
           <div className="space-y-4 pt-4">
-            <p className="text-sm font-medium text-muted-foreground">Select Payment Method</p>
+            <p className="text-sm font-medium text-muted-foreground">{t("wallet.selectPayment")}</p>
             
             {/* Apple Pay */}
             <Button 
@@ -242,7 +250,7 @@ export default function Wallet() {
               data-testid="button-pay-apple"
             >
               <SiApplepay className="h-6 w-6 mr-2" />
-              <span>Pay with Apple Pay</span>
+              <span>{t("wallet.applePayment")}</span>
             </Button>
             
             {/* PayPal */}
@@ -253,7 +261,7 @@ export default function Wallet() {
               data-testid="button-pay-paypal"
             >
               <SiPaypal className="h-5 w-5 mr-2" />
-              <span>Pay with PayPal</span>
+              <span>{t("wallet.paypalPayment")}</span>
             </Button>
             
             {/* Credit/Debit Card */}
@@ -266,16 +274,16 @@ export default function Wallet() {
                 data-testid="button-pay-card"
               >
                 <CreditCard className="h-5 w-5 mr-2" />
-                <span>Pay with Card</span>
+                <span>{t("wallet.cardPayment")}</span>
               </Button>
               
               {showCardForm && (
                 <div className="space-y-3 p-4 border rounded-lg bg-muted/30">
                   <div className="space-y-2">
-                    <Label htmlFor="card-number">Card Number</Label>
+                    <Label htmlFor="card-number">{t("wallet.cardNumber")}</Label>
                     <Input
                       id="card-number"
-                      placeholder="1234 5678 9012 3456"
+                      placeholder={t("wallet.cardNumberPlaceholder")}
                       maxLength={19}
                       data-testid="input-card-number"
                     />
@@ -283,19 +291,19 @@ export default function Wallet() {
                   
                   <div className="grid grid-cols-2 gap-3">
                     <div className="space-y-2">
-                      <Label htmlFor="expiry">Expiry Date</Label>
+                      <Label htmlFor="expiry">{t("wallet.expiryDate")}</Label>
                       <Input
                         id="expiry"
-                        placeholder="MM/YY"
+                        placeholder={t("wallet.expiryPlaceholder")}
                         maxLength={5}
                         data-testid="input-expiry"
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label htmlFor="cvv">CVV</Label>
+                      <Label htmlFor="cvv">{t("wallet.cvv")}</Label>
                       <Input
                         id="cvv"
-                        placeholder="123"
+                        placeholder={t("wallet.cvvPlaceholder")}
                         maxLength={4}
                         data-testid="input-cvv"
                       />
@@ -303,10 +311,10 @@ export default function Wallet() {
                   </div>
                   
                   <div className="space-y-2">
-                    <Label htmlFor="card-name">Name on Card</Label>
+                    <Label htmlFor="card-name">{t("wallet.nameOnCard")}</Label>
                     <Input
                       id="card-name"
-                      placeholder="John Doe"
+                      placeholder={t("wallet.namePlaceholder")}
                       data-testid="input-card-name"
                     />
                   </div>
@@ -317,7 +325,7 @@ export default function Wallet() {
                     onClick={handlePaymentComplete}
                     data-testid="button-submit-card"
                   >
-                    Complete Payment
+                    {t("wallet.completePayment")}
                   </Button>
                 </div>
               )}
@@ -330,19 +338,19 @@ export default function Wallet() {
       <Dialog open={isWithdrawDialogOpen} onOpenChange={setIsWithdrawDialogOpen}>
         <DialogContent className="max-w-md" data-testid="dialog-withdraw">
           <DialogHeader>
-            <DialogTitle>Withdraw Funds</DialogTitle>
+            <DialogTitle>{t("wallet.withdrawFunds")}</DialogTitle>
           </DialogHeader>
           
           <div className="space-y-4 pt-4">
             <div className="space-y-2">
-              <Label htmlFor="withdraw-amount">Amount to Withdraw</Label>
+              <Label htmlFor="withdraw-amount">{t("wallet.amountToWithdraw")}</Label>
               <div className="flex gap-2">
                 <div className="relative flex-1">
                   <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground font-semibold">₾</span>
                   <Input
                     id="withdraw-amount"
                     type="number"
-                    placeholder="Enter amount"
+                    placeholder={t("wallet.enterAmount")}
                     className="pl-9 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     value={withdrawAmount}
                     onChange={(e) => setWithdrawAmount(e.target.value)}
@@ -354,28 +362,28 @@ export default function Wallet() {
                   onClick={() => setWithdrawAmount(balance.toFixed(2))}
                   data-testid="button-max-withdraw"
                 >
-                  Max
+                  {t("wallet.max")}
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground">
-                Available balance: ₾{balance.toFixed(2)}
+                {t("wallet.availableBalanceText")}: ₾{balance.toFixed(2)}
               </p>
             </div>
 
             <div className="space-y-3">
-              <p className="text-sm font-medium text-muted-foreground">Select Withdrawal Method</p>
+              <p className="text-sm font-medium text-muted-foreground">{t("wallet.selectWithdrawal")}</p>
               
               {/* Bank Transfer */}
               <Button 
                 className="w-full justify-start" 
                 size="lg"
                 variant="default"
-                onClick={() => handleWithdrawComplete("Bank Transfer")}
+                onClick={() => handleWithdrawComplete(t("wallet.bankTransfer"))}
                 disabled={!withdrawAmount || parseFloat(withdrawAmount) <= 0}
                 data-testid="button-withdraw-bank"
               >
                 <CreditCard className="h-5 w-5 mr-2" />
-                <span>Bank Transfer</span>
+                <span>{t("wallet.bankTransfer")}</span>
               </Button>
               
               {/* PayPal */}

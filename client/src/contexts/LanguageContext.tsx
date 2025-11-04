@@ -176,6 +176,16 @@ const translations: Translations = {
   "wallet.selectWithdrawal": { en: "Select Withdrawal Method", ka: "აირჩიე გატანის მეთოდი" },
   "wallet.bankTransfer": { en: "Bank Transfer", ka: "საბანკო გადარიცხვა" },
   "wallet.add": { en: "Add", ka: "დამატება" },
+  "wallet.cardNumberPlaceholder": { en: "1234 5678 9012 3456", ka: "1234 5678 9012 3456" },
+  "wallet.expiryPlaceholder": { en: "MM/YY", ka: "ММ/ წწ" },
+  "wallet.cvv": { en: "CVV", ka: "CVV" },
+  "wallet.cvvPlaceholder": { en: "123", ka: "123" },
+  "wallet.namePlaceholder": { en: "John Doe", ka: "სახელი გვარი" },
+  "wallet.dialogAddTitle": { en: "Add", ka: "დაამატე" },
+  
+  // Header language mobile labels
+  "header.language.en.short": { en: "ENG", ka: "ENG" },
+  "header.language.ka.short": { en: "ქარ", ka: "ქარ" },
 };
 
 interface LanguageContextType {
