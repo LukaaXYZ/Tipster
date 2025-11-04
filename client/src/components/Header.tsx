@@ -1,16 +1,22 @@
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { TrendingUp } from "lucide-react";
+import { TrendingUp, Languages } from "lucide-react";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Header() {
   const [location] = useLocation();
+  const { language, setLanguage, t } = useLanguage();
 
   const navItems = [
-    { path: "/explore", label: "Explore", mobileLabel: "Explore", isSpecial: false },
-    { path: "/create", label: "Create Slip", mobileLabel: "Create", isSpecial: false },
-    { path: "/wallet", label: "Wallet", mobileLabel: "Wallet", isSpecial: false },
-    { path: "/profile", label: "Profile", mobileLabel: "Me", isSpecial: true },
+    { path: "/explore", label: t("header.explore"), mobileLabel: t("header.explore"), isSpecial: false },
+    { path: "/create", label: t("header.createSlip"), mobileLabel: "Create", isSpecial: false },
+    { path: "/wallet", label: t("header.wallet"), mobileLabel: t("header.wallet"), isSpecial: false },
+    { path: "/profile", label: t("header.profile"), mobileLabel: "Me", isSpecial: true },
   ];
+
+  const toggleLanguage = () => {
+    setLanguage(language === "en" ? "ka" : "en");
+  };
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur">
@@ -42,6 +48,18 @@ export default function Header() {
                 </Button>
               </Link>
             ))}
+            
+            {/* Language Toggle */}
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={toggleLanguage}
+              className="text-xs md:text-sm px-2 md:px-2.5 min-h-9 gap-1"
+              data-testid="button-language-toggle"
+            >
+              <Languages className="h-3.5 w-3.5 md:h-4 md:w-4" />
+              <span className="font-semibold">{language === "en" ? "KA" : "EN"}</span>
+            </Button>
           </nav>
         </div>
       </div>
