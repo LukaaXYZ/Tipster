@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
-import { Clock, Star, TrendingUp, Shield, Lock, Unlock, Flame, Trophy, User, Wallet, CreditCard, Trash2 } from "lucide-react";
+import { Clock, Star, TrendingUp, Shield, Lock, Unlock, Flame, Trophy, User, Wallet, CreditCard, Trash2, ArrowLeft } from "lucide-react";
 import { SiApplepay, SiPaypal } from "react-icons/si";
 
 const mockSlipDetails = {
@@ -98,6 +98,20 @@ export default function SlipDetail() {
       <Header />
       
       <main className="flex-1 container mx-auto px-4 py-8">
+        {/* Back button - only show for own slips */}
+        {isOwnSlip && (
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            className="mb-4"
+            onClick={() => setLocation('/profile?tab=created')}
+            data-testid="button-back-to-profile"
+          >
+            <ArrowLeft className="h-4 w-4 mr-2" />
+            Back to My Created Slips
+          </Button>
+        )}
+        
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-6">
             <div>
