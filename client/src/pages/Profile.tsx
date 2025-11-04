@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { useLanguage } from "@/contexts/LanguageContext";
 import StatCard from "@/components/StatCard";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -175,6 +176,7 @@ const leaderboardData = [
 ];
 
 export default function Profile() {
+  const { t } = useLanguage();
   const { toast } = useToast();
   const [selectedTipster, setSelectedTipster] = useState<typeof leaderboardData[0] | null>(null);
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
@@ -296,8 +298,8 @@ export default function Profile() {
 
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
           <TabsList>
-            <TabsTrigger value="purchased" data-testid="tab-purchased">Purchased Slips</TabsTrigger>
-            <TabsTrigger value="created" data-testid="tab-created">Created Slips</TabsTrigger>
+            <TabsTrigger value="purchased" data-testid="tab-purchased">{t("profile.purchased")}</TabsTrigger>
+            <TabsTrigger value="created" data-testid="tab-created">{t("profile.created")}</TabsTrigger>
           </TabsList>
 
           <TabsContent value="purchased" className="space-y-4">

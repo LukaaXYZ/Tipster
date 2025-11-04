@@ -13,8 +13,12 @@ const translations: Translations = {
   // Header
   "header.explore": { en: "Explore", ka: "აღმოაჩინე" },
   "header.createSlip": { en: "Create Slip", ka: "შექმენი სლიპი" },
+  "header.createShort": { en: "Create", ka: "შექმნა" },
   "header.wallet": { en: "Wallet", ka: "საფულე" },
   "header.profile": { en: "Profile", ka: "პროფილი" },
+  "header.profileShort": { en: "Me", ka: "მე" },
+  "header.language.en": { en: "English", ka: "English" },
+  "header.language.ka": { en: "ქართული", ka: "ქართული" },
   
   // Landing Page
   "landing.hero.title": { en: "Bet Smart, Win Big with Tipster", ka: "ფსონი ჭკვიანურად, მოიგე დიდი თიფსთერით" },
@@ -69,6 +73,7 @@ const translations: Translations = {
   "footer.support": { en: "Support", ka: "მხარდაჭერა" },
   "footer.helpCenter": { en: "Help Center", ka: "დახმარების ცენტრი" },
   "footer.contact": { en: "Contact", ka: "კონტაქტი" },
+  "footer.faq": { en: "FAQ", ka: "ხშირი კითხვები" },
   "footer.legal": { en: "Legal", ka: "იურიდიული" },
   "footer.privacy": { en: "Privacy", ka: "კონფიდენციალურობა" },
   "footer.terms": { en: "Terms", ka: "პირობები" },

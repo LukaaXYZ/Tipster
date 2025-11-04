@@ -9,9 +9,9 @@ export default function Header() {
 
   const navItems = [
     { path: "/explore", label: t("header.explore"), mobileLabel: t("header.explore"), isSpecial: false },
-    { path: "/create", label: t("header.createSlip"), mobileLabel: "Create", isSpecial: false },
+    { path: "/create", label: t("header.createSlip"), mobileLabel: t("header.createShort"), isSpecial: false },
     { path: "/wallet", label: t("header.wallet"), mobileLabel: t("header.wallet"), isSpecial: false },
-    { path: "/profile", label: t("header.profile"), mobileLabel: "Me", isSpecial: true },
+    { path: "/profile", label: t("header.profile"), mobileLabel: t("header.profileShort"), isSpecial: true },
   ];
 
   const toggleLanguage = () => {
@@ -56,9 +56,10 @@ export default function Header() {
               onClick={toggleLanguage}
               className="text-xs md:text-sm px-2 md:px-2.5 min-h-9 gap-1"
               data-testid="button-language-toggle"
+              title={language === "en" ? t("header.language.ka") : t("header.language.en")}
             >
               <Languages className="h-3.5 w-3.5 md:h-4 md:w-4" />
-              <span className="font-semibold">{language === "en" ? "KA" : "EN"}</span>
+              <span className="font-semibold">{language === "en" ? "ქარ" : "ENG"}</span>
             </Button>
           </nav>
         </div>

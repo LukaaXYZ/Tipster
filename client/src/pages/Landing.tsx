@@ -12,6 +12,7 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { BetSlip } from "@/components/BetSlipCard";
 import SportIcon from "@/components/SportIcon";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 // Mock bet slips for tipsters
 const mockBetSlips: BetSlip[] = [
@@ -162,6 +163,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
 }
 
 export default function Landing() {
+  const { t } = useLanguage();
   const [selectedTipster, setSelectedTipster] = useState<typeof topTipsters[0] | null>(null);
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
 
@@ -171,23 +173,23 @@ export default function Landing() {
   const features = [
     {
       icon: Shield,
-      title: "Only Pay if it Wins",
-      description: "Get automatically refunded on losing tips. Zero risk for buyers.",
+      title: t("landing.features.riskFree.title"),
+      description: t("landing.features.riskFree.desc"),
     },
     {
       icon: DollarSign,
-      title: "Earn from Your Tips",
-      description: "Share your winning predictions and earn money from successful tips.",
+      title: t("landing.features.easyEarnings.title"),
+      description: t("landing.features.easyEarnings.desc"),
     },
     {
       icon: TrendingUp,
-      title: "Real-time Odds",
-      description: "Access live market data and up-to-date betting information.",
+      title: t("landing.features.expertTipsters.title"),
+      description: t("landing.features.expertTipsters.desc"),
     },
     {
       icon: Trophy,
-      title: "Top Tipsters Leaderboard",
-      description: "Compete with the best and build your reputation as a tipster.",
+      title: t("landing.features.instantPayouts.title"),
+      description: t("landing.features.instantPayouts.desc"),
     },
   ];
 
@@ -223,21 +225,21 @@ export default function Landing() {
         
         <div className="relative container mx-auto px-4 py-20 text-center space-y-8">
           <Badge className="mx-auto bg-primary/20 text-primary-foreground border-primary/30">
-            Risk-Free Betting Tips
+            {t("landing.features.riskFree.title")}
           </Badge>
           
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white max-w-4xl mx-auto leading-tight" data-testid="text-hero-title">
-            Never Pay for a Losing Bet Slip Again
+            {t("landing.hero.title")}
           </h1>
           
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
-            The marketplace where you only pay for winning tips. Buy expert predictions or earn by sharing yours.
+            {t("landing.hero.subtitle")}
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">
             <Link href="/explore">
               <Button size="lg" className="text-lg px-8 w-56" data-testid="button-get-started">
-                Marketplace
+                {t("header.explore")}
                 <ShoppingCart className="ml-2 h-5 w-5" />
               </Button>
             </Link>
@@ -248,7 +250,7 @@ export default function Landing() {
                 className="text-lg px-8 w-56 bg-white/20 backdrop-blur border-white/50 text-white hover:bg-white/30"
                 data-testid="button-create-slip"
               >
-                Create Bet Slip
+                {t("header.createSlip")}
                 <Plus className="ml-2 h-5 w-5" />
               </Button>
             </Link>
@@ -257,15 +259,15 @@ export default function Landing() {
           <div className="flex flex-wrap gap-8 justify-center pt-8 text-white">
             <div>
               <p className="text-3xl font-bold">10,000+</p>
-              <p className="text-sm text-white/80">Successful Slips</p>
+              <p className="text-sm text-white/80">{t("landing.stats.tipsShared")}</p>
             </div>
             <div>
               <p className="text-3xl font-bold">₾250K+</p>
-              <p className="text-sm text-white/80">Total Payouts</p>
+              <p className="text-sm text-white/80">{t("landing.stats.totalPayouts")}</p>
             </div>
             <div>
               <p className="text-3xl font-bold">500+</p>
-              <p className="text-sm text-white/80">Active Tipsters</p>
+              <p className="text-sm text-white/80">{t("landing.stats.activeUsers")}</p>
             </div>
           </div>
         </div>
@@ -273,9 +275,9 @@ export default function Landing() {
       <section className="py-20 bg-card">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Key Features</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">{t("landing.features.title")}</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Everything you need for successful betting
+              {t("landing.hero.subtitle")}
             </p>
           </div>
           
@@ -297,9 +299,9 @@ export default function Landing() {
       <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Top Tipsters</h2>
+            <h2 className="text-3xl md:text-4xl font-bold mb-4">{t("explore.topTipsters")}</h2>
             <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-              Join our community of successful tipsters
+              {t("landing.cta.subtitle")}
             </p>
           </div>
           
@@ -335,20 +337,20 @@ export default function Landing() {
                   <h3 className="text-xl font-bold mb-1" data-testid={`text-champion-${tipster.rank}`}>
                     {tipster.username}
                   </h3>
-                  <p className="text-sm text-muted-foreground mb-4">{tipster.totalSlips} slips</p>
+                  <p className="text-sm text-muted-foreground mb-4">{tipster.totalSlips} {t("explore.matches")}</p>
 
                   {/* Stats Grid */}
                   <div className="grid grid-cols-3 gap-3 mb-4">
                     <div>
-                      <p className="text-xs text-muted-foreground mb-1">Slips</p>
+                      <p className="text-xs text-muted-foreground mb-1">{t("explore.matches")}</p>
                       <p className="text-lg font-bold">{tipster.totalSlips}</p>
                     </div>
                     <div>
-                      <p className="text-xs text-muted-foreground mb-1">Win</p>
+                      <p className="text-xs text-muted-foreground mb-1">{t("explore.winRate")}</p>
                       <p className="text-lg font-bold text-green-600">{tipster.winRate}%</p>
                     </div>
                     <div>
-                      <p className="text-xs text-muted-foreground mb-1">Avg</p>
+                      <p className="text-xs text-muted-foreground mb-1">{t("profile.avgOdds")}</p>
                       <p className="text-lg font-bold text-primary">{tipster.avgOdds}x</p>
                     </div>
                   </div>
@@ -360,7 +362,7 @@ export default function Landing() {
                     className="w-full" 
                     data-testid={`button-profile-${tipster.rank}`}
                   >
-                    View Profile
+                    {t("explore.viewDetails")}
                   </Button>
                 </CardContent>
               </Card>
@@ -370,7 +372,7 @@ export default function Landing() {
           <div className="text-center mt-8">
             <Link href="/explore">
               <Button variant="outline" size="lg" data-testid="button-view-full-leaderboard">
-                View Full Leaderboard
+                {t("explore.topTipsters")}
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
             </Link>
@@ -380,14 +382,14 @@ export default function Landing() {
       <section className="py-20 bg-primary text-primary-foreground">
         <div className="container mx-auto px-4 text-center">
           <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            Ready to Start Winning?
+            {t("landing.cta.title")}
           </h2>
           <p className="text-lg mb-8 text-primary-foreground/90 max-w-2xl mx-auto">
-            Join thousands of users who are making smarter bets with Tipster
+            {t("landing.cta.subtitle")}
           </p>
           <Link href="/explore">
             <Button size="lg" variant="secondary" className="text-lg px-8" data-testid="button-explore-cta">
-              Explore Bet Slips
+              {t("header.explore")}
               <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
           </Link>
@@ -426,29 +428,29 @@ export default function Landing() {
                 <div className="space-y-6 py-4">
                   {/* Stats Grid */}
                   <div>
-                    <h3 className="text-lg font-semibold mb-3">Performance Stats</h3>
+                    <h3 className="text-lg font-semibold mb-3">{t("profile.stats")}</h3>
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                       <Card>
                         <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Win Rate</p>
+                          <p className="text-sm text-muted-foreground mb-1">{t("explore.winRate")}</p>
                           <p className="text-2xl font-bold text-green-600">{selectedTipster.winRate}%</p>
                         </CardContent>
                       </Card>
                       <Card>
                         <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Avg Odds</p>
+                          <p className="text-sm text-muted-foreground mb-1">{t("profile.avgOdds")}</p>
                           <p className="text-2xl font-bold text-primary">{selectedTipster.avgOdds}x</p>
                         </CardContent>
                       </Card>
                       <Card>
                         <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Total Slips</p>
+                          <p className="text-sm text-muted-foreground mb-1">{t("explore.matches")}</p>
                           <p className="text-2xl font-bold">{selectedTipster.totalSlips}</p>
                         </CardContent>
                       </Card>
                       <Card>
                         <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Total Sales</p>
+                          <p className="text-sm text-muted-foreground mb-1">{t("explore.totalSales")}</p>
                           <p className="text-2xl font-bold text-green-600">₾{selectedTipster.profit.toLocaleString()}</p>
                         </CardContent>
                       </Card>
@@ -457,7 +459,7 @@ export default function Landing() {
 
                   {/* Active Bet Slips */}
                   <div>
-                    <h3 className="text-lg font-semibold mb-3">Active Bet Slips</h3>
+                    <h3 className="text-lg font-semibold mb-3">{t("profile.activeSlips")}</h3>
                     {getUserBetSlips(selectedTipster.username).length > 0 ? (
                       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                         {getUserBetSlips(selectedTipster.username).map((slip) => (
@@ -468,7 +470,7 @@ export default function Landing() {
                       <Card>
                         <CardContent className="p-8 text-center text-muted-foreground">
                           <User className="h-12 w-12 mx-auto mb-3 opacity-50" />
-                          <p>No active bet slips available</p>
+                          <p>{t("profile.noSlips")}</p>
                         </CardContent>
                       </Card>
                     )}

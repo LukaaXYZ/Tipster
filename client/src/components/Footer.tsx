@@ -1,6 +1,9 @@
 import { Link } from "wouter";
+import { useLanguage } from "@/contexts/LanguageContext";
 
 export default function Footer() {
+  const { t } = useLanguage();
+  
   return (
     <footer className="border-t bg-card mt-auto">
       <div className="container mx-auto px-4 py-12">
@@ -8,39 +11,39 @@ export default function Footer() {
           <div>
             <h3 className="font-bold text-lg mb-4">Tipster</h3>
             <p className="text-sm text-muted-foreground">
-              The betting slip marketplace where you only pay for winning tips.
+              {t("footer.tagline")}
             </p>
           </div>
           
           <div>
-            <h4 className="font-semibold mb-4">Product</h4>
+            <h4 className="font-semibold mb-4">{t("footer.product")}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/explore" data-testid="link-footer-explore"><span className="hover:text-foreground">Explore Slips</span></Link></li>
-              <li><Link href="/create" data-testid="link-footer-create"><span className="hover:text-foreground">Create Slip</span></Link></li>
+              <li><Link href="/explore" data-testid="link-footer-explore"><span className="hover:text-foreground">{t("header.explore")}</span></Link></li>
+              <li><Link href="/create" data-testid="link-footer-create"><span className="hover:text-foreground">{t("header.createSlip")}</span></Link></li>
             </ul>
           </div>
           
           <div>
-            <h4 className="font-semibold mb-4">Support</h4>
+            <h4 className="font-semibold mb-4">{t("footer.support")}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-faq">FAQ</a></li>
-              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-contact">Contact</a></li>
-              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-terms">Terms</a></li>
+              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-faq">{t("footer.faq")}</a></li>
+              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-contact">{t("footer.contact")}</a></li>
+              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-terms">{t("footer.terms")}</a></li>
             </ul>
           </div>
           
           <div>
-            <h4 className="font-semibold mb-4">Company</h4>
+            <h4 className="font-semibold mb-4">{t("footer.company")}</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-about">About</a></li>
-              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-blog">Blog</a></li>
-              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-careers">Careers</a></li>
+              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-about">{t("footer.about")}</a></li>
+              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-blog">{t("footer.blog")}</a></li>
+              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-careers">{t("footer.careers")}</a></li>
             </ul>
           </div>
         </div>
         
         <div className="mt-12 pt-8 border-t text-center text-sm text-muted-foreground">
-          <p>&copy; 2025 Tipster. All rights reserved.</p>
+          <p>&copy; 2025 Tipster. {t("footer.rights")}</p>
         </div>
       </div>
     </footer>

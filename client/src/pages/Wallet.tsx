@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -20,6 +21,7 @@ const transactions = [
 ];
 
 export default function Wallet() {
+  const { t } = useLanguage();
   const { toast } = useToast();
   const [balance] = useState(245.50);
   const [addAmount, setAddAmount] = useState("");
@@ -35,8 +37,8 @@ export default function Wallet() {
   const handleAddFunds = () => {
     if (!addAmount || parseFloat(addAmount) <= 0) {
       toast({
-        title: "Invalid Amount",
-        description: "Please enter a valid amount to add",
+        title: t("wallet.invalidAmount"),
+        description: t("wallet.enterValidAmount"),
         variant: "destructive",
       });
       return;
@@ -48,8 +50,8 @@ export default function Wallet() {
 
   const handlePaymentComplete = () => {
     toast({
-      title: "Funds Added",
-      description: `₾${addAmount} has been added to your wallet`,
+      title: t("wallet.fundsAddedSuccess"),
+      description: `₾${addAmount} ${t("wallet.fundsAddedDesc")}`,
     });
     setIsPaymentDialogOpen(false);
     setAddAmount("");
@@ -62,8 +64,8 @@ export default function Wallet() {
 
   const handleWithdrawComplete = (method: string) => {
     toast({
-      title: "Withdrawal Initiated",
-      description: `₾${withdrawAmount} withdrawal to ${method} has been submitted`,
+      title: t("wallet.withdrawInitiated"),
+      description: `₾${withdrawAmount} ${t("wallet.withdrawDesc")} ${method} ${t("wallet.submitted")}`,
     });
     setIsWithdrawDialogOpen(false);
     setWithdrawAmount("");
@@ -78,19 +80,19 @@ export default function Wallet() {
         <div className="max-w-4xl mx-auto space-y-6">
           <div className="flex items-center gap-3 mb-2">
             <WalletIcon className="h-8 w-8 text-primary" />
-            <h1 className="text-3xl font-bold">Wallet</h1>
+            <h1 className="text-3xl font-bold">{t("wallet.title")}</h1>
           </div>
 
           <Card className="bg-gradient-to-br from-primary to-primary/80 text-primary-foreground">
             <CardContent className="p-8">
               <div className="flex items-end justify-between">
                 <div className="space-y-2">
-                  <p className="text-primary-foreground/80">Available Balance</p>
+                  <p className="text-primary-foreground/80">{t("wallet.availableBalance")}</p>
                   <p className="text-5xl font-bold" data-testid="text-balance">
                     ₾{balance.toFixed(2)}
                   </p>
                   <p className="text-sm text-primary-foreground/60">
-                    Funds available for purchases and withdrawals
+                    {t("wallet.fundsAvailable")}
                   </p>
                 </div>
                 <Button 
@@ -100,7 +102,7 @@ export default function Wallet() {
                   data-testid="button-withdraw"
                 >
                   <ArrowUpRight className="mr-2 h-4 w-4" />
-                  Withdraw
+                  {t("wallet.withdraw")}
                 </Button>
               </div>
             </CardContent>
@@ -108,18 +110,18 @@ export default function Wallet() {
 
           <Card>
             <CardHeader>
-              <h2 className="text-xl font-semibold">Add Funds</h2>
+              <h2 className="text-xl font-semibold">{t("wallet.addFunds")}</h2>
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-2">
-                <Label htmlFor="amount">Amount</Label>
+                <Label htmlFor="amount">{t("wallet.amount")}</Label>
                 <div className="flex gap-2">
                   <div className="relative flex-1">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground font-semibold">₾</span>
                     <Input
                       id="amount"
                       type="number"
-                      placeholder="Enter amount"
+                      placeholder={t("wallet.enterAmount")}
                       className="pl-9"
                       value={addAmount}
                       onChange={(e) => setAddAmount(e.target.value)}
@@ -128,7 +130,7 @@ export default function Wallet() {
                   </div>
                   <Button onClick={handleAddFunds} data-testid="button-add-funds">
                     <Plus className="mr-2 h-4 w-4" />
-                    Add Funds
+                    {t("wallet.add")}
                   </Button>
                 </div>
               </div>
