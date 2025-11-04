@@ -7,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { Wallet as WalletIcon, Plus, ArrowUpRight, ArrowDownLeft, DollarSign, CreditCard } from "lucide-react";
+import { Wallet as WalletIcon, Plus, ArrowUpRight, ArrowDownLeft, CreditCard } from "lucide-react";
 import { SiApplepay, SiPaypal } from "react-icons/si";
 
 const transactions = [
@@ -115,7 +115,7 @@ export default function Wallet() {
                 <Label htmlFor="amount">Amount</Label>
                 <div className="flex gap-2">
                   <div className="relative flex-1">
-                    <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground font-semibold">₾</span>
                     <Input
                       id="amount"
                       type="number"
@@ -336,7 +336,7 @@ export default function Wallet() {
               <Label htmlFor="withdraw-amount">Amount to Withdraw</Label>
               <div className="flex gap-2">
                 <div className="relative flex-1">
-                  <DollarSign className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+                  <span className="absolute left-3 top-1/2 -translate-y-1/2 text-sm text-muted-foreground font-semibold">₾</span>
                   <Input
                     id="withdraw-amount"
                     type="number"
