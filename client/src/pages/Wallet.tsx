@@ -49,7 +49,7 @@ export default function Wallet() {
   const handlePaymentComplete = () => {
     toast({
       title: "Funds Added",
-      description: `$${addAmount} has been added to your wallet`,
+      description: `₾${addAmount} has been added to your wallet`,
     });
     setIsPaymentDialogOpen(false);
     setAddAmount("");
@@ -63,7 +63,7 @@ export default function Wallet() {
   const handleWithdrawComplete = (method: string) => {
     toast({
       title: "Withdrawal Initiated",
-      description: `$${withdrawAmount} withdrawal to ${method} has been submitted`,
+      description: `₾${withdrawAmount} withdrawal to ${method} has been submitted`,
     });
     setIsWithdrawDialogOpen(false);
     setWithdrawAmount("");
@@ -87,7 +87,7 @@ export default function Wallet() {
                 <div className="space-y-2">
                   <p className="text-primary-foreground/80">Available Balance</p>
                   <p className="text-5xl font-bold" data-testid="text-balance">
-                    ${balance.toFixed(2)}
+                    ₾{balance.toFixed(2)}
                   </p>
                   <p className="text-sm text-primary-foreground/60">
                     Funds available for purchases and withdrawals
@@ -140,7 +140,7 @@ export default function Wallet() {
                   onClick={() => setAddAmount("25")}
                   data-testid="button-preset-25"
                 >
-                  $25
+                  ₾25
                 </Button>
                 <Button
                   variant="outline"
@@ -148,7 +148,7 @@ export default function Wallet() {
                   onClick={() => setAddAmount("50")}
                   data-testid="button-preset-50"
                 >
-                  $50
+                  ₾50
                 </Button>
                 <Button
                   variant="outline"
@@ -156,7 +156,7 @@ export default function Wallet() {
                   onClick={() => setAddAmount("100")}
                   data-testid="button-preset-100"
                 >
-                  $100
+                  ₾100
                 </Button>
                 <Button
                   variant="outline"
@@ -164,7 +164,7 @@ export default function Wallet() {
                   onClick={() => setAddAmount("200")}
                   data-testid="button-preset-200"
                 >
-                  $200
+                  ₾200
                 </Button>
               </div>
             </CardContent>
@@ -206,7 +206,7 @@ export default function Wallet() {
                           ? "text-green-600"
                           : "text-red-600"
                       }`}>
-                        {transaction.type === "credit" ? "+" : "-"}${transaction.amount}
+                        {transaction.type === "credit" ? "+" : "-"}₾{transaction.amount}
                       </p>
                     </div>
                   </div>
@@ -226,7 +226,7 @@ export default function Wallet() {
       }}>
         <DialogContent className="max-w-md" data-testid="dialog-payment-methods">
           <DialogHeader>
-            <DialogTitle>Add ${addAmount}</DialogTitle>
+            <DialogTitle>Add ₾{addAmount}</DialogTitle>
           </DialogHeader>
           
           <div className="space-y-4 pt-4">
@@ -356,7 +356,7 @@ export default function Wallet() {
                 </Button>
               </div>
               <p className="text-xs text-muted-foreground">
-                Available balance: ${balance.toFixed(2)}
+                Available balance: ₾{balance.toFixed(2)}
               </p>
             </div>
 
