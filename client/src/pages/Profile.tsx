@@ -525,7 +525,7 @@ export default function Profile() {
               </Card>
             ) : (
               createdSlips.map((slip) => (
-                <Card key={slip.id} className="hover-elevate">
+                <Card key={slip.id} className="hover-elevate cursor-pointer" onClick={() => window.location.href = `/slip/${slip.id}`}>
                   <CardContent className="p-6">
                     <div className="flex items-start justify-between gap-4">
                       <div className="flex-1">
@@ -552,11 +552,12 @@ export default function Profile() {
                           </div>
                         </div>
                       </div>
-                      <Link href={`/slip/${slip.id}`}>
-                        <Button variant="outline" size="sm" data-testid={`button-edit-${slip.id}`}>
-                          Edit
-                        </Button>
-                      </Link>
+                      <Button variant="outline" size="sm" data-testid={`button-view-${slip.id}`} onClick={(e) => {
+                        e.stopPropagation();
+                        window.location.href = `/slip/${slip.id}`;
+                      }}>
+                        View
+                      </Button>
                     </div>
                   </CardContent>
                 </Card>

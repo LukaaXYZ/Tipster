@@ -1,4 +1,4 @@
-import { useRoute } from "wouter";
+import { useRoute, useLocation } from "wouter";
 import { useState, useEffect } from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
-import { Clock, Star, TrendingUp, Shield, Lock, Unlock, Flame, Trophy, User, Wallet, CreditCard } from "lucide-react";
+import { Clock, Star, TrendingUp, Shield, Lock, Unlock, Flame, Trophy, User, Wallet, CreditCard, Trash2 } from "lucide-react";
 import { SiApplepay, SiPaypal } from "react-icons/si";
 
 const mockSlipDetails = {
@@ -20,6 +20,7 @@ const mockSlipDetails = {
   odds: 5.2,
   price: 10,
   potentialPayout: 52,
+  status: "active", // active or settled
   creator: {
     username: "ProTipster",
     winRate: 68,
@@ -56,12 +57,16 @@ const mockSlipDetails = {
 
 export default function SlipDetail() {
   const [, params] = useRoute("/slip/:id");
+  const [, setLocation] = useLocation();
   const { toast } = useToast();
   const [isPurchased, setIsPurchased] = useState(false);
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
   
   // Mock wallet balance - in real app this would come from user data
   const walletBalance = 25.50;
+  
+  // Check if this is the user's own slip (IDs starting with 'c' are created by user)
+  const isOwnSlip = params?.id?.startsWith('c');
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -74,6 +79,18 @@ export default function SlipDetail() {
       description: "Bet details unlocked! You'll only be charged if it wins.",
     });
     console.log("Purchased slip:", params?.id);
+  };
+
+  const handleDelete = () => {
+    toast({
+      title: "Slip Deleted",
+      description: "Your bet slip has been removed from sale.",
+      variant: "destructive",
+    });
+    // Redirect to profile after deletion
+    setTimeout(() => {
+      setLocation("/profile?tab=created");
+    }, 1000);
   };
 
   return (
@@ -141,13 +158,13 @@ export default function SlipDetail() {
               <CardHeader>
                 <div className="flex items-center justify-between mb-3">
                   <h2 className="text-xl font-semibold">Bet Legs</h2>
-                  {!isPurchased && (
+                  {!isOwnSlip && !isPurchased && (
                     <div className="flex items-center gap-1 text-sm text-muted-foreground">
                       <Lock className="h-4 w-4" />
                       <span>Purchase to unlock picks</span>
                     </div>
                   )}
-                  {isPurchased && (
+                  {(!isOwnSlip && isPurchased) || isOwnSlip && (
                     <div className="flex items-center gap-1 text-sm text-green-600">
                       <Unlock className="h-4 w-4" />
                       <span>Unlocked</span>
@@ -177,7 +194,7 @@ export default function SlipDetail() {
                         </div>
                         <p className="font-medium mb-2">{leg.event}</p>
                         
-                        {isPurchased ? (
+                        {isPurchased || isOwnSlip ? (
                           <div className="bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-md px-3 py-2">
                             <div className="flex items-center gap-2">
                               <Unlock className="h-4 w-4 text-green-600" />
@@ -197,7 +214,7 @@ export default function SlipDetail() {
                           </div>
                         )}
                       </div>
-                      {isPurchased && (
+                      {(isPurchased || isOwnSlip) && (
                         <div className="text-right">
                           <p className="text-lg font-bold text-primary" data-testid={`text-leg-odds-${idx}`}>
                             {leg.odds}x
@@ -222,14 +239,14 @@ export default function SlipDetail() {
             <Card className="sticky top-24">
               <CardHeader>
                 <h2 className="text-xl font-semibold">
-                  {isPurchased ? "Purchased" : "Purchase Summary"}
+                  {isOwnSlip ? "Slip Details" : isPurchased ? "Purchased" : "Purchase Summary"}
                 </h2>
               </CardHeader>
               <CardContent className="space-y-6">
                 <div className="space-y-4">
                   <div className="flex justify-between">
                     <span className="text-muted-foreground">Price:</span>
-                    <span className="text-2xl font-bold" data-testid="text-price">${mockSlipDetails.price}</span>
+                    <span className="text-2xl font-bold" data-testid="text-price">₾{mockSlipDetails.price}</span>
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-muted-foreground">Combined Odds:</span>
@@ -239,19 +256,21 @@ export default function SlipDetail() {
                   </div>
                 </div>
 
-                <div className="bg-muted/50 rounded-lg p-4 space-y-2">
-                  <div className="flex items-start gap-2">
-                    <Shield className="h-5 w-5 text-primary mt-0.5" />
-                    <div>
-                      <p className="font-medium text-sm">Risk-Free Guarantee</p>
-                      <p className="text-xs text-muted-foreground">
-                        You will be automatically refunded to your wallet if the betslip loses.
-                      </p>
+                {!isOwnSlip && (
+                  <div className="bg-muted/50 rounded-lg p-4 space-y-2">
+                    <div className="flex items-start gap-2">
+                      <Shield className="h-5 w-5 text-primary mt-0.5" />
+                      <div>
+                        <p className="font-medium text-sm">Risk-Free Guarantee</p>
+                        <p className="text-xs text-muted-foreground">
+                          You will be automatically refunded to your wallet if the betslip loses.
+                        </p>
+                      </div>
                     </div>
                   </div>
-                </div>
+                )}
 
-                {!isPurchased && (
+                {!isOwnSlip && !isPurchased && (
                   <div className="space-y-3">
                     <p className="text-sm font-medium text-muted-foreground">Select Payment Method</p>
                     
@@ -268,7 +287,7 @@ export default function SlipDetail() {
                           <Wallet className="h-5 w-5" />
                           <span>Wallet Balance</span>
                         </div>
-                        <span className="font-semibold">${walletBalance.toFixed(2)}</span>
+                        <span className="font-semibold">₾{walletBalance.toFixed(2)}</span>
                       </Button>
                     )}
                     
@@ -307,7 +326,7 @@ export default function SlipDetail() {
                   </div>
                 )}
 
-                {isPurchased && (
+                {!isOwnSlip && isPurchased && (
                   <div className="bg-green-50 dark:bg-green-950/20 border border-green-200 dark:border-green-800 rounded-lg p-4">
                     <div className="flex items-center gap-2 text-green-700 dark:text-green-300">
                       <Unlock className="h-5 w-5" />
@@ -315,6 +334,30 @@ export default function SlipDetail() {
                         <p className="font-semibold">Slip Unlocked!</p>
                         <p className="text-sm">Bet details are now visible above</p>
                       </div>
+                    </div>
+                  </div>
+                )}
+
+                {isOwnSlip && mockSlipDetails.status === "active" && (
+                  <Button 
+                    variant="destructive" 
+                    className="w-full" 
+                    size="lg"
+                    onClick={handleDelete}
+                    data-testid="button-delete-slip"
+                  >
+                    <Trash2 className="h-5 w-5 mr-2" />
+                    Delete Slip from Sale
+                  </Button>
+                )}
+
+                {isOwnSlip && (
+                  <div className="bg-blue-50 dark:bg-blue-950/20 border border-blue-200 dark:border-blue-800 rounded-lg p-4">
+                    <div className="text-blue-700 dark:text-blue-300">
+                      <p className="font-semibold text-sm mb-1">Your Bet Slip</p>
+                      <p className="text-xs text-blue-600 dark:text-blue-400">
+                        This is your own created bet slip. {mockSlipDetails.status === "active" ? "You can delete it from sale while bets are ongoing." : "Bets are finished - this is for viewing only."}
+                      </p>
                     </div>
                   </div>
                 )}
