@@ -856,7 +856,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
               data-testid={`button-buy-${slip.id}`}
             >
               <ShoppingCart className="mr-2 h-4 w-4" />
-              Buy ${slip.price}
+              Buy ₾{slip.price}
             </Button>
           </Link>
         </div>
@@ -933,7 +933,7 @@ export default function Explore() {
                 <p className="text-sm text-muted-foreground">Successful Slips</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-primary">$250K+</p>
+                <p className="text-3xl font-bold text-primary">₾250K+</p>
                 <p className="text-sm text-muted-foreground">Total Payouts</p>
               </div>
               <div>
@@ -1044,7 +1044,7 @@ export default function Explore() {
                         </div>
                         <div className="text-center p-4 bg-muted/30 rounded-lg">
                           <p className="text-sm text-muted-foreground mb-1">Price</p>
-                          <p className="text-3xl font-bold">${slip.price}</p>
+                          <p className="text-3xl font-bold">₾{slip.price}</p>
                         </div>
                       </div>
 
@@ -1087,7 +1087,7 @@ export default function Explore() {
                       <div className="space-y-2">
                         <Link href={`/slip/${slip.id}`}>
                           <Button className="w-full" size="lg" data-testid="button-purchase-dialog">
-                            Purchase for ${slip.price}
+                            Purchase for ₾{slip.price}
                             <ArrowRight className="ml-2 h-5 w-5" />
                           </Button>
                         </Link>
@@ -1305,7 +1305,7 @@ export default function Explore() {
                   {/* Total Sales */}
                   <div className="text-right w-28">
                     <p className="text-xs text-muted-foreground mb-1">Total Sales</p>
-                    <p className="font-bold text-green-600">${tipster.profit.toLocaleString()}</p>
+                    <p className="font-bold text-green-600">₾{tipster.profit.toLocaleString()}</p>
                   </div>
                 </div>
               ))}
@@ -1392,7 +1392,7 @@ export default function Explore() {
                       <Card>
                         <CardContent className="p-4 text-center">
                           <p className="text-sm text-muted-foreground mb-1">Total Sales</p>
-                          <p className="text-2xl font-bold text-green-600">${selectedTipster.profit.toLocaleString()}</p>
+                          <p className="text-2xl font-bold text-green-600">₾{selectedTipster.profit.toLocaleString()}</p>
                         </CardContent>
                       </Card>
                     </div>

@@ -301,7 +301,7 @@ export default function CreateSlip() {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
   const [title, setTitle] = useState("");
-  const [price, setPrice] = useState("");
+  const price = 10; // Fixed price in Georgian Lari
   const [insight, setInsight] = useState("");
   const [legs, setLegs] = useState<BetLeg[]>([]);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
@@ -1186,25 +1186,10 @@ export default function CreateSlip() {
                       </Badge>
                     </div>
                     
-                    {/* Price Input */}
-                    <div className="space-y-2">
-                      <Label htmlFor="listing-price" className="text-sm font-medium">
-                        Listing Price
-                      </Label>
-                      <div className="relative">
-                        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
-                        <Input
-                          id="listing-price"
-                          type="number"
-                          placeholder="0.00"
-                          value={price}
-                          onChange={(e) => setPrice(e.target.value)}
-                          className="pl-7"
-                          min="0"
-                          step="0.01"
-                          data-testid="input-listing-price"
-                        />
-                      </div>
+                    {/* Fixed Price Display */}
+                    <div className="flex items-center justify-between pt-2 border-t">
+                      <span className="text-sm font-medium">Listing Price</span>
+                      <span className="text-lg font-bold text-primary">₾{price}</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -1215,7 +1200,6 @@ export default function CreateSlip() {
                   size="lg" 
                   onClick={handleListSlip}
                   data-testid="button-list-slip"
-                  disabled={!price || parseFloat(price) <= 0}
                 >
                   List Bet Slip for Sale
                 </Button>
@@ -1276,7 +1260,7 @@ export default function CreateSlip() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="font-semibold">Listing Price:</span>
-                  <span className="text-lg font-bold text-primary">${price}</span>
+                  <span className="text-lg font-bold text-primary">₾{price}</span>
                 </div>
               </div>
             </div>
@@ -1487,25 +1471,10 @@ export default function CreateSlip() {
                   </Badge>
                 </div>
                 
-                {/* Price Input */}
-                <div className="space-y-2">
-                  <Label htmlFor="mobile-listing-price" className="text-sm font-medium">
-                    Listing Price
-                  </Label>
-                  <div className="relative">
-                    <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">$</span>
-                    <Input
-                      id="mobile-listing-price"
-                      type="number"
-                      placeholder="0.00"
-                      value={price}
-                      onChange={(e) => setPrice(e.target.value)}
-                      className="pl-7"
-                      min="0"
-                      step="0.01"
-                      data-testid="input-mobile-listing-price"
-                    />
-                  </div>
+                {/* Fixed Price Display */}
+                <div className="flex items-center justify-between pt-2 border-t">
+                  <span className="text-sm font-medium">Listing Price</span>
+                  <span className="text-lg font-bold text-primary">₾{price}</span>
                 </div>
               </CardContent>
             </Card>
@@ -1519,7 +1488,6 @@ export default function CreateSlip() {
                 handleListSlip();
               }}
               data-testid="button-mobile-list-slip"
-              disabled={!price || parseFloat(price) <= 0}
             >
               List Bet Slip for Sale
             </Button>
