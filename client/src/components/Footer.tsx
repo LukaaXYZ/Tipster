@@ -15,20 +15,8 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Product</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>
-                <Link href="/explore" data-testid="link-footer-explore">
-                  <span className="hover:text-foreground" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                    Explore Slips
-                  </span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/create" data-testid="link-footer-create">
-                  <span className="hover:text-foreground" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                    Create Slip
-                  </span>
-                </Link>
-              </li>
+              <li><Link href="/explore" data-testid="link-footer-explore"><span className="hover:text-foreground">Explore Slips</span></Link></li>
+              <li><Link href="/create" data-testid="link-footer-create"><span className="hover:text-foreground">Create Slip</span></Link></li>
             </ul>
           </div>
           
@@ -44,13 +32,7 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Company</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li>
-                <Link href="/landing" data-testid="link-footer-about">
-                  <span className="hover:text-foreground" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                    About
-                  </span>
-                </Link>
-              </li>
+              <li><Link href="/landing" data-testid="link-footer-about"><span className="hover:text-foreground">About</span></Link></li>
               <li><a href="#" className="hover:text-foreground" data-testid="link-footer-blog">Blog</a></li>
               <li><a href="#" className="hover:text-foreground" data-testid="link-footer-careers">Careers</a></li>
             </ul>
