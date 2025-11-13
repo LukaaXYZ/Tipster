@@ -1012,7 +1012,7 @@ export default function CreateSlip() {
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="w-[58px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2 shrink-0"
+                                      className="w-[58px] md:w-[150px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2 shrink-0"
                                       onClick={() => handleOddsClick(game, 'home', game.homeOdds)}
                                       data-testid={`button-odds-home-${game.id}`}
                                     >
@@ -1028,7 +1028,7 @@ export default function CreateSlip() {
                                       <Button
                                         variant="outline"
                                         size="sm"
-                                        className="w-[58px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2 shrink-0"
+                                        className="w-[58px] md:w-[150px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2 shrink-0"
                                         onClick={() => handleOddsClick(game, 'draw', game.drawOdds!)}
                                         data-testid={`button-odds-draw-${game.id}`}
                                       >
@@ -1044,7 +1044,7 @@ export default function CreateSlip() {
                                     <Button
                                       variant="outline"
                                       size="sm"
-                                      className="w-[58px] md:w-[110px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2 shrink-0"
+                                      className="w-[58px] md:w-[150px] flex flex-col items-center gap-0.5 md:gap-1 h-auto py-1.5 md:py-2 px-0.5 md:px-2 shrink-0"
                                       onClick={() => handleOddsClick(game, 'away', game.awayOdds)}
                                       data-testid={`button-odds-away-${game.id}`}
                                     >
