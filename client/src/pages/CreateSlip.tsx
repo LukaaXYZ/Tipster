@@ -781,7 +781,7 @@ export default function CreateSlip() {
                     <div className="p-4">
                       {/* Match Header */}
                       <div className="mb-6">
-                        <div className="flex items-center justify-between mb-4">
+                        <div className="relative flex items-center justify-between mb-4">
                           <div className="flex items-center gap-4">
                             <Avatar className="h-12 w-12">
                               <AvatarImage src={selectedGame.homeTeam.logo} alt={selectedGame.homeTeam.name} />
@@ -791,7 +791,7 @@ export default function CreateSlip() {
                               <h3 className="text-sm md:text-lg font-semibold">{selectedGame.homeTeam.name}</h3>
                             </div>
                           </div>
-                          <div className="flex flex-col items-center gap-2">
+                          <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
                             <span className="text-2xl font-bold text-muted-foreground">vs</span>
                           </div>
                           <div className="flex items-center gap-4">
