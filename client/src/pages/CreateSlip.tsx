@@ -786,7 +786,7 @@ export default function CreateSlip() {
                           <p className="text-sm text-muted-foreground">{selectedGame.time}</p>
                         </div>
 
-                        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-4 gap-3 md:gap-0 md:relative">
+                        <div className="relative flex items-center justify-between mb-4">
                           <div className="flex items-center gap-4">
                             <Avatar className="h-12 w-12">
                               <AvatarImage src={selectedGame.homeTeam.logo} alt={selectedGame.homeTeam.name} />
@@ -796,17 +796,17 @@ export default function CreateSlip() {
                               <h3 className="text-sm md:text-lg font-semibold">{selectedGame.homeTeam.name}</h3>
                             </div>
                           </div>
-                          <div className="flex justify-center md:absolute md:left-1/2 md:-translate-x-1/2">
+                          <div className="absolute left-1/2 -translate-x-1/2 flex flex-col items-center gap-2">
                             <span className="text-2xl font-bold text-muted-foreground">vs</span>
                           </div>
                           <div className="flex items-center gap-4">
+                            <div className="text-right">
+                              <h3 className="text-sm md:text-lg font-semibold">{selectedGame.awayTeam.name}</h3>
+                            </div>
                             <Avatar className="h-12 w-12">
                               <AvatarImage src={selectedGame.awayTeam.logo} alt={selectedGame.awayTeam.name} />
                               <AvatarFallback>{selectedGame.awayTeam.abbr}</AvatarFallback>
                             </Avatar>
-                            <div>
-                              <h3 className="text-sm md:text-lg font-semibold">{selectedGame.awayTeam.name}</h3>
-                            </div>
                           </div>
                         </div>
 
