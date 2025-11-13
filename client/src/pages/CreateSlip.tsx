@@ -781,23 +781,27 @@ export default function CreateSlip() {
                     <div className="p-4">
                       {/* Match Header */}
                       <div className="mb-6">
-                        <div className="grid grid-cols-[minmax(0,1fr)_auto_auto_auto_minmax(0,1fr)] items-center gap-3 md:gap-4 mb-4">
-                          <div className="text-right min-w-0">
-                            <h3 className="text-sm md:text-base font-semibold truncate">{selectedGame.homeTeam.name}</h3>
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="flex items-center gap-4">
+                            <Avatar className="h-12 w-12">
+                              <AvatarImage src={selectedGame.homeTeam.logo} alt={selectedGame.homeTeam.name} />
+                              <AvatarFallback>{selectedGame.homeTeam.abbr}</AvatarFallback>
+                            </Avatar>
+                            <div>
+                              <h3 className="text-lg font-semibold">{selectedGame.homeTeam.name}</h3>
+                            </div>
                           </div>
-                          <Avatar className="h-10 w-10 md:h-12 md:w-12 shrink-0">
-                            <AvatarImage src={selectedGame.homeTeam.logo} alt={selectedGame.homeTeam.name} />
-                            <AvatarFallback>{selectedGame.homeTeam.abbr}</AvatarFallback>
-                          </Avatar>
-                          <div className="flex flex-col items-center shrink-0 px-2 md:px-3">
+                          <div className="flex flex-col items-center gap-2">
                             <span className="text-2xl font-bold text-muted-foreground">vs</span>
                           </div>
-                          <Avatar className="h-10 w-10 md:h-12 md:w-12 shrink-0">
-                            <AvatarImage src={selectedGame.awayTeam.logo} alt={selectedGame.awayTeam.name} />
-                            <AvatarFallback>{selectedGame.awayTeam.abbr}</AvatarFallback>
-                          </Avatar>
-                          <div className="text-left min-w-0">
-                            <h3 className="text-sm md:text-base font-semibold truncate">{selectedGame.awayTeam.name}</h3>
+                          <div className="flex items-center gap-4">
+                            <div className="text-right">
+                              <h3 className="text-lg font-semibold">{selectedGame.awayTeam.name}</h3>
+                            </div>
+                            <Avatar className="h-12 w-12">
+                              <AvatarImage src={selectedGame.awayTeam.logo} alt={selectedGame.awayTeam.name} />
+                              <AvatarFallback>{selectedGame.awayTeam.abbr}</AvatarFallback>
+                            </Avatar>
                           </div>
                         </div>
 
