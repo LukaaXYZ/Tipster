@@ -1,4 +1,4 @@
-import { type User, type InsertUser } from "@shared/schema";
+import { type User, type InsertUser, type Waitlist, type InsertWaitlist } from "@shared/schema";
 import { randomUUID } from "crypto";
 
 // modify the interface with any CRUD methods
@@ -8,13 +8,20 @@ export interface IStorage {
   getUser(id: string): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  
+  // Waitlist methods
+  addToWaitlist(email: InsertWaitlist): Promise<Waitlist>;
+  getWaitlistByEmail(email: string): Promise<Waitlist | undefined>;
+  getAllWaitlist(): Promise<Waitlist[]>;
 }
 
 export class MemStorage implements IStorage {
   private users: Map<string, User>;
+  private waitlist: Map<string, Waitlist>;
 
   constructor() {
     this.users = new Map();
+    this.waitlist = new Map();
   }
 
   async getUser(id: string): Promise<User | undefined> {
@@ -32,6 +39,27 @@ export class MemStorage implements IStorage {
     const user: User = { ...insertUser, id };
     this.users.set(id, user);
     return user;
+  }
+
+  async addToWaitlist(insertWaitlist: InsertWaitlist): Promise<Waitlist> {
+    const id = randomUUID();
+    const entry: Waitlist = {
+      id,
+      email: insertWaitlist.email,
+      joinedAt: new Date(),
+    };
+    this.waitlist.set(id, entry);
+    return entry;
+  }
+
+  async getWaitlistByEmail(email: string): Promise<Waitlist | undefined> {
+    return Array.from(this.waitlist.values()).find(
+      (entry) => entry.email.toLowerCase() === email.toLowerCase(),
+    );
+  }
+
+  async getAllWaitlist(): Promise<Waitlist[]> {
+    return Array.from(this.waitlist.values());
   }
 }
 

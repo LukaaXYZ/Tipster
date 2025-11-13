@@ -70,6 +70,35 @@ Preferred communication style: Simple, everyday language.
 
 **Design Rationale**: Shared schema between client and server enables type-safe API contracts and reduces duplication. PostgreSQL chosen for ACID compliance needed in financial transactions.
 
+## Waitlist Phase (Current)
+
+**Status**: The platform is currently in waitlist mode. All main application routes are hidden and replaced with a landing page for email collection.
+
+**Waitlist Features**:
+- Email collection with duplicate checking
+- Database storage of waitlist entries (in-memory during development)
+- API endpoint: `POST /api/waitlist` for registration, `GET /api/waitlist` for admin view
+- Responsive landing page with value propositions and hero section
+
+**Email Service Integration (TODO)**:
+- Email confirmation is prepared but not yet connected
+- When ready to send emails, integrate either:
+  - **Resend** (recommended): Use Replit's native connector `connector:ccfg_resend_01K69QKYK789WN202XSE3QS17V`
+  - **SendGrid**: Use Replit's connector `connector:ccfg_sendgrid_01K69QKAPBPJ4SWD8GQHGY03D5`
+- Email template should include:
+  - Welcome message
+  - Core value propositions (Only Pay if it Wins, Earn from Your Tips, Real-time Odds, Leaderboard)
+  - Expected launch timeline
+  - Unsubscribe option
+- Location to add email logic: `server/routes.ts` line 34 (see TODO comment)
+
+**How to Exit Waitlist Mode**:
+When ready to launch the full platform:
+1. Uncomment all routes in `client/src/App.tsx`
+2. Uncomment all page imports in `client/src/App.tsx`
+3. Delete or comment out the waitlist-only routes
+4. Optionally keep the waitlist data for early access or promotional offers
+
 ### External Dependencies
 
 **Database**:
