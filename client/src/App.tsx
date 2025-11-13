@@ -3,28 +3,39 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import Waitlist from "@/pages/Waitlist";
 
-// Other pages are hidden during waitlist phase
-// import NotFound from "@/pages/not-found";
-// import Landing from "@/pages/Landing";
-// import Explore from "@/pages/Explore";
-// import SlipDetail from "@/pages/SlipDetail";
-// import CreateSlip from "@/pages/CreateSlip";
-// import Dashboard from "@/pages/Dashboard";
-// import Leaderboard from "@/pages/Leaderboard";
-// import Profile from "@/pages/Profile";
-// import Wallet from "@/pages/Wallet";
+// ============================================
+// TOGGLE MODE: Set to true for waitlist, false for full platform
+// ============================================
+const WAITLIST_MODE = true;
+
+// Import pages
+import Waitlist from "@/pages/Waitlist";
+import NotFound from "@/pages/not-found";
+import Landing from "@/pages/Landing";
+import Explore from "@/pages/Explore";
+import SlipDetail from "@/pages/SlipDetail";
+import CreateSlip from "@/pages/CreateSlip";
+import Dashboard from "@/pages/Dashboard";
+import Leaderboard from "@/pages/Leaderboard";
+import Profile from "@/pages/Profile";
+import Wallet from "@/pages/Wallet";
 
 function Router() {
+  if (WAITLIST_MODE) {
+    // WAITLIST MODE: Show only waitlist page
+    return (
+      <Switch>
+        <Route path="/" component={Waitlist} />
+        <Route component={Waitlist} />
+      </Switch>
+    );
+  }
+
+  // FULL PLATFORM MODE: All routes active
   return (
     <Switch>
-      {/* Waitlist mode - show only waitlist page for all routes */}
-      <Route path="/" component={Waitlist} />
-      <Route component={Waitlist} />
-      
-      {/* Original routes - commented out during waitlist phase */}
-      {/* <Route path="/" component={Landing} />
+      <Route path="/" component={Landing} />
       <Route path="/explore" component={Explore} />
       <Route path="/slip/:id" component={SlipDetail} />
       <Route path="/create" component={CreateSlip} />
@@ -32,7 +43,7 @@ function Router() {
       <Route path="/leaderboard" component={Leaderboard} />
       <Route path="/profile/:username?" component={Profile} />
       <Route path="/wallet" component={Wallet} />
-      <Route component={NotFound} /> */}
+      <Route component={NotFound} />
     </Switch>
   );
 }
