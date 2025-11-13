@@ -978,7 +978,7 @@ export default function Explore() {
                   <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col p-0" data-testid="dialog-slip-detail">
                     <DialogHeader className="shrink-0 p-6 pb-4">
                       {/* Creator Info */}
-                      <div className="flex items-center gap-4">
+                      <div className="flex items-center gap-2">
                         <Avatar className="h-16 w-16">
                           <AvatarFallback className="text-xl bg-primary text-primary-foreground">
                             {slip.creator.username.slice(0, 2).toUpperCase()}
@@ -1409,7 +1409,7 @@ export default function Explore() {
                             <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col p-0" data-testid="dialog-slip-detail">
                               <DialogHeader className="shrink-0 p-6 pb-4">
                                 {/* Creator Info */}
-                                <div className="flex items-center gap-4">
+                                <div className="flex items-center gap-2">
                                   <Avatar className="h-16 w-16">
                                     <AvatarFallback className="text-xl bg-primary text-primary-foreground">
                                       {slip.creator.username.slice(0, 2).toUpperCase()}
