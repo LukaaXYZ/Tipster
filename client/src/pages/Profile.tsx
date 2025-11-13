@@ -571,18 +571,18 @@ export default function Profile() {
 
       {/* User Profile Dialog */}
       <Dialog open={isProfileDialogOpen} onOpenChange={setIsProfileDialogOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh]" data-testid="dialog-user-profile">
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden flex flex-col p-4 sm:p-6" data-testid="dialog-user-profile">
           {selectedTipster && (
-            <div className="flex flex-col h-full">
-              <DialogHeader className="pb-4">
-                <div className="flex items-start gap-4">
-                  <Avatar className="h-20 w-20">
-                    <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
+            <>
+              <DialogHeader className="pb-4 flex-shrink-0">
+                <div className="flex items-start gap-3 sm:gap-4">
+                  <Avatar className="h-16 w-16 sm:h-20 sm:w-20 flex-shrink-0">
+                    <AvatarFallback className="text-xl sm:text-2xl bg-primary text-primary-foreground">
                       {selectedTipster.username.slice(0, 2).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
-                  <div className="flex-1">
-                    <DialogTitle className="text-3xl mb-2">{selectedTipster.username}</DialogTitle>
+                  <div className="flex-1 min-w-0">
+                    <DialogTitle className="text-xl sm:text-2xl md:text-3xl mb-2 break-words">{selectedTipster.username}</DialogTitle>
                     <div className="flex items-center gap-2 flex-wrap">
                       <Badge variant="secondary" className="gap-1">
                         <Trophy className="h-3 w-3" />
@@ -596,34 +596,34 @@ export default function Profile() {
                 </div>
               </DialogHeader>
 
-              <ScrollArea className="flex-1 -mx-6 px-6">
+              <ScrollArea className="flex-1 overflow-y-auto -mx-4 sm:-mx-6 px-4 sm:px-6">
                 <div className="space-y-6 py-4">
                   {/* Stats Grid */}
                   <div>
-                    <h3 className="text-lg font-semibold mb-3">Performance Stats</h3>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <h3 className="text-base sm:text-lg font-semibold mb-3">Performance Stats</h3>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
                       <Card>
-                        <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Win Rate</p>
-                          <p className="text-2xl font-bold text-green-600">{selectedTipster.winRate}%</p>
+                        <CardContent className="p-3 sm:p-4 text-center">
+                          <p className="text-xs sm:text-sm text-muted-foreground mb-1">Win Rate</p>
+                          <p className="text-xl sm:text-2xl font-bold text-green-600">{selectedTipster.winRate}%</p>
                         </CardContent>
                       </Card>
                       <Card>
-                        <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Avg Odds</p>
-                          <p className="text-2xl font-bold text-primary">{selectedTipster.avgOdds}x</p>
+                        <CardContent className="p-3 sm:p-4 text-center">
+                          <p className="text-xs sm:text-sm text-muted-foreground mb-1">Avg Odds</p>
+                          <p className="text-xl sm:text-2xl font-bold text-primary">{selectedTipster.avgOdds}x</p>
                         </CardContent>
                       </Card>
                       <Card>
-                        <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Total Slips</p>
-                          <p className="text-2xl font-bold">{selectedTipster.totalSlips}</p>
+                        <CardContent className="p-3 sm:p-4 text-center">
+                          <p className="text-xs sm:text-sm text-muted-foreground mb-1">Total Slips</p>
+                          <p className="text-xl sm:text-2xl font-bold">{selectedTipster.totalSlips}</p>
                         </CardContent>
                       </Card>
                       <Card>
-                        <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Total Sales</p>
-                          <p className="text-2xl font-bold text-green-600">₾{selectedTipster.profit.toLocaleString()}</p>
+                        <CardContent className="p-3 sm:p-4 text-center">
+                          <p className="text-xs sm:text-sm text-muted-foreground mb-1">Total Sales</p>
+                          <p className="text-xl sm:text-2xl font-bold text-green-600">₾{selectedTipster.profit.toLocaleString()}</p>
                         </CardContent>
                       </Card>
                     </div>
@@ -631,17 +631,17 @@ export default function Profile() {
 
                   {/* Active Bet Slips */}
                   <div>
-                    <h3 className="text-lg font-semibold mb-3">Active Bet Slips</h3>
+                    <h3 className="text-base sm:text-lg font-semibold mb-3">Active Bet Slips</h3>
                     <Card>
-                      <CardContent className="p-8 text-center text-muted-foreground">
-                        <User className="h-12 w-12 mx-auto mb-3 opacity-50" />
-                        <p>No active bet slips available</p>
+                      <CardContent className="p-6 sm:p-8 text-center text-muted-foreground">
+                        <User className="h-10 w-10 sm:h-12 sm:w-12 mx-auto mb-3 opacity-50" />
+                        <p className="text-sm sm:text-base">No active bet slips available</p>
                       </CardContent>
                     </Card>
                   </div>
                 </div>
               </ScrollArea>
-            </div>
+            </>
           )}
         </DialogContent>
       </Dialog>
