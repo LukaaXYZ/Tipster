@@ -987,12 +987,9 @@ export default function Explore() {
                         <div className="flex-1">
                           <DialogTitle className="text-lg mb-1">{slip.creator.username}</DialogTitle>
                           <div className="flex items-center gap-3 text-sm">
-                            <div className="flex items-center gap-1">
-                              <Star className="h-4 w-4 fill-yellow-500 text-yellow-500" />
-                              <span>{slip.creator.rating}</span>
-                            </div>
-                            <span className="text-muted-foreground">•</span>
                             <span className="text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
+                            <span className="text-muted-foreground">•</span>
+                            <span className="text-muted-foreground">{leaderboardData.find(t => t.username === slip.creator.username)?.totalSlips || 0} slips</span>
                           </div>
                         </div>
                         <Button 
@@ -1420,12 +1417,9 @@ export default function Explore() {
                                   <div className="flex-1">
                                     <DialogTitle className="text-lg mb-1">{slip.creator.username}</DialogTitle>
                                     <div className="flex items-center gap-3 text-sm">
-                                      <div className="flex items-center gap-1">
-                                        <Star className="h-4 w-4 fill-yellow-500 text-yellow-500" />
-                                        <span>{slip.creator.rating}</span>
-                                      </div>
-                                      <span className="text-muted-foreground">•</span>
                                       <span className="text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
+                                      <span className="text-muted-foreground">•</span>
+                                      <span className="text-muted-foreground">{leaderboardData.find(t => t.username === slip.creator.username)?.totalSlips || 0} slips</span>
                                     </div>
                                   </div>
                                   <Button 
