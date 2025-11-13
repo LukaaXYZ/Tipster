@@ -788,7 +788,7 @@ export default function CreateSlip() {
                               <AvatarFallback>{selectedGame.homeTeam.abbr}</AvatarFallback>
                             </Avatar>
                             <div>
-                              <h3 className="text-lg font-semibold">{selectedGame.homeTeam.name}</h3>
+                              <h3 className="text-sm md:text-lg font-semibold">{selectedGame.homeTeam.name}</h3>
                             </div>
                           </div>
                           <div className="flex flex-col items-center gap-2">
@@ -796,7 +796,7 @@ export default function CreateSlip() {
                           </div>
                           <div className="flex items-center gap-4">
                             <div className="text-right">
-                              <h3 className="text-lg font-semibold">{selectedGame.awayTeam.name}</h3>
+                              <h3 className="text-sm md:text-lg font-semibold">{selectedGame.awayTeam.name}</h3>
                             </div>
                             <Avatar className="h-12 w-12">
                               <AvatarImage src={selectedGame.awayTeam.logo} alt={selectedGame.awayTeam.name} />
