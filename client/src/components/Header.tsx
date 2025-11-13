@@ -33,27 +33,32 @@ export default function Header() {
 
           {/* Navigation - Always visible */}
           <nav className="flex items-center gap-1 md:gap-1 flex-1 justify-end">
-            {navItems.map((item) => (
-              <Link key={item.path} href={item.path} data-testid={`link-nav-${item.label.toLowerCase().replace(" ", "-")}`}>
-                <Button
-                  variant={
-                    item.isSpecial 
-                      ? (location === item.path ? "default" : "outline")
-                      : (location === item.path ? "secondary" : "ghost")
-                  }
-                  size="sm"
-                  className="text-xs md:text-sm px-2.5 md:px-3 min-h-9"
-                  onClick={() => {
-                    if (location === item.path) {
-                      window.scrollTo({ top: 0, behavior: 'smooth' });
+            {navItems.map((item) => {
+              // Check if this item is active (including root path for Explore)
+              const isActive = location === item.path || (item.path === '/explore' && location === '/');
+              
+              return (
+                <Link key={item.path} href={item.path} data-testid={`link-nav-${item.label.toLowerCase().replace(" ", "-")}`}>
+                  <Button
+                    variant={
+                      item.isSpecial 
+                        ? (isActive ? "default" : "outline")
+                        : (isActive ? "secondary" : "ghost")
                     }
-                  }}
-                >
-                  <span className="hidden sm:inline">{item.label}</span>
-                  <span className="sm:hidden">{item.mobileLabel}</span>
-                </Button>
-              </Link>
-            ))}
+                    size="sm"
+                    className="text-xs md:text-sm px-2.5 md:px-3 min-h-9"
+                    onClick={() => {
+                      if (isActive) {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
+                    }}
+                  >
+                    <span className="hidden sm:inline">{item.label}</span>
+                    <span className="sm:hidden">{item.mobileLabel}</span>
+                  </Button>
+                </Link>
+              );
+            })}
           </nav>
         </div>
       </div>
