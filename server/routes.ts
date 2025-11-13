@@ -59,9 +59,10 @@ async function sendWaitlistEmail(email: string): Promise<void> {
       return;
     }
 
+    console.log("Sending email with fromEmail:", credentials.fromEmail);
     const resend = new Resend(credentials.apiKey);
 
-    await resend.emails.send({
+    const result = await resend.emails.send({
       from: credentials.fromEmail,
       to: email,
       subject: "Welcome to Tipster - You're on the Waitlist!",
@@ -124,9 +125,13 @@ async function sendWaitlistEmail(email: string): Promise<void> {
       `
     });
     console.log("Waitlist confirmation email sent to:", email);
+    console.log("Resend API response:", JSON.stringify(result, null, 2));
   } catch (error) {
     // Don't fail the registration if email fails - just log it
     console.error("Failed to send waitlist email:", error);
+    if (error && typeof error === 'object') {
+      console.error("Error details:", JSON.stringify(error, null, 2));
+    }
   }
 }
 
