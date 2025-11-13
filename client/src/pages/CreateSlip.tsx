@@ -962,8 +962,13 @@ export default function CreateSlip() {
                               data-testid={`game-${game.id}`}
                             >
                               <div className="flex items-start gap-2 md:gap-6">
-                                {/* Left side - Teams with VS and Time */}
+                                {/* Left side - Time and Teams */}
                                 <div className="flex-1 min-w-0 space-y-1 md:space-y-2">
+                                  <div className="flex items-center gap-2 text-xs md:text-sm text-muted-foreground">
+                                    <span className="hidden md:inline">{game.time}</span>
+                                    <span className="md:hidden text-[10px]">{game.time.split(' ').slice(-2).join(' ')}</span>
+                                  </div>
+                                  
                                   {/* Home Team - Clickable */}
                                   <button
                                     onClick={() => handleGameClick(game)}
@@ -979,11 +984,6 @@ export default function CreateSlip() {
                                     <span className="text-xs md:text-sm font-medium truncate">{game.homeTeam.name}</span>
                                   </button>
                                   
-                                  {/* VS Text - Centered */}
-                                  <div className="flex justify-center">
-                                    <span className="text-xs md:text-sm font-semibold text-muted-foreground">VS</span>
-                                  </div>
-                                  
                                   {/* Away Team - Clickable */}
                                   <button
                                     onClick={() => handleGameClick(game)}
@@ -998,14 +998,6 @@ export default function CreateSlip() {
                                     </Avatar>
                                     <span className="text-xs md:text-sm font-medium truncate">{game.awayTeam.name}</span>
                                   </button>
-                                  
-                                  {/* Time - Centered below VS */}
-                                  <div className="flex justify-center">
-                                    <span className="text-xs md:text-sm text-muted-foreground">
-                                      <span className="hidden md:inline">{game.time}</span>
-                                      <span className="md:hidden text-[10px]">{game.time.split(' ').slice(-2).join(' ')}</span>
-                                    </span>
-                                  </div>
                                 </div>
 
                                 {/* Right side - Odds buttons with 1x2 label above Draw */}
