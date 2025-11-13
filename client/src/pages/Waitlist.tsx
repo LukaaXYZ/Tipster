@@ -168,7 +168,7 @@ export default function Waitlist() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
             {features.map((feature, idx) => (
-              <Card key={idx} className="hover-elevate" data-testid={`card-feature-${idx}`}>
+              <Card key={idx} data-testid={`card-feature-${idx}`}>
                 <CardContent className="p-6 space-y-4">
                   <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
                     <feature.icon className="h-6 w-6 text-primary" />
