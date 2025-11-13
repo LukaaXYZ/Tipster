@@ -151,22 +151,6 @@ export default function Waitlist() {
               </form>
             </CardContent>
           </Card>
-
-          {/* Social Proof */}
-          <div className="flex items-center justify-center gap-6 text-white/90 flex-wrap">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-green-400" />
-              <span className="text-sm">Free to Join</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-green-400" />
-              <span className="text-sm">Early Access</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="h-5 w-5 text-green-400" />
-              <span className="text-sm">Exclusive Benefits</span>
-            </div>
-          </div>
         </div>
       </section>
 
