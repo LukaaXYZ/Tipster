@@ -1,6 +1,8 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 
 export default function Footer() {
+  const [location] = useLocation();
+
   return (
     <footer className="border-t bg-card mt-auto">
       <div className="container mx-auto px-4 py-12">
@@ -32,7 +34,20 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Company</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><Link href="/landing" data-testid="link-footer-about"><span className="hover:text-foreground">About</span></Link></li>
+              <li>
+                <Link href="/landing" data-testid="link-footer-about">
+                  <span 
+                    className="hover:text-foreground"
+                    onClick={() => {
+                      if (location === '/landing') {
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }
+                    }}
+                  >
+                    About
+                  </span>
+                </Link>
+              </li>
               <li><a href="#" className="hover:text-foreground" data-testid="link-footer-blog">Blog</a></li>
               <li><a href="#" className="hover:text-foreground" data-testid="link-footer-careers">Careers</a></li>
             </ul>
