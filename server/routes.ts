@@ -4,18 +4,65 @@ import { storage } from "./storage";
 import { insertWaitlistSchema } from "@shared/schema";
 import { Resend } from "resend";
 
-// Initialize Resend (will be undefined if API key not set)
-const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+// Resend connector authentication (uses Replit's managed credentials)
+interface ResendCredentials {
+  apiKey: string;
+  fromEmail: string;
+}
+
+async function getResendCredentials(): Promise<ResendCredentials | null> {
+  try {
+    const hostname = process.env.REPLIT_CONNECTORS_HOSTNAME;
+    const xReplitToken = process.env.REPL_IDENTITY 
+      ? 'repl ' + process.env.REPL_IDENTITY 
+      : process.env.WEB_REPL_RENEWAL 
+      ? 'depl ' + process.env.WEB_REPL_RENEWAL 
+      : null;
+
+    if (!xReplitToken || !hostname) {
+      return null;
+    }
+
+    const response = await fetch(
+      'https://' + hostname + '/api/v2/connection?include_secrets=true&connector_names=resend',
+      {
+        headers: {
+          'Accept': 'application/json',
+          'X_REPLIT_TOKEN': xReplitToken
+        }
+      }
+    );
+
+    const data = await response.json();
+    const connectionSettings = data.items?.[0];
+
+    if (!connectionSettings || !connectionSettings.settings?.api_key) {
+      return null;
+    }
+
+    return {
+      apiKey: connectionSettings.settings.api_key,
+      fromEmail: connectionSettings.settings.from_email || "Tipster <onboarding@resend.dev>"
+    };
+  } catch (error) {
+    console.error("Failed to get Resend credentials:", error);
+    return null;
+  }
+}
 
 async function sendWaitlistEmail(email: string): Promise<void> {
-  if (!resend) {
-    console.log("Resend not configured - skipping email to:", email);
-    return;
-  }
-
   try {
+    const credentials = await getResendCredentials();
+    
+    if (!credentials) {
+      console.log("Resend not configured - skipping email to:", email);
+      return;
+    }
+
+    const resend = new Resend(credentials.apiKey);
+
     await resend.emails.send({
-      from: "Tipster <onboarding@resend.dev>", // Update this to your verified domain later
+      from: credentials.fromEmail,
       to: email,
       subject: "Welcome to Tipster - You're on the Waitlist!",
       html: `
