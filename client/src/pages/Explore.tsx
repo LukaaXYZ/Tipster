@@ -1352,8 +1352,8 @@ export default function Explore() {
                       {selectedTipster.username.slice(0, 2).toUpperCase()}
                     </AvatarFallback>
                   </Avatar>
-                  <div className="flex-1">
-                    <DialogTitle className="text-3xl mb-2">{selectedTipster.username}</DialogTitle>
+                  <div className="flex-1 min-w-0">
+                    <DialogTitle className="text-3xl mb-2 text-left">{selectedTipster.username}</DialogTitle>
                     <div className="flex items-center gap-2 flex-wrap">
                       <Badge variant="secondary" className="gap-1">
                         <Trophy className="h-3 w-3" />
