@@ -975,8 +975,8 @@ export default function Explore() {
                       <CompactSlipCard slip={slip} />
                     </button>
                   </DialogTrigger>
-                  <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col" data-testid="dialog-slip-detail">
-                    <DialogHeader className="shrink-0">
+                  <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col p-0" data-testid="dialog-slip-detail">
+                    <DialogHeader className="shrink-0 p-6 pb-4">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1">
                           <DialogTitle className="text-2xl mb-2">{slip.title}</DialogTitle>
@@ -996,7 +996,7 @@ export default function Explore() {
                       </div>
                     </DialogHeader>
 
-                    <div className="space-y-6 pt-4 overflow-y-auto flex-1 min-h-0">
+                    <div className="space-y-6 px-6 overflow-y-auto flex-1 min-h-0">
                       {/* Game Timing */}
                       {slip.matchups && slip.matchups.length > 0 && slip.matchups[0].startTime && (
                         <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap pb-2">
@@ -1051,7 +1051,7 @@ export default function Explore() {
                       </div>
 
                       {/* Creator Info */}
-                      <div className="flex items-center gap-4 p-4 bg-muted/30 rounded-lg">
+                      <div className="flex items-center gap-4 p-4 bg-muted/30 rounded-lg mb-4">
                         <Avatar className="h-16 w-16">
                           <AvatarFallback className="text-xl bg-primary text-primary-foreground">
                             {slip.creator.username.slice(0, 2).toUpperCase()}
@@ -1084,19 +1084,19 @@ export default function Explore() {
                           View Profile
                         </Button>
                       </div>
+                    </div>
 
-                      {/* Purchase Button */}
-                      <div className="space-y-2">
-                        <Link href={`/slip/${slip.id}`}>
-                          <Button className="w-full" size="lg" data-testid="button-purchase-dialog">
-                            Purchase for ₾10
-                            <ArrowRight className="ml-2 h-5 w-5" />
-                          </Button>
-                        </Link>
-                        <p className="text-xs text-center text-muted-foreground">
-                          Auto-refund if bets lose
-                        </p>
-                      </div>
+                    {/* Fixed Purchase Button - Detached and Static */}
+                    <div className="shrink-0 border-t bg-card p-6 space-y-2 shadow-lg">
+                      <Link href={`/slip/${slip.id}`}>
+                        <Button className="w-full" size="lg" data-testid="button-purchase-dialog">
+                          Purchase for ₾10
+                          <ArrowRight className="ml-2 h-5 w-5" />
+                        </Button>
+                      </Link>
+                      <p className="text-xs text-center text-muted-foreground">
+                        Auto-refund if bets lose
+                      </p>
                     </div>
                   </DialogContent>
                 </Dialog>
