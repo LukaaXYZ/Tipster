@@ -1367,34 +1367,34 @@ export default function Explore() {
                 </div>
               </DialogHeader>
 
-              <ScrollArea className="flex-1 -mx-6 px-6 overflow-auto">
-                <div className="space-y-6 py-4">
+              <ScrollArea className="flex-1 -mx-6 px-4 sm:px-6 overflow-auto">
+                <div className="space-y-4 sm:space-y-6 py-3 sm:py-4">
                   {/* Stats Grid */}
                   <div>
-                    <h3 className="text-lg font-semibold mb-3">Performance Stats</h3>
-                    <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Performance Stats</h3>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-2 sm:gap-4">
                       <Card>
-                        <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Win Rate</p>
-                          <p className="text-2xl font-bold text-green-600">{selectedTipster.winRate}%</p>
+                        <CardContent className="p-3 sm:p-4 text-center">
+                          <p className="text-xs sm:text-sm text-muted-foreground mb-1">Win Rate</p>
+                          <p className="text-lg sm:text-2xl font-bold text-green-600">{selectedTipster.winRate}%</p>
                         </CardContent>
                       </Card>
                       <Card>
-                        <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Avg Odds</p>
-                          <p className="text-2xl font-bold text-primary">{selectedTipster.avgOdds}x</p>
+                        <CardContent className="p-3 sm:p-4 text-center">
+                          <p className="text-xs sm:text-sm text-muted-foreground mb-1">Avg Odds</p>
+                          <p className="text-lg sm:text-2xl font-bold text-primary">{selectedTipster.avgOdds}x</p>
                         </CardContent>
                       </Card>
                       <Card>
-                        <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Total Slips</p>
-                          <p className="text-2xl font-bold">{selectedTipster.totalSlips}</p>
+                        <CardContent className="p-3 sm:p-4 text-center">
+                          <p className="text-xs sm:text-sm text-muted-foreground mb-1">Total Slips</p>
+                          <p className="text-lg sm:text-2xl font-bold">{selectedTipster.totalSlips}</p>
                         </CardContent>
                       </Card>
                       <Card>
-                        <CardContent className="p-4 text-center">
-                          <p className="text-sm text-muted-foreground mb-1">Total Sales</p>
-                          <p className="text-2xl font-bold text-green-600">₾{selectedTipster.profit.toLocaleString()}</p>
+                        <CardContent className="p-3 sm:p-4 text-center">
+                          <p className="text-xs sm:text-sm text-muted-foreground mb-1">Total Sales</p>
+                          <p className="text-lg sm:text-2xl font-bold text-green-600">₾{selectedTipster.profit.toLocaleString()}</p>
                         </CardContent>
                       </Card>
                     </div>
@@ -1402,7 +1402,7 @@ export default function Explore() {
 
                   {/* Active Bet Slips */}
                   <div>
-                    <h3 className="text-lg font-semibold mb-3">Active Bet Slips</h3>
+                    <h3 className="text-base sm:text-lg font-semibold mb-2 sm:mb-3">Active Bet Slips</h3>
                     {getUserBetSlips(selectedTipster.username).length > 0 ? (
                       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                         {getUserBetSlips(selectedTipster.username).map((slip) => (
