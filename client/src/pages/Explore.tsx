@@ -1342,10 +1342,10 @@ export default function Explore() {
           setSlipBeforeProfile(null);
         }
       }}>
-        <DialogContent className="max-w-4xl max-h-[90vh]" data-testid="dialog-user-profile">
+        <DialogContent className="max-w-4xl max-h-[90vh] flex flex-col" data-testid="dialog-user-profile">
           {selectedTipster && (
-            <div className="flex flex-col h-full">
-              <DialogHeader className="pb-4">
+            <>
+              <DialogHeader className="pb-4 flex-shrink-0">
                 <div className="flex items-start gap-4">
                   <Avatar className="h-20 w-20">
                     <AvatarFallback className="text-2xl bg-primary text-primary-foreground">
@@ -1367,7 +1367,7 @@ export default function Explore() {
                 </div>
               </DialogHeader>
 
-              <ScrollArea className="flex-1 -mx-6 px-6">
+              <ScrollArea className="flex-1 -mx-6 px-6 overflow-auto">
                 <div className="space-y-6 py-4">
                   {/* Stats Grid */}
                   <div>
@@ -1420,7 +1420,7 @@ export default function Explore() {
                   </div>
                 </div>
               </ScrollArea>
-            </div>
+            </>
           )}
         </DialogContent>
       </Dialog>
