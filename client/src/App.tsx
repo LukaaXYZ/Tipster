@@ -35,7 +35,8 @@ function Router() {
   // FULL PLATFORM MODE: All routes active
   return (
     <Switch>
-      <Route path="/" component={Landing} />
+      <Route path="/" component={Explore} />
+      <Route path="/landing" component={Landing} />
       <Route path="/explore" component={Explore} />
       <Route path="/slip/:id" component={SlipDetail} />
       <Route path="/create" component={CreateSlip} />
