@@ -792,7 +792,6 @@ export default function CreateSlip() {
                             </div>
                           </div>
                           <div className="flex flex-col items-center gap-2">
-                            <p className="text-sm text-muted-foreground">{selectedGame.time}</p>
                             <span className="text-2xl font-bold text-muted-foreground">vs</span>
                           </div>
                           <div className="flex items-center gap-4">
@@ -804,6 +803,11 @@ export default function CreateSlip() {
                               <AvatarFallback>{selectedGame.awayTeam.abbr}</AvatarFallback>
                             </Avatar>
                           </div>
+                        </div>
+
+                        {/* Date and Time - Centered */}
+                        <div className="flex flex-col items-center text-center mb-4">
+                          <p className="text-sm text-muted-foreground">{selectedGame.time}</p>
                         </div>
 
                         {/* Search Bar */}
