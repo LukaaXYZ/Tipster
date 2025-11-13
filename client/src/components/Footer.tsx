@@ -48,8 +48,6 @@ export default function Footer() {
                   </span>
                 </Link>
               </li>
-              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-blog">Blog</a></li>
-              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-careers">Careers</a></li>
             </ul>
           </div>
         </div>
