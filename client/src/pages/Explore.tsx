@@ -1407,7 +1407,13 @@ export default function Explore() {
                       <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
                         {getUserBetSlips(selectedTipster.username).map((slip) => (
                           <Dialog key={slip.id} open={selectedSlip?.id === slip.id} onOpenChange={(open) => {
-                            if (!open) setSelectedSlip(null);
+                            if (!open) {
+                              setSelectedSlip(null);
+                              // Reopen the profile dialog when slip dialog closes
+                              if (selectedTipster) {
+                                setIsProfileDialogOpen(true);
+                              }
+                            }
                           }}>
                             <DialogTrigger asChild>
                               <div 
@@ -1415,11 +1421,15 @@ export default function Explore() {
                                 tabIndex={0}
                                 className="cursor-pointer"
                                 data-testid={`button-open-slip-profile-${slip.id}`}
-                                onClick={() => setSelectedSlip(slip)}
+                                onClick={() => {
+                                  setSelectedSlip(slip);
+                                  setIsProfileDialogOpen(false); // Close profile dialog when opening slip
+                                }}
                                 onKeyDown={(e) => {
                                   if (e.key === 'Enter' || e.key === ' ') {
                                     e.preventDefault();
                                     setSelectedSlip(slip);
+                                    setIsProfileDialogOpen(false); // Close profile dialog when opening slip
                                   }
                                 }}
                               >
