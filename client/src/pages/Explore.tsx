@@ -996,6 +996,7 @@ export default function Explore() {
                         <Button 
                           variant="outline" 
                           size="sm"
+                          className="mr-8"
                           onClick={() => {
                             const tipster = leaderboardData.find(t => t.username === slip.creator.username);
                             if (tipster) {
@@ -1427,6 +1428,7 @@ export default function Explore() {
                                   <Button 
                                     variant="outline" 
                                     size="sm"
+                                    className="mr-8"
                                     onClick={() => {
                                       const tipster = leaderboardData.find(t => t.username === slip.creator.username);
                                       if (tipster) {
