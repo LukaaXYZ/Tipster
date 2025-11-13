@@ -786,7 +786,7 @@ export default function CreateSlip() {
                           <p className="text-sm text-muted-foreground">{selectedGame.time}</p>
                         </div>
 
-                        <div className="grid grid-cols-[1fr_auto_1fr] gap-2 md:gap-4 items-center mb-4">
+                        <div className="grid grid-cols-[1fr_auto_1fr] gap-4 md:gap-8 items-center mb-4">
                           <div className="flex items-center gap-2 md:gap-4 justify-end">
                             <Avatar className="h-12 w-12 shrink-0">
                               <AvatarImage src={selectedGame.homeTeam.logo} alt={selectedGame.homeTeam.name} />
