@@ -43,6 +43,11 @@ export default function Header() {
                   }
                   size="sm"
                   className="text-xs md:text-sm px-2.5 md:px-3 min-h-9"
+                  onClick={() => {
+                    if (location === item.path) {
+                      window.scrollTo({ top: 0, behavior: 'smooth' });
+                    }
+                  }}
                 >
                   <span className="hidden sm:inline">{item.label}</span>
                   <span className="sm:hidden">{item.mobileLabel}</span>
