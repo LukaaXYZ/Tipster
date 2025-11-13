@@ -179,6 +179,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Admin endpoint to delete waitlist entry (for testing - add auth later)
+  app.delete("/api/waitlist/:email", async (req, res) => {
+    try {
+      const { email } = req.params;
+      const deleted = await storage.deleteWaitlistByEmail(email);
+      
+      if (deleted) {
+        return res.json({ 
+          message: "Email removed from waitlist",
+          email 
+        });
+      } else {
+        return res.status(404).json({ 
+          error: "Email not found in waitlist" 
+        });
+      }
+    } catch (error) {
+      console.error("Waitlist delete error:", error);
+      return res.status(500).json({ 
+        error: "Failed to delete from waitlist" 
+      });
+    }
+  });
+
   // TODO: Admin endpoint to view waitlist - MUST add authentication before enabling
   // Uncomment this only after implementing proper authentication/authorization
   // app.get("/api/waitlist", async (req, res) => {

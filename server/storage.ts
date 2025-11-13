@@ -13,6 +13,7 @@ export interface IStorage {
   addToWaitlist(email: InsertWaitlist): Promise<Waitlist>;
   getWaitlistByEmail(email: string): Promise<Waitlist | undefined>;
   getAllWaitlist(): Promise<Waitlist[]>;
+  deleteWaitlistByEmail(email: string): Promise<boolean>;
 }
 
 export class MemStorage implements IStorage {
@@ -60,6 +61,18 @@ export class MemStorage implements IStorage {
 
   async getAllWaitlist(): Promise<Waitlist[]> {
     return Array.from(this.waitlist.values());
+  }
+
+  async deleteWaitlistByEmail(email: string): Promise<boolean> {
+    const entry = Array.from(this.waitlist.entries()).find(
+      ([_, waitlistEntry]) => waitlistEntry.email.toLowerCase() === email.toLowerCase(),
+    );
+    
+    if (entry) {
+      this.waitlist.delete(entry[0]);
+      return true;
+    }
+    return false;
   }
 }
 
