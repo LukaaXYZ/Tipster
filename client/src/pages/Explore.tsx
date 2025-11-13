@@ -986,10 +986,11 @@ export default function Explore() {
                         </Avatar>
                         <div className="flex-1">
                           <DialogTitle className="text-lg mb-1">{slip.creator.username}</DialogTitle>
-                          <div className="flex items-center gap-3 text-sm">
-                            <span className="text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
-                            <span className="text-muted-foreground">•</span>
-                            <span className="text-muted-foreground">{leaderboardData.find(t => t.username === slip.creator.username)?.totalSlips || 0} slips</span>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-sm text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
+                            <Badge variant="default">
+                              {leaderboardData.find(t => t.username === slip.creator.username)?.totalSlips || 0} Total Slips
+                            </Badge>
                           </div>
                         </div>
                         <Button 
@@ -1416,10 +1417,11 @@ export default function Explore() {
                                   </Avatar>
                                   <div className="flex-1">
                                     <DialogTitle className="text-lg mb-1">{slip.creator.username}</DialogTitle>
-                                    <div className="flex items-center gap-3 text-sm">
-                                      <span className="text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
-                                      <span className="text-muted-foreground">•</span>
-                                      <span className="text-muted-foreground">{leaderboardData.find(t => t.username === slip.creator.username)?.totalSlips || 0} slips</span>
+                                    <div className="flex items-center gap-2 flex-wrap">
+                                      <span className="text-sm text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
+                                      <Badge variant="default">
+                                        {leaderboardData.find(t => t.username === slip.creator.username)?.totalSlips || 0} Total Slips
+                                      </Badge>
                                     </div>
                                   </div>
                                   <Button 
