@@ -973,8 +973,8 @@ export default function Explore() {
                       <CompactSlipCard slip={slip} />
                     </button>
                   </DialogTrigger>
-                  <DialogContent className="max-w-2xl max-h-[90vh] overflow-y-auto" data-testid="dialog-slip-detail">
-                    <DialogHeader>
+                  <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col" data-testid="dialog-slip-detail">
+                    <DialogHeader className="shrink-0">
                       <div className="flex items-start justify-between gap-4">
                         <div className="flex-1">
                           <DialogTitle className="text-2xl mb-2">{slip.title}</DialogTitle>
@@ -994,7 +994,7 @@ export default function Explore() {
                       </div>
                     </DialogHeader>
 
-                    <div className="space-y-6 pt-4">
+                    <div className="space-y-6 pt-4 overflow-y-auto flex-1 min-h-0">
                       {/* Game Timing */}
                       {slip.matchups && slip.matchups.length > 0 && slip.matchups[0].startTime && (
                         <div className="flex items-center gap-4 text-sm text-muted-foreground flex-wrap pb-2">
