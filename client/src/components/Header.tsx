@@ -17,7 +17,7 @@ export default function Header() {
       <div className="container mx-auto px-2 md:px-4">
         <div className="flex h-14 md:h-16 items-center justify-between gap-2">
           {/* Logo */}
-          <Link href="/" data-testid="link-home">
+          <Link href="/landing" data-testid="link-home">
             <div className="flex items-center gap-1.5 md:gap-2 hover-elevate rounded-md px-1.5 md:px-2 py-1">
               <TrendingUp className="h-5 w-5 md:h-6 md:w-6 text-primary" />
               <span className="text-base md:text-xl font-bold">Tipster</span>
