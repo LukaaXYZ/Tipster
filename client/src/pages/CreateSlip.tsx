@@ -787,20 +787,20 @@ export default function CreateSlip() {
                         </div>
 
                         <div className="grid grid-cols-[1fr_auto_1fr] gap-4 md:gap-8 items-center mb-4">
-                          <div className="flex items-center gap-2 md:gap-4 justify-end">
+                          <div className="flex items-center gap-2 md:gap-4 justify-start">
                             <Avatar className="h-12 w-12 shrink-0">
                               <AvatarImage src={selectedGame.homeTeam.logo} alt={selectedGame.homeTeam.name} />
                               <AvatarFallback>{selectedGame.homeTeam.abbr}</AvatarFallback>
                             </Avatar>
-                            <div className="min-w-0 text-right">
+                            <div className="min-w-0 text-left">
                               <h3 className="text-sm md:text-lg font-semibold leading-tight">{selectedGame.homeTeam.name}</h3>
                             </div>
                           </div>
                           <div className="flex flex-col items-center gap-2 px-2 md:px-4">
                             <span className="text-2xl font-bold text-muted-foreground whitespace-nowrap">vs</span>
                           </div>
-                          <div className="flex items-center gap-2 md:gap-4">
-                            <div className="min-w-0 text-left">
+                          <div className="flex items-center gap-2 md:gap-4 justify-end">
+                            <div className="min-w-0 text-right">
                               <h3 className="text-sm md:text-lg font-semibold leading-tight">{selectedGame.awayTeam.name}</h3>
                             </div>
                             <Avatar className="h-12 w-12 shrink-0">
