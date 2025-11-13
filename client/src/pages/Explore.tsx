@@ -924,7 +924,7 @@ export default function Explore() {
             </h1>
             
             <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8">
-              The marketplace where you only pay for winning tips. Buy expert predictions or earn by sharing yours.
+              Buy expert predictions with auto-refund on losses, or earn by sharing your winning tips.
             </p>
             
             <div className="flex flex-wrap gap-8 justify-center pt-4">
@@ -1092,7 +1092,7 @@ export default function Explore() {
                           </Button>
                         </Link>
                         <p className="text-xs text-center text-muted-foreground">
-                          Only pay if all bets win
+                          Auto-refund if bets lose
                         </p>
                       </div>
                     </div>

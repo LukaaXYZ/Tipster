@@ -8,7 +8,7 @@ export default function Footer() {
           <div>
             <h3 className="font-bold text-lg mb-4">Tipster</h3>
             <p className="text-sm text-muted-foreground">
-              The betting slip marketplace where you only pay for winning tips.
+              The betting slip marketplace with auto-refund on losing tips.
             </p>
           </div>
           

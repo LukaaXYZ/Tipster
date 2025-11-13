@@ -231,7 +231,7 @@ export default function Landing() {
           </h1>
           
           <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
-            The marketplace where you only pay for winning tips. Buy expert predictions or earn by sharing yours.
+            Buy expert predictions with auto-refund on losses, or earn by sharing your winning tips.
           </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-4">

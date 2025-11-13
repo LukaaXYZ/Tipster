@@ -225,7 +225,7 @@ export default function BetSlipCard({ slip, variant = "default", onClick }: BetS
 
       <CardFooter className="flex items-center justify-between gap-2 pt-0">
         <div>
-          <p className="text-xs text-muted-foreground">Only pay if it wins</p>
+          <p className="text-xs text-muted-foreground">Auto-refund if it loses</p>
         </div>
         <Link href={`/slip/${slip.id}`}>
           <Button data-testid={`button-view-${slip.id}`}>
