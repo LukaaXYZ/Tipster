@@ -18,7 +18,10 @@ export default function Header() {
         <div className="flex h-14 md:h-16 items-center justify-between gap-2">
           {/* Logo */}
           <Link href="/landing" data-testid="link-home">
-            <div className="flex items-center gap-1.5 md:gap-2 hover-elevate rounded-md px-1.5 md:px-2 py-1">
+            <div 
+              className="flex items-center gap-1.5 md:gap-2 hover-elevate rounded-md px-1.5 md:px-2 py-1"
+              onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            >
               <TrendingUp className="h-5 w-5 md:h-6 md:w-6 text-primary" />
               <span className="text-base md:text-xl font-bold">Tipster</span>
             </div>
