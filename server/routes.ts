@@ -2,6 +2,86 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertWaitlistSchema } from "@shared/schema";
+import { Resend } from "resend";
+
+// Initialize Resend (will be undefined if API key not set)
+const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KEY) : null;
+
+async function sendWaitlistEmail(email: string): Promise<void> {
+  if (!resend) {
+    console.log("Resend not configured - skipping email to:", email);
+    return;
+  }
+
+  try {
+    await resend.emails.send({
+      from: "Tipster <onboarding@resend.dev>", // Update this to your verified domain later
+      to: email,
+      subject: "Welcome to Tipster - You're on the Waitlist!",
+      html: `
+        <!DOCTYPE html>
+        <html>
+          <head>
+            <style>
+              body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px; }
+              .header { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px 20px; text-align: center; border-radius: 8px; margin-bottom: 30px; }
+              .header h1 { margin: 0; font-size: 32px; }
+              .content { background: #f9fafb; padding: 30px; border-radius: 8px; margin-bottom: 20px; }
+              .feature { background: white; padding: 20px; margin: 15px 0; border-radius: 6px; border-left: 4px solid #667eea; }
+              .feature h3 { margin: 0 0 10px 0; color: #667eea; }
+              .feature p { margin: 0; color: #666; }
+              .cta { text-align: center; padding: 20px; }
+              .footer { text-align: center; color: #999; font-size: 14px; margin-top: 30px; }
+            </style>
+          </head>
+          <body>
+            <div class="header">
+              <h1>Welcome to Tipster</h1>
+              <p style="margin: 10px 0 0 0; font-size: 18px;">You're on the waitlist!</p>
+            </div>
+            
+            <div class="content">
+              <p>Thanks for joining our exclusive waitlist! You're among the first to experience the future of risk-free betting tips.</p>
+              
+              <div class="feature">
+                <h3>Only Pay if it Wins</h3>
+                <p>Revolutionary pay-on-win model - automatic refunds on losing bets. Zero risk for buyers.</p>
+              </div>
+              
+              <div class="feature">
+                <h3>Earn from Your Tips</h3>
+                <p>Share your betting expertise and earn money when your predictions win. Turn knowledge into income.</p>
+              </div>
+              
+              <div class="feature">
+                <h3>Real-time Odds</h3>
+                <p>Live odds integration ensures you always see current betting lines and maximize value.</p>
+              </div>
+              
+              <div class="feature">
+                <h3>Leaderboard Rankings</h3>
+                <p>Track top tipsters by win rate and earnings. Follow the best performers and build your reputation.</p>
+              </div>
+            </div>
+            
+            <div class="cta">
+              <p style="font-size: 16px; color: #666;">We'll notify you as soon as we launch. Stay tuned!</p>
+            </div>
+            
+            <div class="footer">
+              <p>You're receiving this because you signed up for the Tipster waitlist.</p>
+              <p>Questions? Just reply to this email.</p>
+            </div>
+          </body>
+        </html>
+      `
+    });
+    console.log("Waitlist confirmation email sent to:", email);
+  } catch (error) {
+    // Don't fail the registration if email fails - just log it
+    console.error("Failed to send waitlist email:", error);
+  }
+}
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Waitlist registration endpoint
@@ -32,8 +112,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Add to waitlist
       const waitlistEntry = await storage.addToWaitlist({ email });
 
-      // TODO: Send confirmation email when email service is connected
-      // This is where you'll integrate Resend/SendGrid later
+      // Send confirmation email (non-blocking)
+      sendWaitlistEmail(email).catch(err => 
+        console.error("Email send failed:", err)
+      );
 
       return res.status(201).json({ 
         message: "Successfully joined the waitlist!",
