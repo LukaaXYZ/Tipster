@@ -281,7 +281,7 @@ export default function Landing() {
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {features.map((feature, idx) => (
-              <Card key={idx}>
+              <Card key={idx} className="no-default-hover-elevate">
                 <CardContent className="p-6">
                   <div className="rounded-lg bg-primary/10 p-3 w-fit mb-4">
                     <feature.icon className="h-6 w-6 text-primary" />
