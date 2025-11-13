@@ -32,7 +32,7 @@ export default function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Company</h4>
             <ul className="space-y-2 text-sm text-muted-foreground">
-              <li><a href="#" className="hover:text-foreground" data-testid="link-footer-about">About</a></li>
+              <li><Link href="/" data-testid="link-footer-about"><span className="hover:text-foreground">About</span></Link></li>
               <li><a href="#" className="hover:text-foreground" data-testid="link-footer-blog">Blog</a></li>
               <li><a href="#" className="hover:text-foreground" data-testid="link-footer-careers">Careers</a></li>
             </ul>
