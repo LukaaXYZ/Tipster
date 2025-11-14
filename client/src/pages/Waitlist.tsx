@@ -88,7 +88,7 @@ export default function Waitlist() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Header */}
-      <header className="bg-white border-b border-border/40">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white">
         <div className="container mx-auto px-6 py-5">
           <div className="flex items-center justify-between">
             {/* Logo/Name */}
@@ -128,7 +128,7 @@ export default function Waitlist() {
       </header>
 
       {/* Hero Section */}
-      <section id="get-started" className="relative min-h-screen flex items-center justify-center bg-white scroll-mt-20">
+      <section id="get-started" className="relative min-h-screen flex items-center justify-center bg-white pt-16 scroll-mt-20">
         <div className="container mx-auto px-4 py-20 text-center space-y-8 max-w-4xl">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight" data-testid="text-hero-title">
             Never Pay for a Losing Bet Slip Again
