@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -12,6 +12,12 @@ export default function Waitlist() {
   const [email, setEmail] = useState("");
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [isAlreadyJoined, setIsAlreadyJoined] = useState(false);
+  const [odds, setOdds] = useState([
+    { team: "Team A", odds: 2.5 },
+    { team: "Draw", odds: 3.2 },
+    { team: "Team B", odds: 1.8 }
+  ]);
+  const [oddsChanged, setOddsChanged] = useState([false, false, false]);
   const { toast } = useToast();
 
   const scrollToSection = (sectionId: string) => {
@@ -20,6 +26,24 @@ export default function Waitlist() {
       element.scrollIntoView({ behavior: "smooth" });
     }
   };
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      const randomIndex = Math.floor(Math.random() * 3);
+      setOdds(prev => prev.map((item, i) => {
+        if (i === randomIndex) {
+          const increase = (Math.random() * 0.3 + 0.1).toFixed(1);
+          return { ...item, odds: parseFloat((item.odds + parseFloat(increase)).toFixed(1)) };
+        }
+        return item;
+      }));
+      
+      setOddsChanged(prev => prev.map((_, i) => i === randomIndex));
+      setTimeout(() => setOddsChanged([false, false, false]), 500);
+    }, 2000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   const joinWaitlistMutation = useMutation({
     mutationFn: async (emailAddress: string) => {
@@ -211,18 +235,19 @@ export default function Waitlist() {
             <div className="text-center space-y-4">
               <div className="flex justify-center mb-6">
                 <div className="space-y-2" data-testid="card-odds-display">
-                  {[
-                    { team: "Team A", odds: "2.5" },
-                    { team: "Draw", odds: "3.2" },
-                    { team: "Team B", odds: "1.8" }
-                  ].map((item, i) => (
+                  {odds.map((item, i) => (
                     <div 
                       key={i}
                       className="flex items-center justify-between gap-4 px-4 py-2 rounded-lg bg-primary/10 min-w-[200px]"
-                      style={{ animation: `pulse 2s ease-in-out infinite ${i * 0.3}s` }}
                     >
                       <span className="text-sm font-medium text-foreground/80">{item.team}</span>
-                      <span className="text-lg font-bold text-primary">{item.odds}</span>
+                      <span 
+                        className={`text-lg font-bold text-primary transition-transform duration-500 ${
+                          oddsChanged[i] ? 'scale-125' : 'scale-100'
+                        }`}
+                      >
+                        {item.odds.toFixed(1)}
+                      </span>
                     </div>
                   ))}
                 </div>
