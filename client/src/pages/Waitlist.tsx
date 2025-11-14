@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { Shield, Mail, Loader2, TrendingUp as LogoIcon, ChevronDown } from "lucide-react";
+import { Shield, Mail, Loader2, TrendingUp as LogoIcon, ChevronDown, Activity } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useMutation } from "@tanstack/react-query";
 
@@ -210,10 +210,21 @@ export default function Waitlist() {
             {/* Real-time Odds */}
             <div className="text-center space-y-4">
               <div className="flex justify-center mb-6">
-                <div className="text-center animate-pulse" data-testid="card-earnings-display">
-                  <div className="text-6xl font-bold text-foreground" data-testid="text-earnings-percentage">
-                    80%
-                  </div>
+                <div className="space-y-2" data-testid="card-odds-display">
+                  {[
+                    { team: "Team A", odds: "2.5" },
+                    { team: "Draw", odds: "3.2" },
+                    { team: "Team B", odds: "1.8" }
+                  ].map((item, i) => (
+                    <div 
+                      key={i}
+                      className="flex items-center justify-between gap-4 px-4 py-2 rounded-lg bg-primary/10 min-w-[200px]"
+                      style={{ animation: `pulse 2s ease-in-out infinite ${i * 0.3}s` }}
+                    >
+                      <span className="text-sm font-medium text-foreground/80">{item.team}</span>
+                      <span className="text-lg font-bold text-primary">{item.odds}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
               <h3 className="text-xl font-bold" data-testid="text-value-prop-2-title">
