@@ -1,0 +1,154 @@
+Below is a clean, copy‑paste **FAQ** for Tipster. It covers both buyers and creators, payments, refunds, leaderboard, and safety. Tweak any policy text to match your final product settings.
+
+---
+
+# Tipster — Frequently Asked Questions
+
+## 1) Getting Started
+
+**What is Tipster?**
+Tipster is a **betslip marketplace**. Creators build betslips (single or bundled legs) and list them for sale. Buyers purchase a betslip to reveal the picks, then place the bets on their preferred sportsbook.
+
+**Is Tipster a sportsbook?**
+No. Tipster **does not take or settle wagers**. We sell access to picks and redirect you to licensed sportsbooks to place bets.
+
+**Who can use Tipster?**
+Adults in jurisdictions where viewing betting content is legal. We age‑gate accounts and may request verification. Always follow your local laws.
+
+**Do I need separate buyer/seller accounts?**
+No. One account lets you **buy and create** betslips.
+
+---
+
+## 2) Buying Betslips
+
+**What do I see before I buy?**
+
+* **Trending/Hot** slips show: total **odds**, **price**, and **matchups** included.
+* **Specific picks** are **locked** until purchase.
+
+**How do I use a purchased betslip?**
+After purchase, the full picks unlock. Use the **“Open in sportsbook”**/copy buttons to place the bet on your preferred site.
+
+**What if the betslip loses?**
+If a listed betslip is graded **loss**, **we refund the purchase price** of that slip to your Tipster wallet automatically.
+
+**What if one game is void/postponed?**
+We follow a simple rule shown on the slip:
+
+* If the sportsbook grades the overall ticket as **push/void**, we treat the slip per the display rule on the listing (e.g., reduced‑leg settlement or refund).
+* If the ticket is still graded **loss**, the standard **refund of the slip price** applies.
+  (You’ll see the settlement rule on each slip before buying.)
+
+**Can I re‑sell or share a slip I bought?**
+Purchased slips are for **personal use**. Re‑posting or sharing picks publicly violates our Terms.
+
+---
+
+## 3) Creating & Selling
+
+**How do I create a betslip?**
+Go to **Create Slip**. Use filters (sport/league) and **real‑time odds** to add legs. Name the slip, set a **price**, and publish.
+
+**Can I bundle legs like a parlay?**
+Yes. Build singles or **bundles** (accas/parlays) just like major sportsbooks.
+
+**How is my win/loss tracked?**
+Once events settle, Tipster auto‑grades the slip and updates your **win rate**, **average odds**, and **sales**.
+
+**When do I get paid?**
+If a purchased slip is graded **win**, the **creator receives the slip’s price** to their Tipster balance. If **loss**, buyers are refunded and creators don’t receive payment for that slip.
+
+**Can I edit a slip after publishing?**
+To protect buyers, picks **can’t be edited** after the first purchase. You can **unlist** before any sale.
+
+**What should I include in a listing?**
+A clear title, league tags, concise context (optional), and ensure all legs are within the slip’s **cutoff time**.
+
+---
+
+## 4) Payments, Wallet & Fees
+
+**How do top‑ups and purchases work?**
+You can **top up your Tipster wallet** with a card and buy instantly. Purchases made with **existing wallet balance** incur **no transaction fee** for you.
+
+**Are there platform fees?**
+At launch, Tipster charges **no platform fee** to buyers or sellers. Creators set the slip price; buyers pay that price.
+
+**What about card processing fees?**
+Card processors charge a small percentage on **top‑ups**; we handle this behind the scenes. Buying with **existing wallet balance** avoids card fees.
+
+**How do withdrawals work?**
+Withdraw from your Tipster balance to your connected payout method (processed by a licensed PSP). Payout options and timelines are shown in‑app.
+
+---
+
+## 5) Leaderboard, Ratings & Trust
+
+**How are creators ranked?**
+The leaderboard highlights **win rate**, **average odds**, and **total sales** over a recent window. Only creators with enough settled slips appear to keep rankings fair.
+
+**Can buyers rate a slip or creator?**
+Yes. After settlement, buyers can leave a simple rating to help others assess quality.
+
+**How does Tipster prevent spam?**
+We use posting limits, quality thresholds, and moderation. Repeated low‑quality or misleading listings may be removed.
+
+---
+
+## 6) Odds, Grading & Data
+
+**Where do odds come from?**
+Odds are sourced in **real time** from reputable providers and aligned with major sportsbooks. Listed odds are for **pick creation and context**—the sportsbook’s odds at the time you place the bet may differ.
+
+**Who decides win/loss?**
+The **sportsbook’s official settlement** for each market is the source of truth. Tipster mirrors that outcome to grade slips.
+
+---
+
+## 7) Compliance & Safety
+
+**Is Tipster legal?**
+Tipster is a **content marketplace**, not a bookmaker. We don’t accept wagers. You are responsible for using the service **where lawful** and following age requirements in your location.
+
+**Responsible use**
+Only wager what you can afford to lose. If you need help, consult your local responsible‑gambling resources (e.g., in the US: NCPG; UK: BeGambleAware).
+
+---
+
+## 8) Account, Privacy & Support
+
+**Do I need verification (KYC)?**
+We may request verification to comply with age, fraud, and payout rules.
+
+**How is my data protected?**
+Payments are handled by a **licensed payment provider**. We use encryption and follow best practices for account security.
+
+**How do I report a problem or a creator?**
+Use **Report** on any listing or contact **Support** in the app. Include the slip ID and a brief description.
+
+**How do I delete my account?**
+Go to **Settings → Account** to request deletion. We’ll guide you through withdrawing remaining funds before closure.
+
+---
+
+## 9) Common Troubleshooting
+
+**My purchased slip hasn’t unlocked**
+Refresh the page or check **Purchases** in your dashboard. If it’s still locked, contact Support with the order ID.
+
+**A game moved or was postponed**
+We’ll update the slip status when the sportsbook settles the market. Check the slip’s settlement rule; refunds apply when the overall slip grades **loss**.
+
+**I can’t place the bet at the same odds**
+Sportsbook odds move. You can still follow the pick at available odds or choose to skip—Tipster sells the **information**, not a guaranteed price.
+
+---
+
+### Legal note
+
+Tipster provides **informational content only** and **does not guarantee outcomes**. Past performance does not predict future results. Always follow local laws and age requirements.
+
+---
+
+If you want this FAQ baked into your app, I can return it as a JSON or Markdown file, or tailor the copy to your UI (accordion, help center, or chatbot snippets).
