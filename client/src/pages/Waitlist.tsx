@@ -113,7 +113,7 @@ export default function Waitlist() {
                 className="text-base font-medium text-foreground hover:text-foreground/80 transition-colors"
                 data-testid="button-nav-start"
               >
-                Start generating with Tipster
+                Start earning
               </button>
               <button 
                 onClick={() => scrollToSection("faq")}
