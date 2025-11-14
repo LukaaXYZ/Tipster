@@ -64,7 +64,7 @@ export default function Waitlist() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-border/40">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             {/* Logo/Name */}
