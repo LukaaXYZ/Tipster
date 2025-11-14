@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { Shield, Mail, Loader2, TrendingUp as LogoIcon } from "lucide-react";
+import { Shield, Mail, Loader2, TrendingUp as LogoIcon, ChevronDown } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useMutation } from "@tanstack/react-query";
 
@@ -151,6 +151,21 @@ export default function Waitlist() {
             <p className="text-sm text-muted-foreground text-center">
               Thank you, we'll be in touch soon!
             </p>
+          </div>
+          
+          {/* Bouncing Arrow */}
+          <div className="absolute bottom-8 left-1/2 -translate-x-1/2">
+            <button
+              onClick={() => {
+                const whySection = document.getElementById('why-tipster');
+                whySection?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              className="p-2 rounded-full hover-elevate active-elevate-2 transition-all"
+              data-testid="button-scroll-down"
+              aria-label="Scroll to next section"
+            >
+              <ChevronDown className="h-6 w-6 text-muted-foreground animate-bounce" />
+            </button>
           </div>
         </div>
       </section>
