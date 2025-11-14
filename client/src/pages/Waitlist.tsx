@@ -185,10 +185,11 @@ export default function Waitlist() {
           {/* Pay Only on Wins */}
           <div className="grid md:grid-cols-2 gap-16 items-center mb-32">
             <div className="order-2 md:order-1">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="text-value-prop-1-title">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-value-prop-1-title">
                 Only Pay if it Wins
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-value-prop-1-description">
+                <span className="font-bold text-foreground">Only Pay if it Wins</span><br />
                 Get automatically refunded on losing tips. Zero risk for buyers.
               </p>
             </div>
@@ -214,10 +215,11 @@ export default function Waitlist() {
           {/* Real-time Odds */}
           <div className="grid md:grid-cols-2 gap-16 items-center mb-32">
             <div>
-              <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="text-value-prop-2-title">
+              <h2 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-value-prop-2-title">
                 Real-time Odds
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-value-prop-2-description">
+                <span className="font-bold text-foreground">Real-time Odds</span><br />
                 Access live market data and up-to-date betting information.
               </p>
             </div>
