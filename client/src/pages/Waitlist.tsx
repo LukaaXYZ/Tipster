@@ -327,7 +327,7 @@ export default function Waitlist() {
                 Share Your Tips
               </h3>
               <p className="text-base text-muted-foreground" data-testid="text-step-1-description">
-                Upload your betting predictions and set your price. It's that simple.
+                Upload your betting predictions and start selling. It's that simple.
               </p>
             </div>
 
