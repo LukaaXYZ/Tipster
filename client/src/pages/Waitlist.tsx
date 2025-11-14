@@ -385,41 +385,43 @@ export default function Waitlist() {
               Join thousands of smart bettors waiting for launch. Get exclusive early access and special perks.
             </p>
             
-            <Card className="max-w-md mx-auto">
-              <CardContent className="p-6">
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="flex gap-2">
-                    <div className="relative flex-1">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        type="email"
-                        placeholder="Enter your email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="pl-10"
-                        disabled={joinWaitlistMutation.isPending}
-                        data-testid="input-email-bottom"
-                        required
-                      />
-                    </div>
-                    <Button 
-                      type="submit" 
-                      disabled={joinWaitlistMutation.isPending}
-                      data-testid="button-join-waitlist-bottom"
-                    >
-                      {joinWaitlistMutation.isPending ? (
-                        <>
-                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                          Joining...
-                        </>
-                      ) : (
-                        "Join Waitlist"
-                      )}
-                    </Button>
-                  </div>
-                </form>
-              </CardContent>
-            </Card>
+            <div className="max-w-md mx-auto space-y-3">
+              <form onSubmit={handleSubmit} className="flex gap-3">
+                <Input
+                  type="email"
+                  placeholder="your@email.com"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="flex-1 bg-white border-border/60 rounded-full px-4"
+                  disabled={joinWaitlistMutation.isPending}
+                  data-testid="input-email-bottom"
+                  required
+                />
+                <Button 
+                  type="submit" 
+                  disabled={joinWaitlistMutation.isPending}
+                  className="rounded-full px-6"
+                  data-testid="button-join-waitlist-bottom"
+                >
+                  {joinWaitlistMutation.isPending ? (
+                    <>
+                      <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                      Joining...
+                    </>
+                  ) : (
+                    "Get early access"
+                  )}
+                </Button>
+              </form>
+              
+              {showConfirmation && (
+                <p className="text-sm text-primary text-center" data-testid="text-confirmation-message-bottom">
+                  {isAlreadyJoined 
+                    ? "You've already joined the waitlist. We'll be in touch soon!" 
+                    : "Thank you, we'll be in touch soon!"}
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </section>
