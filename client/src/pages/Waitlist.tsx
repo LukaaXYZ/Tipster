@@ -299,7 +299,7 @@ export default function Waitlist() {
       </section>
 
       {/* Start Generating Section */}
-      <section id="start-generating" className="py-32 bg-muted/30 scroll-mt-20">
+      <section id="start-generating" className="py-32 bg-white scroll-mt-20">
         <div className="container mx-auto px-4 max-w-6xl">
           
           {/* Section Header */}
