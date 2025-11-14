@@ -176,98 +176,87 @@ export default function Waitlist() {
         <div className="container mx-auto px-4 max-w-6xl">
           
           {/* Section Header */}
-          <div className="text-center mb-20">
+          <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-bold mb-4" data-testid="text-why-tipster-title">
               Why use Tipster
             </h2>
           </div>
 
-          {/* Pay Only on Wins */}
-          <div className="grid md:grid-cols-2 gap-16 items-center mb-32">
-            <div className="order-2 md:order-1">
-              <h2 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-value-prop-1-title">
+          {/* Three Value Props Side by Side */}
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Only Pay if it Wins */}
+            <div className="text-center space-y-4">
+              <div className="flex justify-center mb-6">
+                <div className="grid grid-cols-3 gap-2">
+                  {[...Array(9)].map((_, i) => (
+                    <div 
+                      key={i}
+                      className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center animate-pulse"
+                      style={{ animationDelay: `${i * 0.2}s` }}
+                    >
+                      <Shield className="h-6 w-6 text-primary" />
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <h3 className="text-xl font-bold" data-testid="text-value-prop-1-title">
                 Only Pay if it Wins
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-value-prop-1-description">
-                <span className="font-bold text-foreground">Only Pay if it Wins</span><br />
+              </h3>
+              <p className="text-base text-muted-foreground" data-testid="text-value-prop-1-description">
                 Get automatically refunded on losing tips. Zero risk for buyers.
               </p>
             </div>
-            <div className="order-1 md:order-2 flex justify-center">
-              <div className="relative w-full max-w-md aspect-square">
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <div className="grid grid-cols-3 gap-4">
-                    {[...Array(9)].map((_, i) => (
-                      <div 
-                        key={i}
-                        className="h-16 w-16 rounded-xl bg-primary/10 flex items-center justify-center animate-pulse"
-                        style={{ animationDelay: `${i * 0.2}s` }}
-                      >
-                        <Shield className="h-8 w-8 text-primary" />
-                      </div>
-                    ))}
+
+            {/* Real-time Odds */}
+            <div className="text-center space-y-4">
+              <div className="flex justify-center mb-6">
+                <div className="text-center animate-pulse" data-testid="card-earnings-display">
+                  <div className="text-6xl font-bold text-foreground" data-testid="text-earnings-percentage">
+                    80%
                   </div>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Real-time Odds */}
-          <div className="grid md:grid-cols-2 gap-16 items-center mb-32">
-            <div>
-              <h2 className="text-4xl md:text-5xl font-bold mb-4" data-testid="text-value-prop-2-title">
+              <h3 className="text-xl font-bold" data-testid="text-value-prop-2-title">
                 Real-time Odds
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-value-prop-2-description">
-                <span className="font-bold text-foreground">Real-time Odds</span><br />
+              </h3>
+              <p className="text-base text-muted-foreground" data-testid="text-value-prop-2-description">
                 Access live market data and up-to-date betting information.
               </p>
             </div>
-            <div className="flex justify-center">
-              <div className="text-center animate-pulse" data-testid="card-earnings-display">
-                <div className="text-8xl md:text-9xl font-bold text-foreground mb-4" data-testid="text-earnings-percentage">
-                  80%
-                </div>
-                <p className="text-lg text-muted-foreground" data-testid="text-earnings-label">Tipster earnings</p>
-              </div>
-            </div>
-          </div>
 
-          {/* Transparent Rankings */}
-          <div className="grid md:grid-cols-2 gap-16 items-center">
-            <div className="order-2 md:order-1">
-              <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="text-value-prop-3-title">
-                Transparent, performance-based rankings
-              </h2>
-              <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-value-prop-3-description">
-                Your ranking automatically updates based on your win rate and total successful tips. The best tipsters rise to the top.
-              </p>
-            </div>
-            <div className="order-1 md:order-2 flex justify-center">
-              <div className="space-y-4 w-full max-w-md">
-                {[
-                  { rank: 1, winRate: 78, total: 156 },
-                  { rank: 2, winRate: 75, total: 203 },
-                  { rank: 3, winRate: 72, total: 189 }
-                ].map((item) => (
-                  <div 
-                    key={item.rank}
-                    className="flex items-center gap-4 p-4 rounded-xl bg-muted/30 hover-elevate transition-all duration-300 hover:scale-105"
-                    data-testid={`card-leaderboard-rank-${item.rank}`}
-                  >
-                    <div className="h-12 w-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold" data-testid={`text-rank-${item.rank}`}>
-                      #{item.rank}
+            {/* Transparent Rankings */}
+            <div className="text-center space-y-4">
+              <div className="flex justify-center mb-6">
+                <div className="space-y-2 w-full max-w-xs">
+                  {[
+                    { rank: 1, winRate: 78 },
+                    { rank: 2, winRate: 75 },
+                    { rank: 3, winRate: 72 }
+                  ].map((item) => (
+                    <div 
+                      key={item.rank}
+                      className="flex items-center gap-3 p-2 rounded-lg bg-muted/30 hover-elevate transition-all duration-300"
+                      data-testid={`card-leaderboard-rank-${item.rank}`}
+                    >
+                      <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-sm font-bold" data-testid={`text-rank-${item.rank}`}>
+                        #{item.rank}
+                      </div>
+                      <div className="flex-1 text-left">
+                        <div className="text-sm font-semibold" data-testid={`text-tipster-name-${item.rank}`}>Tipster {item.rank}</div>
+                      </div>
+                      <div className="text-lg font-bold text-primary" data-testid={`text-winrate-${item.rank}`}>
+                        {item.winRate}%
+                      </div>
                     </div>
-                    <div className="flex-1">
-                      <div className="font-semibold" data-testid={`text-tipster-name-${item.rank}`}>Top Tipster {item.rank}</div>
-                      <div className="text-sm text-muted-foreground" data-testid={`text-total-tips-${item.rank}`}>{item.total} tips</div>
-                    </div>
-                    <div className="text-2xl font-bold text-primary" data-testid={`text-winrate-${item.rank}`}>
-                      {item.winRate}%
-                    </div>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
+              <h3 className="text-xl font-bold" data-testid="text-value-prop-3-title">
+                Performance Rankings
+              </h3>
+              <p className="text-base text-muted-foreground" data-testid="text-value-prop-3-description">
+                Your ranking automatically updates based on your win rate and total successful tips.
+              </p>
             </div>
           </div>
         </div>
