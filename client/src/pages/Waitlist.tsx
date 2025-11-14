@@ -104,54 +104,110 @@ export default function Waitlist() {
       </header>
 
       {/* Hero Section */}
-      <section id="get-started" className="relative min-h-screen flex items-center justify-center bg-white pt-16 scroll-mt-20">
-        <div className="container mx-auto px-4 py-20 text-center space-y-8 max-w-4xl">
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight" data-testid="text-hero-title">
-            Never Pay for a Losing Bet Slip Again
-          </h1>
-          
-          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto" data-testid="text-hero-subtitle">
-            Buy expert predictions with auto-refund on losses, or earn by sharing your winning tips.
-          </p>
-
-          {/* Email Form */}
-          <div className="max-w-md mx-auto space-y-3">
-            <form onSubmit={handleSubmit} className="flex gap-3">
-              <Input
-                id="email"
-                type="email"
-                placeholder="your@email.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="flex-1 bg-white border-border/60 rounded-full px-4"
-                disabled={joinWaitlistMutation.isPending}
-                data-testid="input-email"
-                required
-              />
-              <Button 
-                type="submit" 
-                disabled={joinWaitlistMutation.isPending}
-                className="rounded-full px-6"
-                data-testid="button-join-waitlist"
-              >
-                {joinWaitlistMutation.isPending ? (
-                  <>
-                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                    Joining...
-                  </>
-                ) : (
-                  "Get early access"
-                )}
-              </Button>
-            </form>
-            
-            {showConfirmation && (
-              <p className="text-sm text-primary text-center" data-testid="text-confirmation-message">
-                {isAlreadyJoined 
-                  ? "You've already joined the waitlist. We'll be in touch soon!" 
-                  : "Thank you, we'll be in touch soon!"}
+      <section id="get-started" className="relative min-h-screen flex items-center bg-white pt-16 scroll-mt-20">
+        <div className="container mx-auto px-6 py-20">
+          <div className="grid lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
+            {/* Left Column - Content */}
+            <div className="space-y-8">
+              <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight" data-testid="text-hero-title">
+                Never Pay for a Losing Bet Slip Again
+              </h1>
+              
+              <p className="text-lg md:text-xl text-muted-foreground" data-testid="text-hero-subtitle">
+                Buy expert predictions with auto-refund on losses, or earn by sharing your winning tips.
               </p>
-            )}
+
+              {/* Email Form */}
+              <div className="space-y-3">
+                <form onSubmit={handleSubmit} className="flex gap-3">
+                  <Input
+                    id="email"
+                    type="email"
+                    placeholder="your@email.com"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="flex-1 bg-white border-border/60 rounded-full px-4"
+                    disabled={joinWaitlistMutation.isPending}
+                    data-testid="input-email"
+                    required
+                  />
+                  <Button 
+                    type="submit" 
+                    disabled={joinWaitlistMutation.isPending}
+                    className="rounded-full px-6"
+                    data-testid="button-join-waitlist"
+                  >
+                    {joinWaitlistMutation.isPending ? (
+                      <>
+                        <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                        Joining...
+                      </>
+                    ) : (
+                      "Get early access"
+                    )}
+                  </Button>
+                </form>
+                
+                {showConfirmation && (
+                  <p className="text-sm text-primary" data-testid="text-confirmation-message">
+                    {isAlreadyJoined 
+                      ? "You've already joined the waitlist. We'll be in touch soon!" 
+                      : "Thank you, we'll be in touch soon!"}
+                  </p>
+                )}
+              </div>
+            </div>
+
+            {/* Right Column - Laptop Mockup */}
+            <div className="hidden lg:flex justify-center items-center" data-testid="laptop-mockup">
+              <div className="relative w-full max-w-2xl">
+                {/* Laptop Frame */}
+                <div className="relative bg-gray-800 rounded-t-xl p-2 shadow-2xl">
+                  {/* Screen */}
+                  <div className="bg-white rounded-lg overflow-hidden aspect-[16/10]">
+                    {/* Mini version of the landing page */}
+                    <div className="w-full h-full bg-white p-4 text-xs overflow-hidden">
+                      {/* Mini Header */}
+                      <div className="flex items-center justify-between mb-8 pb-2">
+                        <div className="flex items-center gap-1">
+                          <div className="h-4 w-4 rounded bg-primary"></div>
+                          <span className="font-bold text-xs">Tipster</span>
+                        </div>
+                        <div className="flex gap-3 text-[10px]">
+                          <span>Why use Tipster</span>
+                          <span>Start generating</span>
+                          <span>FAQ</span>
+                        </div>
+                      </div>
+                      
+                      {/* Mini Hero */}
+                      <div className="space-y-3 mb-6">
+                        <h2 className="font-bold text-sm leading-tight">Never Pay for a Losing Bet Slip Again</h2>
+                        <p className="text-[10px] text-muted-foreground">Buy expert predictions with auto-refund on losses</p>
+                        <div className="flex gap-1">
+                          <div className="flex-1 h-5 bg-gray-100 rounded-full"></div>
+                          <div className="h-5 w-16 bg-primary rounded-full"></div>
+                        </div>
+                      </div>
+                      
+                      {/* Mini Value Props */}
+                      <div className="space-y-3">
+                        <div className="grid grid-cols-3 gap-2">
+                          {[...Array(9)].map((_, i) => (
+                            <div key={i} className="h-8 rounded bg-primary/10"></div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  {/* Notch */}
+                  <div className="absolute top-0 left-1/2 -translate-x-1/2 w-20 h-1 bg-gray-900 rounded-b-lg"></div>
+                </div>
+                {/* Laptop Base */}
+                <div className="relative h-2 bg-gray-200 rounded-b-xl mx-auto" style={{ width: '120%' }}></div>
+                <div className="h-1 bg-gray-300 rounded-b-lg mx-auto" style={{ width: '90%' }}></div>
+              </div>
+            </div>
           </div>
           
           {/* Bouncing Arrow */}
