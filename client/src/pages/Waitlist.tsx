@@ -106,7 +106,7 @@ export default function Waitlist() {
             </div>
 
             {/* Navigation Links */}
-            <nav className="flex items-center gap-8">
+            <nav className="hidden md:flex items-center gap-8">
               <button 
                 onClick={() => scrollToSection("why-tipster")}
                 className="text-base font-medium text-foreground hover:text-foreground/80 transition-colors"
