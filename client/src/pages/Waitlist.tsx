@@ -367,7 +367,7 @@ export default function Waitlist() {
                 Earn Money
               </h3>
               <p className="text-base text-muted-foreground" data-testid="text-step-3-description">
-                Get paid up to 80% when your tips win. The more you win, the more you earn.
+                Get paid 100% when your tips win. The more you win, the more you earn.
               </p>
             </div>
           </div>
