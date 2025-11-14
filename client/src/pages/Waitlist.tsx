@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { Shield, Mail, Loader2, TrendingUp as LogoIcon, ChevronDown, Activity } from "lucide-react";
+import { Shield, Mail, Loader2, TrendingUp as LogoIcon, ChevronDown, Activity, Upload, Users, DollarSign } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useMutation } from "@tanstack/react-query";
 
@@ -109,7 +109,7 @@ export default function Waitlist() {
                 Why use Tipster
               </button>
               <button 
-                onClick={() => scrollToSection("get-started")}
+                onClick={() => scrollToSection("start-generating")}
                 className="text-base font-medium text-foreground hover:text-foreground/80 transition-colors"
                 data-testid="button-nav-start"
               >
@@ -292,6 +292,82 @@ export default function Waitlist() {
               </h3>
               <p className="text-base text-muted-foreground" data-testid="text-value-prop-3-description">
                 Your ranking automatically updates based on your win rate and total successful tips.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Start Generating Section */}
+      <section id="start-generating" className="py-32 bg-muted/30 scroll-mt-20">
+        <div className="container mx-auto px-4 max-w-6xl">
+          
+          {/* Section Header */}
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4" data-testid="text-start-generating-title">
+              Start generating with Tipster
+            </h2>
+          </div>
+
+          {/* Three Steps Side by Side */}
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Step 1: Share Your Tips */}
+            <div className="text-center space-y-4">
+              <div className="flex justify-center items-center mb-6 h-44">
+                <div className="relative">
+                  <div className="h-32 w-32 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Upload className="h-16 w-16 text-primary" />
+                  </div>
+                  <div className="absolute -top-2 -right-2 h-12 w-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-lg">
+                    1
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-xl font-bold" data-testid="text-step-1-title">
+                Share Your Tips
+              </h3>
+              <p className="text-base text-muted-foreground" data-testid="text-step-1-description">
+                Upload your betting predictions and set your price. It's that simple.
+              </p>
+            </div>
+
+            {/* Step 2: Build Your Following */}
+            <div className="text-center space-y-4">
+              <div className="flex justify-center items-center mb-6 h-44">
+                <div className="relative">
+                  <div className="h-32 w-32 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Users className="h-16 w-16 text-primary" />
+                  </div>
+                  <div className="absolute -top-2 -right-2 h-12 w-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-lg">
+                    2
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-xl font-bold" data-testid="text-step-2-title">
+                Build Your Following
+              </h3>
+              <p className="text-base text-muted-foreground" data-testid="text-step-2-description">
+                Grow your reputation with winning tips and climb the leaderboard.
+              </p>
+            </div>
+
+            {/* Step 3: Earn Money */}
+            <div className="text-center space-y-4">
+              <div className="flex justify-center items-center mb-6 h-44">
+                <div className="relative">
+                  <div className="h-32 w-32 rounded-full bg-primary/10 flex items-center justify-center">
+                    <DollarSign className="h-16 w-16 text-primary" />
+                  </div>
+                  <div className="absolute -top-2 -right-2 h-12 w-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-lg">
+                    3
+                  </div>
+                </div>
+              </div>
+              <h3 className="text-xl font-bold" data-testid="text-step-3-title">
+                Earn Money
+              </h3>
+              <p className="text-base text-muted-foreground" data-testid="text-step-3-description">
+                Get paid up to 80% when your tips win. The more you win, the more you earn.
               </p>
             </div>
           </div>
