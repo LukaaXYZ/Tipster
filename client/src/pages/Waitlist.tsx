@@ -10,6 +10,8 @@ import { useMutation } from "@tanstack/react-query";
 
 export default function Waitlist() {
   const [email, setEmail] = useState("");
+  const [showConfirmation, setShowConfirmation] = useState(false);
+  const [isAlreadyJoined, setIsAlreadyJoined] = useState(false);
   const { toast } = useToast();
 
   const scrollToSection = (sectionId: string) => {
@@ -26,15 +28,11 @@ export default function Waitlist() {
     },
     onSuccess: (data: any) => {
       if (data.alreadyRegistered) {
-        toast({
-          title: "Already Registered",
-          description: "You're already on our waitlist. We'll notify you when we launch!",
-        });
+        setIsAlreadyJoined(true);
+        setShowConfirmation(true);
       } else {
-        toast({
-          title: "Welcome to the Waitlist",
-          description: "Check your email for confirmation. You'll be first to know when we launch!",
-        });
+        setIsAlreadyJoined(false);
+        setShowConfirmation(true);
       }
       setEmail("");
       queryClient.invalidateQueries({ queryKey: ["/api/waitlist"] });
@@ -148,9 +146,13 @@ export default function Waitlist() {
               </Button>
             </form>
             
-            <p className="text-sm text-muted-foreground text-center">
-              Thank you, we'll be in touch soon!
-            </p>
+            {showConfirmation && (
+              <p className="text-sm text-muted-foreground text-center" data-testid="text-confirmation-message">
+                {isAlreadyJoined 
+                  ? "You've already joined the waitlist. We'll be in touch soon!" 
+                  : "Thank you, we'll be in touch soon!"}
+              </p>
+            )}
           </div>
           
           {/* Bouncing Arrow */}
