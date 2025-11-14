@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { Shield, DollarSign, TrendingUp, Trophy, Mail, CheckCircle2, Loader2, TrendingUp as LogoIcon } from "lucide-react";
+import { Shield, Mail, Loader2, TrendingUp as LogoIcon } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useMutation } from "@tanstack/react-query";
 
@@ -62,29 +62,6 @@ export default function Waitlist() {
 
     joinWaitlistMutation.mutate(email);
   };
-
-  const features = [
-    {
-      icon: Shield,
-      title: "Only Pay if it Wins",
-      description: "Get automatically refunded on losing tips. Zero risk for buyers.",
-    },
-    {
-      icon: DollarSign,
-      title: "Earn from Your Tips",
-      description: "Share your winning predictions and earn money from successful tips.",
-    },
-    {
-      icon: TrendingUp,
-      title: "Real-time Odds",
-      description: "Access live market data and up-to-date betting information.",
-    },
-    {
-      icon: Trophy,
-      title: "Top Tipsters Leaderboard",
-      description: "Compete with the best and build your reputation as a tipster.",
-    },
-  ];
 
   return (
     <div className="flex flex-col min-h-screen">
@@ -178,32 +155,102 @@ export default function Waitlist() {
         </div>
       </section>
 
-      {/* Features Section */}
-      <section id="why-tipster" className="py-20 bg-white scroll-mt-20">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-features-title">
-              Why Join Our Platform?
+      {/* Value Propositions Section */}
+      <section id="why-tipster" className="py-32 bg-white scroll-mt-20">
+        <div className="container mx-auto px-4 max-w-6xl">
+          
+          {/* Section Header */}
+          <div className="text-center mb-20">
+            <h2 className="text-3xl md:text-5xl font-bold mb-4" data-testid="text-why-tipster-title">
+              Why use Tipster
             </h2>
-            <p className="text-muted-foreground text-lg max-w-2xl mx-auto" data-testid="text-features-subtitle">
-              Experience betting tips like never before with our innovative risk-free approach
-            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
-            {features.map((feature, idx) => (
-              <Card key={idx} data-testid={`card-feature-${idx}`}>
-                <CardContent className="p-6 space-y-4">
-                  <div className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                    <feature.icon className="h-6 w-6 text-primary" />
+          {/* Pay Only on Wins */}
+          <div className="grid md:grid-cols-2 gap-16 items-center mb-32">
+            <div className="order-2 md:order-1">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="text-value-prop-1-title">
+                Pay only for winning tips. No risk.
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-value-prop-1-description">
+                With Tipster, you get automatically refunded on losing tips. No separate sign-up required. More features coming soon.
+              </p>
+            </div>
+            <div className="order-1 md:order-2 flex justify-center">
+              <div className="relative w-full max-w-md aspect-square">
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="grid grid-cols-3 gap-4">
+                    {[...Array(9)].map((_, i) => (
+                      <div 
+                        key={i}
+                        className="h-16 w-16 rounded-xl bg-primary/10 flex items-center justify-center animate-pulse"
+                        style={{ animationDelay: `${i * 0.2}s` }}
+                      >
+                        <Shield className="h-8 w-8 text-primary" />
+                      </div>
+                    ))}
                   </div>
-                  <div>
-                    <h3 className="font-semibold text-lg mb-2" data-testid={`text-feature-title-${idx}`}>{feature.title}</h3>
-                    <p className="text-sm text-muted-foreground" data-testid={`text-feature-description-${idx}`}>{feature.description}</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Earn from Tips */}
+          <div className="grid md:grid-cols-2 gap-16 items-center mb-32">
+            <div>
+              <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="text-value-prop-2-title">
+                Earn from your winning predictions
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-value-prop-2-description">
+                Receive up to 80% of tip sales when your predictions win. Build your reputation and monetize your betting expertise.
+              </p>
+            </div>
+            <div className="flex justify-center">
+              <div className="text-center animate-pulse" data-testid="card-earnings-display">
+                <div className="text-8xl md:text-9xl font-bold text-foreground mb-4" data-testid="text-earnings-percentage">
+                  80%
+                </div>
+                <p className="text-lg text-muted-foreground" data-testid="text-earnings-label">Tipster earnings</p>
+              </div>
+            </div>
+          </div>
+
+          {/* Transparent Rankings */}
+          <div className="grid md:grid-cols-2 gap-16 items-center">
+            <div className="order-2 md:order-1">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="text-value-prop-3-title">
+                Transparent, performance-based rankings
+              </h2>
+              <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-value-prop-3-description">
+                Your ranking automatically updates based on your win rate and total successful tips. The best tipsters rise to the top.
+              </p>
+            </div>
+            <div className="order-1 md:order-2 flex justify-center">
+              <div className="space-y-4 w-full max-w-md">
+                {[
+                  { rank: 1, winRate: 78, total: 156 },
+                  { rank: 2, winRate: 75, total: 203 },
+                  { rank: 3, winRate: 72, total: 189 }
+                ].map((item) => (
+                  <div 
+                    key={item.rank}
+                    className="flex items-center gap-4 p-4 rounded-xl bg-muted/30 hover-elevate transition-all duration-300 hover:scale-105"
+                    data-testid={`card-leaderboard-rank-${item.rank}`}
+                  >
+                    <div className="h-12 w-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold" data-testid={`text-rank-${item.rank}`}>
+                      #{item.rank}
+                    </div>
+                    <div className="flex-1">
+                      <div className="font-semibold" data-testid={`text-tipster-name-${item.rank}`}>Top Tipster {item.rank}</div>
+                      <div className="text-sm text-muted-foreground" data-testid={`text-total-tips-${item.rank}`}>{item.total} tips</div>
+                    </div>
+                    <div className="text-2xl font-bold text-primary" data-testid={`text-winrate-${item.rank}`}>
+                      {item.winRate}%
+                    </div>
                   </div>
-                </CardContent>
-              </Card>
-            ))}
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
