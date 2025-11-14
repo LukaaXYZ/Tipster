@@ -10,7 +10,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useToast } from "@/hooks/use-toast";
 import SportIcon, { SportType } from "@/components/SportIcon";
-import { Clock, Star, TrendingUp, Shield, Lock, Unlock, Flame, Trophy, User, Wallet, CreditCard, Trash2, ArrowLeft } from "lucide-react";
+import { Clock, TrendingUp, Shield, Lock, Unlock, Flame, Trophy, User, Wallet, CreditCard, Trash2, ArrowLeft } from "lucide-react";
 import { SiApplepay, SiPaypal } from "react-icons/si";
 
 const mockSlipDetails = {
@@ -130,10 +130,6 @@ export default function SlipDetail() {
                           {mockSlipDetails.creator.username}
                         </p>
                         <div className="flex items-center gap-4 text-sm">
-                          <div className="flex items-center gap-1">
-                            <Star className="h-4 w-4 fill-yellow-500 text-yellow-500" />
-                            <span className="font-medium">{mockSlipDetails.creator.rating}</span>
-                          </div>
                           <div>
                             <span className="text-muted-foreground">Win Rate: </span>
                             <span className="font-semibold">{mockSlipDetails.creator.winRate}%</span>
