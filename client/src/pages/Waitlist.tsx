@@ -68,11 +68,11 @@ export default function Waitlist() {
         <div className="container mx-auto px-6 py-5">
           <div className="flex items-center justify-between">
             {/* Logo/Name */}
-            <div className="flex items-center gap-2">
-              <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
-                <LogoIcon className="h-5 w-5 text-primary-foreground" />
+            <div className="flex items-center gap-3">
+              <div className="h-10 w-10 rounded-lg bg-primary flex items-center justify-center">
+                <LogoIcon className="h-6 w-6 text-primary-foreground" />
               </div>
-              <span className="text-xl font-bold" data-testid="text-logo">Tipster</span>
+              <span className="text-2xl font-bold" data-testid="text-logo">Tipster</span>
             </div>
 
             {/* Navigation Links */}
