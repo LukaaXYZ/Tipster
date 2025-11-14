@@ -158,8 +158,8 @@ export default function Waitlist() {
               </div>
             </div>
 
-            {/* Right Column - Laptop Mockup */}
-            <div className="hidden lg:flex justify-center items-center" data-testid="laptop-mockup">
+            {/* Right Column - Device Mockups */}
+            <div className="hidden lg:flex justify-center items-center relative" data-testid="device-mockups">
               <div className="relative w-full max-w-2xl">
                 {/* Laptop Frame */}
                 <div className="relative bg-gray-800 rounded-t-xl p-2 shadow-2xl">
@@ -206,6 +206,45 @@ export default function Waitlist() {
                 {/* Laptop Base */}
                 <div className="relative h-2 bg-gray-200 rounded-b-xl mx-auto" style={{ width: '120%' }}></div>
                 <div className="h-1 bg-gray-300 rounded-b-lg mx-auto" style={{ width: '90%' }}></div>
+                
+                {/* Mobile Phone Mockup - Overlapping */}
+                <div className="absolute -bottom-8 -right-8 z-10" data-testid="phone-mockup">
+                  <div className="relative w-32 bg-gray-900 rounded-3xl p-1.5 shadow-2xl">
+                    {/* Phone Screen */}
+                    <div className="bg-white rounded-2xl overflow-hidden" style={{ aspectRatio: '9/19.5' }}>
+                      <div className="w-full h-full bg-white p-2 text-[6px] overflow-hidden">
+                        {/* Mobile Header */}
+                        <div className="flex items-center justify-between mb-4">
+                          <div className="flex items-center gap-0.5">
+                            <div className="h-2 w-2 rounded bg-primary"></div>
+                            <span className="font-bold text-[7px]">Tipster</span>
+                          </div>
+                        </div>
+                        
+                        {/* Mobile Hero */}
+                        <div className="space-y-1.5 mb-3">
+                          <h3 className="font-bold text-[8px] leading-tight">Never Pay for a Losing Bet Slip</h3>
+                          <p className="text-[6px] text-muted-foreground">Auto-refund on losses</p>
+                          <div className="flex gap-0.5">
+                            <div className="flex-1 h-3 bg-gray-100 rounded-full"></div>
+                            <div className="h-3 w-8 bg-primary rounded-full"></div>
+                          </div>
+                        </div>
+                        
+                        {/* Mobile Grid */}
+                        <div className="grid grid-cols-3 gap-1">
+                          {[...Array(9)].map((_, i) => (
+                            <div key={i} className="h-4 rounded bg-primary/10"></div>
+                          ))}
+                        </div>
+                      </div>
+                    </div>
+                    {/* Phone Notch */}
+                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-12 h-3 bg-gray-900 rounded-b-xl flex items-center justify-center">
+                      <div className="w-2 h-2 rounded-full bg-gray-800"></div>
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
