@@ -202,7 +202,7 @@ export default function Waitlist() {
       </section>
 
       {/* Value Propositions Section */}
-      <section id="why-tipster" className="py-32 bg-white scroll-mt-20">
+      <section id="why-tipster" className="py-12 md:py-32 bg-white scroll-mt-20">
         <div className="container mx-auto px-4 max-w-6xl">
           
           {/* Section Header */}
@@ -305,7 +305,7 @@ export default function Waitlist() {
       </section>
 
       {/* Start Generating Section */}
-      <section id="start-generating" className="py-32 bg-white scroll-mt-20">
+      <section id="start-generating" className="py-12 md:py-32 bg-white scroll-mt-20">
         <div className="container mx-auto px-4 max-w-6xl">
           
           {/* Section Header */}
@@ -381,7 +381,7 @@ export default function Waitlist() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-white">
+      <section className="py-10 md:py-20 bg-white">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-2xl mx-auto space-y-6">
             <h2 className="text-3xl md:text-4xl font-bold" data-testid="text-cta-title">
@@ -433,7 +433,7 @@ export default function Waitlist() {
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="py-20 bg-white scroll-mt-20">
+      <section id="faq" className="py-10 md:py-20 bg-white scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-faq-title">
