@@ -233,7 +233,7 @@ export default function Waitlist() {
 
             {/* Real-time Odds */}
             <div className="text-center space-y-4">
-              <div className="flex justify-center items-center mb-6 h-44">
+              <div className="flex justify-center items-center mb-6 h-44 overflow-visible">
                 <div className="space-y-2" data-testid="card-odds-display">
                   {odds.map((item, i) => (
                     <div 
