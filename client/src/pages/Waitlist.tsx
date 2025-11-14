@@ -79,21 +79,21 @@ export default function Waitlist() {
             <nav className="flex items-center gap-8">
               <button 
                 onClick={() => scrollToSection("why-tipster")}
-                className="text-sm font-medium text-foreground hover:text-foreground/80 transition-colors"
+                className="text-base font-medium text-foreground hover:text-foreground/80 transition-colors"
                 data-testid="button-nav-why"
               >
                 Why use Tipster
               </button>
               <button 
                 onClick={() => scrollToSection("get-started")}
-                className="text-sm font-medium text-foreground hover:text-foreground/80 transition-colors"
+                className="text-base font-medium text-foreground hover:text-foreground/80 transition-colors"
                 data-testid="button-nav-start"
               >
                 Start generating with Tipster
               </button>
               <button 
                 onClick={() => scrollToSection("faq")}
-                className="text-sm font-medium text-foreground hover:text-foreground/80 transition-colors"
+                className="text-base font-medium text-foreground hover:text-foreground/80 transition-colors"
                 data-testid="button-nav-faq"
               >
                 FAQ
