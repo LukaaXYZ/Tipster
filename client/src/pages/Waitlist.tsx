@@ -65,7 +65,7 @@ export default function Waitlist() {
     <div className="flex flex-col min-h-screen">
       {/* Header */}
       <header className="fixed top-0 left-0 right-0 z-50 bg-white">
-        <div className="container mx-auto px-6 py-4">
+        <div className="container mx-auto px-6 py-5">
           <div className="flex items-center justify-between">
             {/* Logo/Name */}
             <div className="flex items-center gap-2">
@@ -75,29 +75,29 @@ export default function Waitlist() {
               <span className="text-xl font-bold" data-testid="text-logo">Tipster</span>
             </div>
 
-            {/* Navigation Buttons */}
-            <nav className="flex items-center gap-2">
-              <Button 
-                variant="ghost" 
+            {/* Navigation Links */}
+            <nav className="flex items-center gap-8">
+              <button 
                 onClick={() => scrollToSection("why-tipster")}
+                className="text-sm font-medium text-foreground hover:text-foreground/80 transition-colors"
                 data-testid="button-nav-why"
               >
                 Why use Tipster
-              </Button>
-              <Button 
-                variant="ghost" 
+              </button>
+              <button 
                 onClick={() => scrollToSection("get-started")}
+                className="text-sm font-medium text-foreground hover:text-foreground/80 transition-colors"
                 data-testid="button-nav-start"
               >
                 Start generating with Tipster
-              </Button>
-              <Button 
-                variant="ghost" 
+              </button>
+              <button 
                 onClick={() => scrollToSection("faq")}
+                className="text-sm font-medium text-foreground hover:text-foreground/80 transition-colors"
                 data-testid="button-nav-faq"
               >
                 FAQ
-              </Button>
+              </button>
             </nav>
           </div>
         </div>
