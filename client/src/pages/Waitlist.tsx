@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useToast } from "@/hooks/use-toast";
-import { Shield, DollarSign, TrendingUp, Trophy, Mail, CheckCircle2, Loader2 } from "lucide-react";
+import { Shield, DollarSign, TrendingUp, Trophy, Mail, CheckCircle2, Loader2, TrendingUp as LogoIcon } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useMutation } from "@tanstack/react-query";
 import heroImage from "@assets/generated_images/Sports_betting_hero_background_9a1207b7.png";
@@ -12,6 +12,13 @@ import heroImage from "@assets/generated_images/Sports_betting_hero_background_9
 export default function Waitlist() {
   const [email, setEmail] = useState("");
   const { toast } = useToast();
+
+  const scrollToSection = (sectionId: string) => {
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: "smooth" });
+    }
+  };
 
   const joinWaitlistMutation = useMutation({
     mutationFn: async (emailAddress: string) => {
@@ -82,8 +89,48 @@ export default function Waitlist() {
 
   return (
     <div className="flex flex-col min-h-screen">
+      {/* Header */}
+      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b">
+        <div className="container mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            {/* Logo/Name */}
+            <div className="flex items-center gap-2">
+              <div className="h-8 w-8 rounded-lg bg-primary flex items-center justify-center">
+                <LogoIcon className="h-5 w-5 text-primary-foreground" />
+              </div>
+              <span className="text-xl font-bold" data-testid="text-logo">Tipster</span>
+            </div>
+
+            {/* Navigation Buttons */}
+            <nav className="flex items-center gap-2">
+              <Button 
+                variant="ghost" 
+                onClick={() => scrollToSection("why-tipster")}
+                data-testid="button-nav-why"
+              >
+                Why use Tipster
+              </Button>
+              <Button 
+                variant="ghost" 
+                onClick={() => scrollToSection("get-started")}
+                data-testid="button-nav-start"
+              >
+                Start generating with Tipster
+              </Button>
+              <Button 
+                variant="ghost" 
+                onClick={() => scrollToSection("faq")}
+                data-testid="button-nav-faq"
+              >
+                FAQ
+              </Button>
+            </nav>
+          </div>
+        </div>
+      </header>
+
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
+      <section id="get-started" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 scroll-mt-20">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${heroImage})` }}
@@ -155,7 +202,7 @@ export default function Waitlist() {
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-background">
+      <section id="why-tipster" className="py-20 bg-background scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-features-title">
@@ -230,6 +277,24 @@ export default function Waitlist() {
                 </form>
               </CardContent>
             </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* FAQ Section */}
+      <section id="faq" className="py-20 bg-muted/30 scroll-mt-20">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-faq-title">
+              Frequently Asked Questions
+            </h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto" data-testid="text-faq-subtitle">
+              Everything you need to know about Tipster
+            </p>
+          </div>
+          
+          <div className="max-w-3xl mx-auto">
+            <p className="text-center text-muted-foreground">FAQ content coming soon...</p>
           </div>
         </div>
       </section>
