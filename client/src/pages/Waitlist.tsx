@@ -111,8 +111,7 @@ export default function Waitlist() {
           </h1>
           
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto" data-testid="text-hero-subtitle">
-            The platform should make betting tips simple, not more complicated. 
-            Tipster is the marketplace for betting tips. Only pay for winning tips.
+            Buy expert predictions with auto-refund on losses, or earn by sharing your winning tips.
           </p>
 
           {/* Email Form */}
