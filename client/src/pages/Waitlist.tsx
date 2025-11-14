@@ -210,7 +210,7 @@ export default function Waitlist() {
           <div className="grid md:grid-cols-3 gap-8">
             {/* Only Pay if it Wins */}
             <div className="text-center space-y-4">
-              <div className="flex justify-center mb-6">
+              <div className="flex justify-center items-center mb-6 h-44">
                 <div className="grid grid-cols-3 gap-2">
                   {[...Array(9)].map((_, i) => (
                     <div 
@@ -233,7 +233,7 @@ export default function Waitlist() {
 
             {/* Real-time Odds */}
             <div className="text-center space-y-4">
-              <div className="flex justify-center mb-6">
+              <div className="flex justify-center items-center mb-6 h-44">
                 <div className="space-y-2" data-testid="card-odds-display">
                   {odds.map((item, i) => (
                     <div 
@@ -262,7 +262,7 @@ export default function Waitlist() {
 
             {/* Transparent Rankings */}
             <div className="text-center space-y-4">
-              <div className="flex justify-center mb-6">
+              <div className="flex justify-center items-center mb-6 h-44">
                 <div className="space-y-2 w-full max-w-xs">
                   {[
                     { rank: 1, winRate: 78 },
