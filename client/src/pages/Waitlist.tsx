@@ -375,7 +375,7 @@ export default function Waitlist() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-white border-t border-border/40">
+      <section className="py-20 bg-white">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-2xl mx-auto space-y-6">
             <h2 className="text-3xl md:text-4xl font-bold" data-testid="text-cta-title">
@@ -427,7 +427,7 @@ export default function Waitlist() {
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="py-20 bg-white border-t border-border/40 scroll-mt-20">
+      <section id="faq" className="py-20 bg-white scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-faq-title">
@@ -445,7 +445,7 @@ export default function Waitlist() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 border-t border-border/40 bg-white">
+      <footer className="py-8 bg-white">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
           <p>© 2025 Betting Tips Platform. All rights reserved.</p>
         </div>
