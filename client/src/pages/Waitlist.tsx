@@ -505,7 +505,7 @@ export default function Waitlist() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 bg-white">
+      <footer className="py-8 bg-white border-t border-border/40">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
           <p>© 2025 Betting Tips Platform. All rights reserved.</p>
         </div>
