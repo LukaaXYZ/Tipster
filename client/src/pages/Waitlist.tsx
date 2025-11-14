@@ -107,7 +107,7 @@ export default function Waitlist() {
       <section id="get-started" className="relative min-h-screen flex items-center justify-center bg-white pt-16 scroll-mt-20">
         <div className="container mx-auto px-4 py-20 text-center space-y-8 max-w-4xl">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight" data-testid="text-hero-title">
-            Risk-free betting tips, <span className="italic">at last.</span>
+            Never Pay for a Losing Bet Slip Again
           </h1>
           
           <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto" data-testid="text-hero-subtitle">
