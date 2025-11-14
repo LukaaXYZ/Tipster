@@ -321,10 +321,10 @@ export default function Waitlist() {
             <div className="text-center space-y-4">
               <div className="flex justify-center items-center mb-6 h-44">
                 <div className="relative">
-                  <div className="h-32 w-32 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Upload className="h-16 w-16 text-primary" />
+                  <div className="h-24 w-24 md:h-32 md:w-32 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Upload className="h-12 w-12 md:h-16 md:w-16 text-primary" />
                   </div>
-                  <div className="absolute -top-2 -right-2 h-12 w-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-lg">
+                  <div className="absolute -top-2 -right-2 h-8 w-8 md:h-12 md:w-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm md:text-lg">
                     1
                   </div>
                 </div>
@@ -341,10 +341,10 @@ export default function Waitlist() {
             <div className="text-center space-y-4">
               <div className="flex justify-center items-center mb-6 h-44">
                 <div className="relative">
-                  <div className="h-32 w-32 rounded-full bg-primary/10 flex items-center justify-center">
-                    <Users className="h-16 w-16 text-primary" />
+                  <div className="h-24 w-24 md:h-32 md:w-32 rounded-full bg-primary/10 flex items-center justify-center">
+                    <Users className="h-12 w-12 md:h-16 md:w-16 text-primary" />
                   </div>
-                  <div className="absolute -top-2 -right-2 h-12 w-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-lg">
+                  <div className="absolute -top-2 -right-2 h-8 w-8 md:h-12 md:w-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm md:text-lg">
                     2
                   </div>
                 </div>
@@ -361,10 +361,10 @@ export default function Waitlist() {
             <div className="text-center space-y-4">
               <div className="flex justify-center items-center mb-6 h-44">
                 <div className="relative">
-                  <div className="h-32 w-32 rounded-full bg-primary/10 flex items-center justify-center">
-                    <DollarSign className="h-16 w-16 text-primary" />
+                  <div className="h-24 w-24 md:h-32 md:w-32 rounded-full bg-primary/10 flex items-center justify-center">
+                    <DollarSign className="h-12 w-12 md:h-16 md:w-16 text-primary" />
                   </div>
-                  <div className="absolute -top-2 -right-2 h-12 w-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-lg">
+                  <div className="absolute -top-2 -right-2 h-8 w-8 md:h-12 md:w-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-sm md:text-lg">
                     3
                   </div>
                 </div>
