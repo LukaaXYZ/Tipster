@@ -147,7 +147,7 @@ export default function Waitlist() {
             </form>
             
             {showConfirmation && (
-              <p className="text-sm text-muted-foreground text-center" data-testid="text-confirmation-message">
+              <p className="text-sm text-primary text-center" data-testid="text-confirmation-message">
                 {isAlreadyJoined 
                   ? "You've already joined the waitlist. We'll be in touch soon!" 
                   : "Thank you, we'll be in touch soon!"}
