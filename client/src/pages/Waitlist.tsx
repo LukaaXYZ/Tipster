@@ -388,7 +388,7 @@ export default function Waitlist() {
               Ready to Transform Your Betting Experience?
             </h2>
             <p className="text-lg text-muted-foreground" data-testid="text-cta-subtitle">
-              Join thousands of smart bettors waiting for launch.
+              Join thousands waiting for launch.
             </p>
             
             <div className="max-w-md mx-auto space-y-3">
