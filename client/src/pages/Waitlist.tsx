@@ -186,10 +186,10 @@ export default function Waitlist() {
           <div className="grid md:grid-cols-2 gap-16 items-center mb-32">
             <div className="order-2 md:order-1">
               <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="text-value-prop-1-title">
-                Pay only for winning tips. No risk.
+                Only Pay if it Wins
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-value-prop-1-description">
-                With Tipster, you get automatically refunded on losing tips. No separate sign-up required. More features coming soon.
+                Get automatically refunded on losing tips. Zero risk for buyers.
               </p>
             </div>
             <div className="order-1 md:order-2 flex justify-center">
@@ -211,14 +211,14 @@ export default function Waitlist() {
             </div>
           </div>
 
-          {/* Earn from Tips */}
+          {/* Real-time Odds */}
           <div className="grid md:grid-cols-2 gap-16 items-center mb-32">
             <div>
               <h2 className="text-4xl md:text-5xl font-bold mb-6" data-testid="text-value-prop-2-title">
-                Earn from your winning predictions
+                Real-time Odds
               </h2>
               <p className="text-lg text-muted-foreground leading-relaxed" data-testid="text-value-prop-2-description">
-                Receive up to 80% of tip sales when your predictions win. Build your reputation and monetize your betting expertise.
+                Access live market data and up-to-date betting information.
               </p>
             </div>
             <div className="flex justify-center">
