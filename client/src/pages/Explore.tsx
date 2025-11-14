@@ -978,50 +978,32 @@ export default function Explore() {
                   <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col p-0" data-testid="dialog-slip-detail">
                     <DialogHeader className="shrink-0 p-6 pb-4">
                       {/* Creator Info */}
-                      <div className="flex items-center gap-2">
-                        <div 
-                          className="flex items-center gap-2 flex-1 cursor-pointer hover-elevate rounded-md p-1 -m-1"
-                          onClick={() => {
-                            const tipster = leaderboardData.find(t => t.username === slip.creator.username);
-                            if (tipster) {
-                              setSlipBeforeProfile(slip);
-                              setSelectedSlip(null);
-                              setSelectedTipster(tipster);
-                              setIsProfileDialogOpen(true);
-                            }
-                          }}
-                        >
-                          <Avatar className="h-16 w-16">
-                            <AvatarFallback className="text-xl bg-primary text-primary-foreground">
-                              {slip.creator.username.slice(0, 2).toUpperCase()}
-                            </AvatarFallback>
-                          </Avatar>
-                          <div className="flex-1">
-                            <DialogTitle className="text-lg mb-1">{slip.creator.username}</DialogTitle>
-                            <div className="flex items-center gap-2 flex-wrap">
-                              <span className="text-sm text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
-                              <Badge variant="default">
-                                {leaderboardData.find(t => t.username === slip.creator.username)?.totalSlips || 0} Total Slips
-                              </Badge>
-                            </div>
+                      <div 
+                        className="flex items-center gap-2 cursor-pointer hover-elevate rounded-md p-2 -m-2"
+                        onClick={() => {
+                          const tipster = leaderboardData.find(t => t.username === slip.creator.username);
+                          if (tipster) {
+                            setSlipBeforeProfile(slip);
+                            setSelectedSlip(null);
+                            setSelectedTipster(tipster);
+                            setIsProfileDialogOpen(true);
+                          }
+                        }}
+                      >
+                        <Avatar className="h-16 w-16">
+                          <AvatarFallback className="text-xl bg-primary text-primary-foreground">
+                            {slip.creator.username.slice(0, 2).toUpperCase()}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="flex-1">
+                          <DialogTitle className="text-lg mb-1">{slip.creator.username}</DialogTitle>
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="text-sm text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
+                            <Badge variant="default">
+                              {leaderboardData.find(t => t.username === slip.creator.username)?.totalSlips || 0} Total Slips
+                            </Badge>
                           </div>
                         </div>
-                        <Button 
-                          variant="outline" 
-                          size="sm"
-                          className="mr-8"
-                          onClick={() => {
-                            const tipster = leaderboardData.find(t => t.username === slip.creator.username);
-                            if (tipster) {
-                              setSlipBeforeProfile(slip);
-                              setSelectedSlip(null);
-                              setSelectedTipster(tipster);
-                              setIsProfileDialogOpen(true);
-                            }
-                          }}
-                        >
-                          View Profile
-                        </Button>
                       </div>
                     </DialogHeader>
 
@@ -1423,48 +1405,31 @@ export default function Explore() {
                             <DialogContent className="max-w-2xl max-h-[90vh] flex flex-col p-0" data-testid="dialog-slip-detail">
                               <DialogHeader className="shrink-0 p-6 pb-4">
                                 {/* Creator Info */}
-                                <div className="flex items-center gap-2">
-                                  <div 
-                                    className="flex items-center gap-2 flex-1 cursor-pointer hover-elevate rounded-md p-1 -m-1"
-                                    onClick={() => {
-                                      const tipster = leaderboardData.find(t => t.username === slip.creator.username);
-                                      if (tipster) {
-                                        setSelectedSlip(null);
-                                        setSelectedTipster(tipster);
-                                        setIsProfileDialogOpen(true);
-                                      }
-                                    }}
-                                  >
-                                    <Avatar className="h-16 w-16">
-                                      <AvatarFallback className="text-xl bg-primary text-primary-foreground">
-                                        {slip.creator.username.slice(0, 2).toUpperCase()}
-                                      </AvatarFallback>
-                                    </Avatar>
-                                    <div className="flex-1">
-                                      <DialogTitle className="text-lg mb-1">{slip.creator.username}</DialogTitle>
-                                      <div className="flex items-center gap-2 flex-wrap">
-                                        <span className="text-sm text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
-                                        <Badge variant="default">
-                                          {leaderboardData.find(t => t.username === slip.creator.username)?.totalSlips || 0} Total Slips
-                                        </Badge>
-                                      </div>
+                                <div 
+                                  className="flex items-center gap-2 cursor-pointer hover-elevate rounded-md p-2 -m-2"
+                                  onClick={() => {
+                                    const tipster = leaderboardData.find(t => t.username === slip.creator.username);
+                                    if (tipster) {
+                                      setSelectedSlip(null);
+                                      setSelectedTipster(tipster);
+                                      setIsProfileDialogOpen(true);
+                                    }
+                                  }}
+                                >
+                                  <Avatar className="h-16 w-16">
+                                    <AvatarFallback className="text-xl bg-primary text-primary-foreground">
+                                      {slip.creator.username.slice(0, 2).toUpperCase()}
+                                    </AvatarFallback>
+                                  </Avatar>
+                                  <div className="flex-1">
+                                    <DialogTitle className="text-lg mb-1">{slip.creator.username}</DialogTitle>
+                                    <div className="flex items-center gap-2 flex-wrap">
+                                      <span className="text-sm text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
+                                      <Badge variant="default">
+                                        {leaderboardData.find(t => t.username === slip.creator.username)?.totalSlips || 0} Total Slips
+                                      </Badge>
                                     </div>
                                   </div>
-                                  <Button 
-                                    variant="outline" 
-                                    size="sm"
-                                    className="mr-8"
-                                    onClick={() => {
-                                      const tipster = leaderboardData.find(t => t.username === slip.creator.username);
-                                      if (tipster) {
-                                        setSelectedSlip(null);
-                                        setSelectedTipster(tipster);
-                                        setIsProfileDialogOpen(true);
-                                      }
-                                    }}
-                                  >
-                                    View Profile
-                                  </Button>
                                 </div>
                               </DialogHeader>
 
