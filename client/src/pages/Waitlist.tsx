@@ -7,7 +7,6 @@ import { useToast } from "@/hooks/use-toast";
 import { Shield, DollarSign, TrendingUp, Trophy, Mail, CheckCircle2, Loader2, TrendingUp as LogoIcon } from "lucide-react";
 import { apiRequest, queryClient } from "@/lib/queryClient";
 import { useMutation } from "@tanstack/react-query";
-import heroImage from "@assets/generated_images/Sports_betting_hero_background_9a1207b7.png";
 
 export default function Waitlist() {
   const [email, setEmail] = useState("");
@@ -90,7 +89,7 @@ export default function Waitlist() {
   return (
     <div className="flex flex-col min-h-screen">
       {/* Header */}
-      <header className="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b">
+      <header className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-border/40">
         <div className="container mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             {/* Logo/Name */}
@@ -130,79 +129,57 @@ export default function Waitlist() {
       </header>
 
       {/* Hero Section */}
-      <section id="get-started" className="relative min-h-screen flex items-center justify-center overflow-hidden pt-16 scroll-mt-20">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImage})` }}
-        />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-background" />
-        
-        <div className="relative container mx-auto px-4 py-20 text-center space-y-8 max-w-4xl">
-          <Badge className="mx-auto bg-primary/20 text-primary-foreground border-primary/30" data-testid="badge-coming-soon">
-            Coming Soon
-          </Badge>
-          
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight" data-testid="text-hero-title">
-            The Future of
-            <span className="block text-primary mt-2">Risk-Free Betting Tips</span>
+      <section id="get-started" className="relative min-h-screen flex items-center justify-center bg-white pt-16 scroll-mt-20">
+        <div className="container mx-auto px-4 py-20 text-center space-y-8 max-w-4xl">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight" data-testid="text-hero-title">
+            Risk-free betting tips, <span className="italic">at last.</span>
           </h1>
           
-          <p className="text-lg md:text-xl text-gray-200 max-w-2xl mx-auto" data-testid="text-hero-subtitle">
-            Join the waitlist for the revolutionary platform where you only pay for winning tips. 
-            Buy expert predictions or monetize your own betting knowledge.
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto" data-testid="text-hero-subtitle">
+            The platform should make betting tips simple, not more complicated. 
+            Tipster is the marketplace for betting tips. Only pay for winning tips.
           </p>
 
           {/* Email Form */}
-          <Card className="max-w-md mx-auto bg-card/95 backdrop-blur-sm border-2">
-            <CardContent className="p-6">
-              <form onSubmit={handleSubmit} className="space-y-4">
-                <div className="space-y-2">
-                  <label htmlFor="email" className="text-sm font-medium text-left block">
-                    Join the Waitlist
-                  </label>
-                  <div className="flex gap-2">
-                    <div className="relative flex-1">
-                      <Mail className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-                      <Input
-                        id="email"
-                        type="email"
-                        placeholder="Enter your email"
-                        value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="pl-10"
-                        disabled={joinWaitlistMutation.isPending}
-                        data-testid="input-email"
-                        required
-                      />
-                    </div>
-                    <Button 
-                      type="submit" 
-                      disabled={joinWaitlistMutation.isPending}
-                      data-testid="button-join-waitlist"
-                    >
-                      {joinWaitlistMutation.isPending ? (
-                        <>
-                          <Loader2 className="h-4 w-4 mr-2 animate-spin" />
-                          Joining...
-                        </>
-                      ) : (
-                        "Join"
-                      )}
-                    </Button>
-                  </div>
-                </div>
-                
-                <p className="text-xs text-muted-foreground text-left">
-                  Be the first to know when we launch. We'll never spam you.
-                </p>
-              </form>
-            </CardContent>
-          </Card>
+          <div className="max-w-md mx-auto space-y-3">
+            <form onSubmit={handleSubmit} className="flex gap-3">
+              <Input
+                id="email"
+                type="email"
+                placeholder="your@email.com"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                className="flex-1 bg-white border-border/60 rounded-full px-4"
+                disabled={joinWaitlistMutation.isPending}
+                data-testid="input-email"
+                required
+              />
+              <Button 
+                type="submit" 
+                disabled={joinWaitlistMutation.isPending}
+                className="rounded-full px-6"
+                data-testid="button-join-waitlist"
+              >
+                {joinWaitlistMutation.isPending ? (
+                  <>
+                    <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                    Joining...
+                  </>
+                ) : (
+                  "Get early access"
+                )}
+              </Button>
+            </form>
+            
+            <p className="text-sm text-muted-foreground text-center">
+              Thank you, we'll be in touch soon!
+            </p>
+          </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section id="why-tipster" className="py-20 bg-background scroll-mt-20">
+      <section id="why-tipster" className="py-20 bg-white scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-features-title">
@@ -232,7 +209,7 @@ export default function Waitlist() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-muted/30">
+      <section className="py-20 bg-white border-t border-border/40">
         <div className="container mx-auto px-4 text-center">
           <div className="max-w-2xl mx-auto space-y-6">
             <h2 className="text-3xl md:text-4xl font-bold" data-testid="text-cta-title">
@@ -282,7 +259,7 @@ export default function Waitlist() {
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="py-20 bg-muted/30 scroll-mt-20">
+      <section id="faq" className="py-20 bg-white border-t border-border/40 scroll-mt-20">
         <div className="container mx-auto px-4">
           <div className="text-center mb-12">
             <h2 className="text-3xl md:text-4xl font-bold mb-4" data-testid="text-faq-title">
@@ -300,7 +277,7 @@ export default function Waitlist() {
       </section>
 
       {/* Footer */}
-      <footer className="py-8 border-t bg-card">
+      <footer className="py-8 border-t border-border/40 bg-white">
         <div className="container mx-auto px-4 text-center text-sm text-muted-foreground">
           <p>© 2025 Betting Tips Platform. All rights reserved.</p>
         </div>
