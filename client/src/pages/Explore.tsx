@@ -984,12 +984,18 @@ export default function Explore() {
                         className="flex items-center gap-2 cursor-pointer hover-elevate rounded-md p-2 -m-2"
                         onClick={() => {
                           const tipster = leaderboardData.find(t => t.username === slip.creator.username);
-                          if (tipster) {
-                            setSlipBeforeProfile(slip);
-                            setSelectedSlip(null);
-                            setSelectedTipster(tipster);
-                            setIsProfileDialogOpen(true);
-                          }
+                          const tipsterProfile = tipster || {
+                            rank: 999,
+                            username: slip.creator.username,
+                            winRate: slip.creator.winRate,
+                            avgOdds: 0,
+                            totalSlips: 0,
+                            profit: 0
+                          };
+                          setSlipBeforeProfile(slip);
+                          setSelectedSlip(null);
+                          setSelectedTipster(tipsterProfile);
+                          setIsProfileDialogOpen(true);
                         }}
                       >
                         <Avatar className="h-16 w-16">
@@ -1333,10 +1339,12 @@ export default function Explore() {
                   <div className="flex-1 min-w-0">
                     <DialogTitle className="text-xl sm:text-3xl mb-2 text-left">{selectedTipster.username}</DialogTitle>
                     <div className="flex items-center gap-2 flex-wrap">
-                      <Badge variant="secondary" className="gap-1">
-                        <Trophy className="h-3 w-3" />
-                        Rank #{selectedTipster.rank}
-                      </Badge>
+                      {selectedTipster.rank !== 999 && (
+                        <Badge variant="secondary" className="gap-1">
+                          <Trophy className="h-3 w-3" />
+                          Rank #{selectedTipster.rank}
+                        </Badge>
+                      )}
                       <Badge variant="default">
                         {selectedTipster.totalSlips} Total Slips
                       </Badge>
@@ -1360,7 +1368,9 @@ export default function Explore() {
                       <Card>
                         <CardContent className="p-3 sm:p-4 text-center">
                           <p className="text-xs sm:text-sm text-muted-foreground mb-1">Avg Odds</p>
-                          <p className="text-lg sm:text-2xl font-bold text-foreground">{selectedTipster.avgOdds}x</p>
+                          <p className="text-lg sm:text-2xl font-bold text-foreground">
+                            {selectedTipster.avgOdds > 0 ? `${selectedTipster.avgOdds}x` : 'N/A'}
+                          </p>
                         </CardContent>
                       </Card>
                       <Card>
@@ -1411,11 +1421,17 @@ export default function Explore() {
                                   className="flex items-center gap-2 cursor-pointer hover-elevate rounded-md p-2 -m-2"
                                   onClick={() => {
                                     const tipster = leaderboardData.find(t => t.username === slip.creator.username);
-                                    if (tipster) {
-                                      setSelectedSlip(null);
-                                      setSelectedTipster(tipster);
-                                      setIsProfileDialogOpen(true);
-                                    }
+                                    const tipsterProfile = tipster || {
+                                      rank: 999,
+                                      username: slip.creator.username,
+                                      winRate: slip.creator.winRate,
+                                      avgOdds: 0,
+                                      totalSlips: 0,
+                                      profit: 0
+                                    };
+                                    setSelectedSlip(null);
+                                    setSelectedTipster(tipsterProfile);
+                                    setIsProfileDialogOpen(true);
                                   }}
                                 >
                                   <Avatar className="h-16 w-16">
