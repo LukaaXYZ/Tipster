@@ -366,7 +366,7 @@ export default function Dashboard() {
                                       </div>
                                     </div>
                                     <div className="text-right">
-                                      <p className="text-lg font-bold text-primary">
+                                      <p className="text-lg font-bold text-foreground">
                                         {leg.odds}x
                                       </p>
                                     </div>
@@ -380,7 +380,7 @@ export default function Dashboard() {
                           <div className="grid grid-cols-2 gap-4">
                             <div className="text-center p-4 bg-muted/30 rounded-lg">
                               <p className="text-sm text-muted-foreground mb-1">Combined Odds</p>
-                              <p className="text-3xl font-bold text-primary">{slip.odds}x</p>
+                              <p className="text-3xl font-bold text-foreground">{slip.odds}x</p>
                             </div>
                             <div className="text-center p-4 bg-muted/30 rounded-lg">
                               <p className="text-sm text-muted-foreground mb-1">Paid</p>
@@ -569,7 +569,7 @@ export default function Dashboard() {
                       <Card>
                         <CardContent className="p-4 text-center">
                           <p className="text-sm text-muted-foreground mb-1">Avg Odds</p>
-                          <p className="text-2xl font-bold text-primary">{selectedTipster.avgOdds}x</p>
+                          <p className="text-2xl font-bold text-foreground">{selectedTipster.avgOdds}x</p>
                         </CardContent>
                       </Card>
                       <Card>
