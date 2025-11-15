@@ -224,7 +224,7 @@ export default function Waitlist() {
                       className="h-12 w-12 rounded-lg bg-primary flex items-center justify-center animate-pulse"
                       style={{ animationDelay: `${i * 0.2}s` }}
                     >
-                      <Shield className="h-6 w-6 text-primary-foreground" />
+                      <Shield className="h-6 w-6 text-foreground/80" />
                     </div>
                   ))}
                 </div>
