@@ -1157,8 +1157,8 @@ export default function Explore() {
               {displayedLeaders.slice(0, 3).map((tipster) => {
                 const getRankBadgeColor = (rank: number) => {
                   if (rank === 1) return "bg-gradient-to-br from-[#E1F33F] to-[#C5D935]";
-                  if (rank === 2) return "bg-gradient-to-br from-[#95C83D] to-[#7BA838]";
-                  if (rank === 3) return "bg-gradient-to-br from-[#6B8F3A] to-[#5A7831]";
+                  if (rank === 2) return "bg-gradient-to-br from-[#E1F33F] to-[#C5D935]";
+                  if (rank === 3) return "bg-gradient-to-br from-[#E1F33F] to-[#C5D935]";
                   return "bg-primary";
                 };
 
