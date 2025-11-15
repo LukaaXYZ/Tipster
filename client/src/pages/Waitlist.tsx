@@ -496,7 +496,7 @@ export default function Waitlist() {
                   Is Tipster a sportsbook?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground" data-testid="faq-answer-6">
-                  No. Tipster does not take or settle wagers. We sell access to picks and redirect you to licensed sportsbooks to place bets. You are responsible for using the service where lawful and following age requirements.
+                  No. Tipster does not take or settle wagers. We sell access to picks, which you then place yourself on your preferred sportsbook. You are responsible for using the service where lawful and following age requirements.
                 </AccordionContent>
               </AccordionItem>
             </Accordion>
