@@ -995,8 +995,8 @@ export default function Explore() {
                             {slip.creator.username.slice(0, 2).toUpperCase()}
                           </AvatarFallback>
                         </Avatar>
-                        <div className="flex-1">
-                          <DialogTitle className="text-lg mb-1">{slip.creator.username}</DialogTitle>
+                        <div className="flex-1 min-w-0">
+                          <DialogTitle className="text-base sm:text-lg mb-1">{slip.creator.username}</DialogTitle>
                           <div className="flex items-center gap-2 flex-wrap">
                             <span className="text-sm text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
                             <Badge variant="default">
@@ -1421,8 +1421,8 @@ export default function Explore() {
                                       {slip.creator.username.slice(0, 2).toUpperCase()}
                                     </AvatarFallback>
                                   </Avatar>
-                                  <div className="flex-1">
-                                    <DialogTitle className="text-lg mb-1">{slip.creator.username}</DialogTitle>
+                                  <div className="flex-1 min-w-0">
+                                    <DialogTitle className="text-base sm:text-lg mb-1">{slip.creator.username}</DialogTitle>
                                     <div className="flex items-center gap-2 flex-wrap">
                                       <span className="text-sm text-green-600 font-medium">{slip.creator.winRate}% win rate</span>
                                       <Badge variant="default">
