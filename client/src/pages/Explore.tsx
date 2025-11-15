@@ -1156,9 +1156,9 @@ export default function Explore() {
             <div className="grid grid-cols-3 gap-2 md:gap-4 mb-8">
               {displayedLeaders.slice(0, 3).map((tipster) => {
                 const getRankBadgeColor = (rank: number) => {
-                  if (rank === 1) return "bg-gradient-to-br from-yellow-400 to-yellow-600";
-                  if (rank === 2) return "bg-gradient-to-br from-gray-300 to-gray-500";
-                  if (rank === 3) return "bg-gradient-to-br from-amber-600 to-amber-800";
+                  if (rank === 1) return "bg-gradient-to-br from-[#E1F33F] to-[#C5D935]";
+                  if (rank === 2) return "bg-gradient-to-br from-[#95C83D] to-[#7BA838]";
+                  if (rank === 3) return "bg-gradient-to-br from-[#6B8F3A] to-[#5A7831]";
                   return "bg-primary";
                 };
 
@@ -1182,7 +1182,7 @@ export default function Explore() {
                     <CardContent className="p-2 md:p-6 text-center">
                       {/* Rank Badge - Top Left */}
                       <div className="absolute top-1 left-1 md:top-3 md:left-3">
-                        <div className={`${getRankBadgeColor(tipster.rank)} text-white rounded-full w-6 h-6 md:w-10 md:h-10 flex items-center justify-center font-bold shadow-lg text-[9px] md:text-sm`}>
+                        <div className={`${getRankBadgeColor(tipster.rank)} text-gray-900 rounded-full w-6 h-6 md:w-10 md:h-10 flex items-center justify-center font-bold shadow-lg text-[9px] md:text-sm`}>
                           {tipster.rank}<sup className="text-[7px] md:text-[10px]">{getRankSuffix(tipster.rank)}</sup>
                         </div>
                       </div>
