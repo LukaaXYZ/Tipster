@@ -469,7 +469,7 @@ export default function Waitlist() {
                   How do I create a betslip?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground" data-testid="faq-answer-3">
-                  Go to Create Slip. Use filters (sport/league) and real-time odds to add legs. Name the slip, set a price, and publish. You can build singles or bundles (accas/parlays) just like major sportsbooks.
+                  Go to Create Slip. Use filters (sport/league) and real-time odds to add legs, then publish. You can build singles or bundles (accas/parlays) just like major sportsbooks.
                 </AccordionContent>
               </AccordionItem>
 
