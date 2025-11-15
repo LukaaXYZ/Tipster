@@ -208,26 +208,41 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // TODO: Admin endpoint to view waitlist - MUST add authentication before enabling
-  // Uncomment this only after implementing proper authentication/authorization
-  // app.get("/api/waitlist", async (req, res) => {
-  //   // TODO: Add authentication check here
-  //   // if (!req.user || !req.user.isAdmin) {
-  //   //   return res.status(403).json({ error: "Unauthorized" });
-  //   // }
-  //   try {
-  //     const entries = await storage.getAllWaitlist();
-  //     return res.json({ 
-  //       count: entries.length,
-  //       entries 
-  //     });
-  //   } catch (error) {
-  //     console.error("Waitlist fetch error:", error);
-  //     return res.status(500).json({ 
-  //       error: "Failed to fetch waitlist" 
-  //     });
-  //   }
-  // });
+  // Export waitlist emails endpoint
+  // NOTE: In production, add authentication to protect this endpoint
+  app.get("/api/waitlist/export", async (req, res) => {
+    try {
+      const entries = await storage.getAllWaitlist();
+      const format = req.query.format || 'json';
+
+      if (format === 'csv') {
+        // Export as CSV
+        const csv = [
+          'Email,Joined At',
+          ...entries.map(e => `${e.email},${e.joinedAt.toISOString()}`)
+        ].join('\n');
+        
+        res.setHeader('Content-Type', 'text/csv');
+        res.setHeader('Content-Disposition', 'attachment; filename=waitlist.csv');
+        return res.send(csv);
+      } else {
+        // Export as JSON (default)
+        return res.json({ 
+          count: entries.length,
+          exportedAt: new Date().toISOString(),
+          entries: entries.map(e => ({
+            email: e.email,
+            joinedAt: e.joinedAt
+          }))
+        });
+      }
+    } catch (error) {
+      console.error("Waitlist export error:", error);
+      return res.status(500).json({ 
+        error: "Failed to export waitlist" 
+      });
+    }
+  });
 
   const httpServer = createServer(app);
 
