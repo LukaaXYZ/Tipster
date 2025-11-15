@@ -319,7 +319,7 @@ export default function Waitlist() {
           <div className="grid md:grid-cols-3 gap-8">
             {/* Step 1: Share Your Tips */}
             <div className="text-center space-y-1">
-              <div className="flex justify-center items-center">
+              <div className="flex justify-center items-center mb-2">
                 <div className="relative">
                   <div className="h-24 w-24 md:h-32 md:w-32 flex items-center justify-center">
                     <Upload className="h-12 w-12 md:h-16 md:w-16 text-primary" />
@@ -329,7 +329,7 @@ export default function Waitlist() {
                   </div>
                 </div>
               </div>
-              <h3 className="text-xl font-bold" data-testid="text-step-1-title">
+              <h3 className="text-xl font-bold -mt-2" data-testid="text-step-1-title">
                 Share Your Tips
               </h3>
               <p className="text-base text-muted-foreground" data-testid="text-step-1-description">
@@ -339,7 +339,7 @@ export default function Waitlist() {
 
             {/* Step 2: Build Your Following */}
             <div className="text-center space-y-1">
-              <div className="flex justify-center items-center">
+              <div className="flex justify-center items-center mb-2">
                 <div className="relative">
                   <div className="h-24 w-24 md:h-32 md:w-32 flex items-center justify-center">
                     <Users className="h-12 w-12 md:h-16 md:w-16 text-primary" />
@@ -349,7 +349,7 @@ export default function Waitlist() {
                   </div>
                 </div>
               </div>
-              <h3 className="text-xl font-bold" data-testid="text-step-2-title">
+              <h3 className="text-xl font-bold -mt-2" data-testid="text-step-2-title">
                 Build Your Following
               </h3>
               <p className="text-base text-muted-foreground" data-testid="text-step-2-description">
@@ -359,7 +359,7 @@ export default function Waitlist() {
 
             {/* Step 3: Earn Money */}
             <div className="text-center space-y-1">
-              <div className="flex justify-center items-center">
+              <div className="flex justify-center items-center mb-2">
                 <div className="relative">
                   <div className="h-24 w-24 md:h-32 md:w-32 flex items-center justify-center">
                     <DollarSign className="h-12 w-12 md:h-16 md:w-16 text-primary" />
@@ -369,7 +369,7 @@ export default function Waitlist() {
                   </div>
                 </div>
               </div>
-              <h3 className="text-xl font-bold" data-testid="text-step-3-title">
+              <h3 className="text-xl font-bold -mt-2" data-testid="text-step-3-title">
                 Earn Money
               </h3>
               <p className="text-base text-muted-foreground" data-testid="text-step-3-description">
