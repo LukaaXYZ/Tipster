@@ -6,10 +6,10 @@ export default function Header() {
   const [location] = useLocation();
 
   const navItems = [
-    { path: "/explore", label: "Explore", mobileLabel: "Explore", isSpecial: false },
-    { path: "/create", label: "Create Slip", mobileLabel: "Create", isSpecial: false },
-    { path: "/wallet", label: "Wallet", mobileLabel: "Wallet", isSpecial: false },
-    { path: "/profile", label: "Profile", mobileLabel: "Me", isSpecial: true },
+    { path: "/explore", label: "Explore", mobileLabel: "Explore" },
+    { path: "/create", label: "Create Slip", mobileLabel: "Create" },
+    { path: "/wallet", label: "Wallet", mobileLabel: "Wallet" },
+    { path: "/profile", label: "Profile", mobileLabel: "Me" },
   ];
 
   return (
@@ -42,11 +42,7 @@ export default function Header() {
               return (
                 <Link key={item.path} href={item.path} data-testid={`link-nav-${item.label.toLowerCase().replace(" ", "-")}`}>
                   <Button
-                    variant={
-                      item.isSpecial 
-                        ? (isActive ? "default" : "outline")
-                        : (isActive ? "secondary" : "ghost")
-                    }
+                    variant={isActive ? "default" : "outline"}
                     size="sm"
                     className="text-xs md:text-sm px-2.5 md:px-3 min-h-9"
                     onClick={() => {
