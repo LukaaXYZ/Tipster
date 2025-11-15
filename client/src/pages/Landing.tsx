@@ -219,7 +219,6 @@ export default function Landing() {
           className="absolute inset-0 bg-cover bg-center"
           style={{ backgroundImage: `url(${heroImage})` }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-background" />
         
         <div className="relative container mx-auto px-4 py-20 text-center space-y-8">
           <Badge className="mx-auto bg-primary/20 text-primary-foreground border-primary/30">
