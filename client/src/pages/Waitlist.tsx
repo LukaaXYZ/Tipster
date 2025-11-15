@@ -13,6 +13,132 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { motion } from "framer-motion";
+
+// Draggable Betslip Component
+function DraggableBetslip({ 
+  initialX, 
+  initialY, 
+  rotation,
+  betslip 
+}: { 
+  initialX: number; 
+  initialY: number; 
+  rotation: number;
+  betslip: {
+    type: string;
+    picks: Array<{ team: string; odds: string }>;
+    totalOdds: string;
+    stake: string;
+  }
+}) {
+  return (
+    <motion.div
+      drag
+      dragMomentum={false}
+      dragElastic={0.1}
+      initial={{ x: initialX, y: initialY, rotate: rotation }}
+      className="absolute cursor-grab active:cursor-grabbing"
+      style={{ zIndex: 1 }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95, cursor: "grabbing" }}
+      data-testid={`draggable-betslip`}
+    >
+      <Card className="w-56 shadow-lg bg-card/95 backdrop-blur-sm border-border/60">
+        <CardContent className="p-4 space-y-3">
+          <div className="flex items-center justify-between">
+            <Badge variant="secondary" className="text-xs">
+              {betslip.type}
+            </Badge>
+            <span className="text-xs font-bold text-primary">{betslip.totalOdds}</span>
+          </div>
+          
+          <div className="space-y-2">
+            {betslip.picks.map((pick, idx) => (
+              <div key={idx} className="text-xs space-y-1">
+                <div className="font-semibold text-foreground">{pick.team}</div>
+                <div className="text-muted-foreground flex justify-between">
+                  <span>Win</span>
+                  <span className="font-medium text-foreground">{pick.odds}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+          
+          <div className="pt-2 border-t border-border/40 flex justify-between text-xs">
+            <span className="text-muted-foreground">Stake</span>
+            <span className="font-semibold">{betslip.stake}</span>
+          </div>
+        </CardContent>
+      </Card>
+    </motion.div>
+  );
+}
+
+// Sample betslips data
+const sampleBetslips = [
+  {
+    type: "Single",
+    picks: [{ team: "Lakers vs Warriors", odds: "2.15" }],
+    totalOdds: "2.15",
+    stake: "$50"
+  },
+  {
+    type: "Parlay",
+    picks: [
+      { team: "Real Madrid", odds: "1.85" },
+      { team: "Man City", odds: "1.60" }
+    ],
+    totalOdds: "2.96",
+    stake: "$25"
+  },
+  {
+    type: "Single",
+    picks: [{ team: "Chiefs vs Bills", odds: "1.95" }],
+    totalOdds: "1.95",
+    stake: "$100"
+  },
+  {
+    type: "Parlay",
+    picks: [
+      { team: "Liverpool", odds: "1.75" },
+      { team: "Arsenal", odds: "1.50" },
+      { team: "Chelsea", odds: "2.10" }
+    ],
+    totalOdds: "5.51",
+    stake: "$20"
+  },
+  {
+    type: "Single",
+    picks: [{ team: "Celtics vs Heat", odds: "2.40" }],
+    totalOdds: "2.40",
+    stake: "$75"
+  },
+  {
+    type: "Parlay",
+    picks: [
+      { team: "Barcelona", odds: "1.65" },
+      { team: "Bayern Munich", odds: "1.80" }
+    ],
+    totalOdds: "2.97",
+    stake: "$30"
+  },
+  {
+    type: "Single",
+    picks: [{ team: "Yankees vs Red Sox", odds: "1.88" }],
+    totalOdds: "1.88",
+    stake: "$60"
+  },
+  {
+    type: "Parlay",
+    picks: [
+      { team: "Dodgers", odds: "1.70" },
+      { team: "Astros", odds: "1.95" }
+    ],
+    totalOdds: "3.32",
+    stake: "$40"
+  }
+];
 
 export default function Waitlist() {
   const [email, setEmail] = useState("");
@@ -134,8 +260,21 @@ export default function Waitlist() {
       </header>
 
       {/* Hero Section */}
-      <section id="get-started" className="relative min-h-screen flex items-center justify-center bg-white scroll-mt-20">
-        <div className="container mx-auto px-4 py-20 text-center space-y-8 max-w-4xl">
+      <section id="get-started" className="relative min-h-screen flex items-center justify-center bg-white scroll-mt-20 overflow-hidden">
+        {/* Draggable Betslips Background */}
+        <div className="absolute inset-0 pointer-events-auto">
+          {sampleBetslips.map((betslip, idx) => (
+            <DraggableBetslip
+              key={idx}
+              initialX={-600 + (idx % 4) * 400 + Math.random() * 100}
+              initialY={-200 + Math.floor(idx / 4) * 300 + Math.random() * 100}
+              rotation={-15 + Math.random() * 30}
+              betslip={betslip}
+            />
+          ))}
+        </div>
+        
+        <div className="container mx-auto px-4 py-20 text-center space-y-8 max-w-4xl relative z-10">
           <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground leading-tight" data-testid="text-hero-title">
             Never Pay for a Losing Bet Slip Again
           </h1>
