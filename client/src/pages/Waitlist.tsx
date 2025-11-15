@@ -329,7 +329,7 @@ export default function Waitlist() {
                   </div>
                 </div>
               </div>
-              <h3 className="text-xl font-bold -mt-4" data-testid="text-step-1-title">
+              <h3 className="text-xl font-bold -mt-2" data-testid="text-step-1-title">
                 Share Your Tips
               </h3>
               <p className="text-base text-muted-foreground" data-testid="text-step-1-description">
@@ -349,7 +349,7 @@ export default function Waitlist() {
                   </div>
                 </div>
               </div>
-              <h3 className="text-xl font-bold -mt-4" data-testid="text-step-2-title">
+              <h3 className="text-xl font-bold -mt-2" data-testid="text-step-2-title">
                 Build Your Following
               </h3>
               <p className="text-base text-muted-foreground" data-testid="text-step-2-description">
@@ -369,7 +369,7 @@ export default function Waitlist() {
                   </div>
                 </div>
               </div>
-              <h3 className="text-xl font-bold -mt-4" data-testid="text-step-3-title">
+              <h3 className="text-xl font-bold -mt-2" data-testid="text-step-3-title">
                 Earn Money
               </h3>
               <p className="text-base text-muted-foreground" data-testid="text-step-3-description">
