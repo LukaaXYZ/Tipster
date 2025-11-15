@@ -19,14 +19,16 @@ export default function Header() {
           {/* Logo */}
           <Link href="/landing" data-testid="link-home">
             <div 
-              className="flex items-center gap-1.5 md:gap-2 hover-elevate rounded-md px-1.5 md:px-2 py-1"
+              className="flex items-center gap-2 md:gap-3 hover-elevate rounded-md px-1.5 md:px-2 py-1"
               onClick={() => {
                 if (location === '/landing') {
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
               }}
             >
-              <TrendingUp className="h-5 w-5 md:h-6 md:w-6 text-primary" />
+              <div className="bg-primary rounded-xl p-2 md:p-2.5 flex items-center justify-center">
+                <TrendingUp className="h-4 w-4 md:h-5 md:w-5" style={{ color: 'rgba(24, 24, 27, 0.8)' }} />
+              </div>
               <span className="text-base md:text-xl font-bold">Tipster</span>
             </div>
           </Link>
