@@ -1,5 +1,6 @@
-import { type User, type InsertUser, type Waitlist, type InsertWaitlist } from "@shared/schema";
-import { randomUUID } from "crypto";
+import { type User, type InsertUser, type Waitlist, type InsertWaitlist, users, waitlist } from "@shared/schema";
+import { db } from "./db";
+import { eq, sql } from "drizzle-orm";
 
 // modify the interface with any CRUD methods
 // you might need
@@ -16,64 +17,46 @@ export interface IStorage {
   deleteWaitlistByEmail(email: string): Promise<boolean>;
 }
 
-export class MemStorage implements IStorage {
-  private users: Map<string, User>;
-  private waitlist: Map<string, Waitlist>;
-
-  constructor() {
-    this.users = new Map();
-    this.waitlist = new Map();
-  }
-
+export class DbStorage implements IStorage {
   async getUser(id: string): Promise<User | undefined> {
-    return this.users.get(id);
+    const result = await db.select().from(users).where(eq(users.id, id));
+    return result[0];
   }
 
   async getUserByUsername(username: string): Promise<User | undefined> {
-    return Array.from(this.users.values()).find(
-      (user) => user.username === username,
-    );
+    const result = await db.select().from(users).where(eq(users.username, username));
+    return result[0];
   }
 
   async createUser(insertUser: InsertUser): Promise<User> {
-    const id = randomUUID();
-    const user: User = { ...insertUser, id };
-    this.users.set(id, user);
-    return user;
+    const result = await db.insert(users).values(insertUser).returning();
+    return result[0];
   }
 
   async addToWaitlist(insertWaitlist: InsertWaitlist): Promise<Waitlist> {
-    const id = randomUUID();
-    const entry: Waitlist = {
-      id,
-      email: insertWaitlist.email,
-      joinedAt: new Date(),
-    };
-    this.waitlist.set(id, entry);
-    return entry;
+    const result = await db.insert(waitlist).values(insertWaitlist).returning();
+    return result[0];
   }
 
   async getWaitlistByEmail(email: string): Promise<Waitlist | undefined> {
-    return Array.from(this.waitlist.values()).find(
-      (entry) => entry.email.toLowerCase() === email.toLowerCase(),
-    );
+    const result = await db
+      .select()
+      .from(waitlist)
+      .where(sql`LOWER(${waitlist.email}) = LOWER(${email})`);
+    return result[0];
   }
 
   async getAllWaitlist(): Promise<Waitlist[]> {
-    return Array.from(this.waitlist.values());
+    return await db.select().from(waitlist);
   }
 
   async deleteWaitlistByEmail(email: string): Promise<boolean> {
-    const entry = Array.from(this.waitlist.entries()).find(
-      ([_, waitlistEntry]) => waitlistEntry.email.toLowerCase() === email.toLowerCase(),
-    );
-    
-    if (entry) {
-      this.waitlist.delete(entry[0]);
-      return true;
-    }
-    return false;
+    const result = await db
+      .delete(waitlist)
+      .where(sql`LOWER(${waitlist.email}) = LOWER(${email})`)
+      .returning();
+    return result.length > 0;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DbStorage();
