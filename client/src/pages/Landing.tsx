@@ -216,7 +216,7 @@ export default function Landing() {
       <Header />
       <section className="relative min-h-[90vh] flex items-center justify-center bg-background">
         <div className="container mx-auto px-4 py-20 text-center space-y-8">
-          <Badge className="mx-auto bg-primary/20 text-primary border-primary/30">
+          <Badge className="mx-auto bg-primary text-foreground/80 border-primary">
             Risk-Free Betting Tips
           </Badge>
           
