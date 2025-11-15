@@ -79,7 +79,7 @@ export default function BetSlipCard({ slip, variant = "default", onClick }: BetS
           <div className="flex items-center gap-3">
             <div>
               <p className="text-xs text-muted-foreground">Odds</p>
-              <p className="text-lg font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
+              <p className="text-lg font-bold text-foreground" data-testid={`text-odds-${slip.id}`}>
                 {slip.odds}x
               </p>
             </div>
@@ -184,7 +184,7 @@ export default function BetSlipCard({ slip, variant = "default", onClick }: BetS
         <div className="grid grid-cols-2 gap-4">
           <div>
             <p className="text-xs text-muted-foreground">Combined Odds</p>
-            <p className="text-2xl font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
+            <p className="text-2xl font-bold text-foreground" data-testid={`text-odds-${slip.id}`}>
               {slip.odds}x
             </p>
           </div>
