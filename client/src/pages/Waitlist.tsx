@@ -318,8 +318,8 @@ export default function Waitlist() {
           {/* Three Steps Side by Side */}
           <div className="grid md:grid-cols-3 gap-8">
             {/* Step 1: Share Your Tips */}
-            <div className="text-center space-y-4">
-              <div className="flex justify-center items-center mb-6 h-44">
+            <div className="text-center space-y-2">
+              <div className="flex justify-center items-center mb-2">
                 <div className="relative">
                   <div className="h-24 w-24 md:h-32 md:w-32 flex items-center justify-center">
                     <Upload className="h-12 w-12 md:h-16 md:w-16 text-primary" />
@@ -338,8 +338,8 @@ export default function Waitlist() {
             </div>
 
             {/* Step 2: Build Your Following */}
-            <div className="text-center space-y-4">
-              <div className="flex justify-center items-center mb-6 h-44">
+            <div className="text-center space-y-2">
+              <div className="flex justify-center items-center mb-2">
                 <div className="relative">
                   <div className="h-24 w-24 md:h-32 md:w-32 flex items-center justify-center">
                     <Users className="h-12 w-12 md:h-16 md:w-16 text-primary" />
@@ -358,8 +358,8 @@ export default function Waitlist() {
             </div>
 
             {/* Step 3: Earn Money */}
-            <div className="text-center space-y-4">
-              <div className="flex justify-center items-center mb-6 h-44">
+            <div className="text-center space-y-2">
+              <div className="flex justify-center items-center mb-2">
                 <div className="relative">
                   <div className="h-24 w-24 md:h-32 md:w-32 flex items-center justify-center">
                     <DollarSign className="h-12 w-12 md:h-16 md:w-16 text-primary" />
