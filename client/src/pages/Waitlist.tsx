@@ -478,7 +478,7 @@ export default function Waitlist() {
                   Are there platform fees?
                 </AccordionTrigger>
                 <AccordionContent className="text-muted-foreground" data-testid="faq-answer-4">
-                  At launch, Tipster charges no platform fee to buyers or sellers. Creators set the slip price; buyers pay that price. Tipsters earn 100% of every winning tip sold.
+                  Tipster charges no platform fee to buyers or sellers. Tipsters earn 100% of every winning tip sold.
                 </AccordionContent>
               </AccordionItem>
 
