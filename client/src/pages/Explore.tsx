@@ -846,7 +846,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
           {/* Combined Odds */}
           <div>
             <p className="text-xs text-muted-foreground mb-1">Combined Odds</p>
-            <p className="text-2xl font-bold text-primary" data-testid={`text-odds-${slip.id}`}>
+            <p className="text-2xl font-bold text-foreground" data-testid={`text-odds-${slip.id}`}>
               {slip.odds}x
             </p>
           </div>
@@ -931,15 +931,15 @@ export default function Explore() {
             
             <div className="flex flex-wrap gap-8 justify-center pt-4">
               <div>
-                <p className="text-3xl font-bold text-primary">10,000+</p>
+                <p className="text-3xl font-bold text-foreground">10,000+</p>
                 <p className="text-sm text-muted-foreground">Successful Slips</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-primary">₾250K+</p>
+                <p className="text-3xl font-bold text-foreground">₾250K+</p>
                 <p className="text-sm text-muted-foreground">Total Payouts</p>
               </div>
               <div>
-                <p className="text-3xl font-bold text-primary">500+</p>
+                <p className="text-3xl font-bold text-foreground">500+</p>
                 <p className="text-sm text-muted-foreground">Active Tipsters</p>
               </div>
             </div>
@@ -1053,7 +1053,7 @@ export default function Explore() {
                       <div className="grid grid-cols-2 gap-4">
                         <div className="text-center p-4 bg-muted/30 rounded-lg">
                           <p className="text-sm text-muted-foreground mb-1">Combined Odds</p>
-                          <p className="text-3xl font-bold text-primary">{slip.odds}x</p>
+                          <p className="text-3xl font-bold text-foreground">{slip.odds}x</p>
                         </div>
                         <div className="text-center p-4 bg-muted/30 rounded-lg">
                           <p className="text-sm text-muted-foreground mb-1">Price</p>
@@ -1206,7 +1206,7 @@ export default function Explore() {
                         </div>
                         <div>
                           <p className="text-[8px] md:text-xs text-muted-foreground mb-0.5 md:mb-1">Avg</p>
-                          <p className="text-xs md:text-lg font-bold text-primary">{tipster.avgOdds}x</p>
+                          <p className="text-xs md:text-lg font-bold text-foreground">{tipster.avgOdds}x</p>
                         </div>
                       </div>
 
@@ -1358,7 +1358,7 @@ export default function Explore() {
                       <Card>
                         <CardContent className="p-3 sm:p-4 text-center">
                           <p className="text-xs sm:text-sm text-muted-foreground mb-1">Avg Odds</p>
-                          <p className="text-lg sm:text-2xl font-bold text-primary">{selectedTipster.avgOdds}x</p>
+                          <p className="text-lg sm:text-2xl font-bold text-foreground">{selectedTipster.avgOdds}x</p>
                         </CardContent>
                       </Card>
                       <Card>
@@ -1479,7 +1479,7 @@ export default function Explore() {
                                 <div className="grid grid-cols-2 gap-4">
                                   <div className="text-center p-4 bg-muted/30 rounded-lg">
                                     <p className="text-sm text-muted-foreground mb-1">Combined Odds</p>
-                                    <p className="text-3xl font-bold text-primary">{slip.odds}x</p>
+                                    <p className="text-3xl font-bold text-foreground">{slip.odds}x</p>
                                   </div>
                                   <div className="text-center p-4 bg-muted/30 rounded-lg">
                                     <p className="text-sm text-muted-foreground mb-1">Price</p>
