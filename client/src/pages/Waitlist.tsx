@@ -286,7 +286,7 @@ export default function Waitlist() {
                       <div className="flex-1 text-left">
                         <div className="text-sm font-semibold" data-testid={`text-tipster-name-${item.rank}`}>Tipster {item.rank}</div>
                       </div>
-                      <div className="text-lg font-bold text-primary-foreground" data-testid={`text-winrate-${item.rank}`}>
+                      <div className="text-lg font-bold text-primary" data-testid={`text-winrate-${item.rank}`}>
                         {item.winRate}%
                       </div>
                     </div>
