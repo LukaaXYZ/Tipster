@@ -280,13 +280,13 @@ export default function Waitlist() {
                       className="flex items-center gap-3 p-2 rounded-lg bg-primary hover-elevate transition-all duration-300"
                       data-testid={`card-leaderboard-rank-${item.rank}`}
                     >
-                      <div className="h-8 w-8 rounded-full bg-primary-foreground flex items-center justify-center text-primary text-sm font-bold" data-testid={`text-rank-${item.rank}`}>
+                      <div className="h-8 w-8 rounded-full bg-foreground/80 flex items-center justify-center text-primary text-sm font-bold" data-testid={`text-rank-${item.rank}`}>
                         #{item.rank}
                       </div>
                       <div className="flex-1 text-left">
-                        <div className="text-sm font-semibold text-primary-foreground" data-testid={`text-tipster-name-${item.rank}`}>Tipster {item.rank}</div>
+                        <div className="text-sm font-semibold text-foreground/80" data-testid={`text-tipster-name-${item.rank}`}>Tipster {item.rank}</div>
                       </div>
-                      <div className="text-lg font-bold text-primary-foreground" data-testid={`text-winrate-${item.rank}`}>
+                      <div className="text-lg font-bold text-foreground/80" data-testid={`text-winrate-${item.rank}`}>
                         {item.winRate}%
                       </div>
                     </div>
