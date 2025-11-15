@@ -244,11 +244,11 @@ export default function Waitlist() {
                   {odds.map((item, i) => (
                     <div 
                       key={i}
-                      className="flex items-center justify-between gap-4 px-4 py-2 rounded-lg bg-primary min-w-[200px]"
+                      className="flex items-center justify-between gap-4 px-4 py-2 rounded-lg bg-primary/10 min-w-[200px]"
                     >
-                      <span className="text-sm font-medium text-primary-foreground">{item.team}</span>
+                      <span className="text-sm font-medium text-foreground/80">{item.team}</span>
                       <span 
-                        className={`text-lg font-bold text-primary-foreground transition-transform duration-500 ${
+                        className={`text-lg font-bold text-primary transition-transform duration-500 ${
                           oddsChanged[i] ? 'scale-125' : 'scale-100'
                         }`}
                       >
@@ -284,7 +284,7 @@ export default function Waitlist() {
                         #{item.rank}
                       </div>
                       <div className="flex-1 text-left">
-                        <div className="text-sm font-semibold text-primary" data-testid={`text-tipster-name-${item.rank}`}>Tipster {item.rank}</div>
+                        <div className="text-sm font-semibold" data-testid={`text-tipster-name-${item.rank}`}>Tipster {item.rank}</div>
                       </div>
                       <div className="text-lg font-bold text-primary" data-testid={`text-winrate-${item.rank}`}>
                         {item.winRate}%
