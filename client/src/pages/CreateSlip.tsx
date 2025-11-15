@@ -847,7 +847,7 @@ export default function CreateSlip() {
                                           data-testid={`button-bet-${betType.name.toLowerCase().replace(/\s+/g, '-')}-${optIdx}`}
                                         >
                                           <span className="font-medium">{option.label}</span>
-                                          <span className="text-primary font-semibold">{option.odds.toFixed(2)}</span>
+                                          <span className="text-foreground font-semibold">{option.odds.toFixed(2)}</span>
                                         </Button>
                                       ))}
                                     </div>
@@ -875,7 +875,7 @@ export default function CreateSlip() {
                                           data-testid={`button-bet-goals-${betType.name.toLowerCase().replace(/\s+/g, '-')}-${optIdx}`}
                                         >
                                           <span className="font-medium">{option.label}</span>
-                                          <span className="text-primary font-semibold">{option.odds.toFixed(2)}</span>
+                                          <span className="text-foreground font-semibold">{option.odds.toFixed(2)}</span>
                                         </Button>
                                       ))}
                                     </div>
@@ -903,7 +903,7 @@ export default function CreateSlip() {
                                           data-testid={`button-bet-corners-${betType.name.toLowerCase().replace(/\s+/g, '-')}-${optIdx}`}
                                         >
                                           <span className="font-medium">{option.label}</span>
-                                          <span className="text-primary font-semibold">{option.odds.toFixed(2)}</span>
+                                          <span className="text-foreground font-semibold">{option.odds.toFixed(2)}</span>
                                         </Button>
                                       ))}
                                     </div>
@@ -931,7 +931,7 @@ export default function CreateSlip() {
                                           data-testid={`button-bet-cards-${betType.name.toLowerCase().replace(/\s+/g, '-')}-${optIdx}`}
                                         >
                                           <span className="font-medium">{option.label}</span>
-                                          <span className="text-primary font-semibold">{option.odds.toFixed(2)}</span>
+                                          <span className="text-foreground font-semibold">{option.odds.toFixed(2)}</span>
                                         </Button>
                                       ))}
                                     </div>
@@ -1017,7 +1017,7 @@ export default function CreateSlip() {
                                       data-testid={`button-odds-home-${game.id}`}
                                     >
                                       <span className="text-[9px] md:text-xs text-muted-foreground truncate w-full text-center">{game.homeTeam.abbr}</span>
-                                      <span className="text-xs md:text-sm font-semibold text-primary">{game.homeOdds.toFixed(2)}</span>
+                                      <span className="text-xs md:text-sm font-semibold text-foreground">{game.homeOdds.toFixed(2)}</span>
                                     </Button>
                                   </div>
 
@@ -1033,7 +1033,7 @@ export default function CreateSlip() {
                                         data-testid={`button-odds-draw-${game.id}`}
                                       >
                                         <span className="text-[9px] md:text-xs text-muted-foreground">Draw</span>
-                                        <span className="text-xs md:text-sm font-semibold text-primary">{game.drawOdds.toFixed(2)}</span>
+                                        <span className="text-xs md:text-sm font-semibold text-foreground">{game.drawOdds.toFixed(2)}</span>
                                       </Button>
                                     </div>
                                   )}
@@ -1049,7 +1049,7 @@ export default function CreateSlip() {
                                       data-testid={`button-odds-away-${game.id}`}
                                     >
                                       <span className="text-[9px] md:text-xs text-muted-foreground truncate w-full text-center">{game.awayTeam.abbr}</span>
-                                      <span className="text-xs md:text-sm font-semibold text-primary">{game.awayOdds.toFixed(2)}</span>
+                                      <span className="text-xs md:text-sm font-semibold text-foreground">{game.awayOdds.toFixed(2)}</span>
                                     </Button>
                                   </div>
 
@@ -1166,7 +1166,7 @@ export default function CreateSlip() {
                                 </div>
                                 <div className="flex items-center justify-between">
                                   <span className="text-sm font-semibold">{leg.selection}</span>
-                                  <span className="text-sm font-semibold text-primary">{leg.odds.toFixed(2)}</span>
+                                  <span className="text-sm font-semibold text-foreground">{leg.odds.toFixed(2)}</span>
                                 </div>
                               </div>
                             </div>
@@ -1247,7 +1247,7 @@ export default function CreateSlip() {
                       {eventLegs.map((leg) => (
                         <div key={leg.id} className="flex justify-between items-center">
                           <span>{leg.selection}</span>
-                          <span className="text-primary font-semibold">{leg.odds.toFixed(2)}</span>
+                          <span className="text-foreground font-semibold">{leg.odds.toFixed(2)}</span>
                         </div>
                       ))}
                     </div>
@@ -1451,7 +1451,7 @@ export default function CreateSlip() {
                             </div>
                             <div className="flex items-center justify-between">
                               <span className="text-sm font-semibold">{leg.selection}</span>
-                              <span className="text-sm font-semibold text-primary">{leg.odds.toFixed(2)}</span>
+                              <span className="text-sm font-semibold text-foreground">{leg.odds.toFixed(2)}</span>
                             </div>
                           </div>
                         </div>
