@@ -277,16 +277,16 @@ export default function Waitlist() {
                   ].map((item) => (
                     <div 
                       key={item.rank}
-                      className="flex items-center gap-3 p-2 rounded-lg bg-primary hover-elevate transition-all duration-300"
+                      className="flex items-center gap-3 p-2 rounded-lg bg-muted/30 hover-elevate transition-all duration-300"
                       data-testid={`card-leaderboard-rank-${item.rank}`}
                     >
-                      <div className="h-8 w-8 rounded-full bg-background flex items-center justify-center text-foreground text-sm font-bold" data-testid={`text-rank-${item.rank}`}>
+                      <div className="h-8 w-8 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-sm font-bold" data-testid={`text-rank-${item.rank}`}>
                         #{item.rank}
                       </div>
                       <div className="flex-1 text-left">
-                        <div className="text-sm font-semibold text-primary-foreground" data-testid={`text-tipster-name-${item.rank}`}>Tipster {item.rank}</div>
+                        <div className="text-sm font-semibold text-primary" data-testid={`text-tipster-name-${item.rank}`}>Tipster {item.rank}</div>
                       </div>
-                      <div className="text-lg font-bold text-primary-foreground" data-testid={`text-winrate-${item.rank}`}>
+                      <div className="text-lg font-bold text-primary" data-testid={`text-winrate-${item.rank}`}>
                         {item.winRate}%
                       </div>
                     </div>
