@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Yellow-green background matching #E1F33F -->
+  <rect width="32" height="32" rx="6" fill="#E1F33F"/>
+  <!-- TrendingUp icon from lucide-react in dark gray - exact same path as used on website -->
+  <g transform="translate(4, 4)">
+    <!-- Main trending line -->
+    <polyline points="22 7 13.5 15.5 8.5 10.5 2 17" 
+              stroke="rgba(24,24,27,0.9)" 
+              stroke-width="2" 
+              stroke-linecap="round" 
+              stroke-linejoin="round" 
+              fill="none"/>
+    <!-- Arrow pointing up-right -->
+    <polyline points="15 7 22 7 22 14" 
+              stroke="rgba(24,24,27,0.9)" 
+              stroke-width="2" 
+              stroke-linecap="round" 
+              stroke-linejoin="round" 
+              fill="none"/>
+  </g>
+</svg>
