@@ -248,7 +248,7 @@ export default function Waitlist() {
                     >
                       <span className="text-sm font-medium text-foreground/80">{item.team}</span>
                       <span 
-                        className={`text-lg font-bold text-primary transition-transform duration-500 ${
+                        className={`text-lg font-bold text-foreground/80 transition-transform duration-500 ${
                           oddsChanged[i] ? 'scale-125' : 'scale-100'
                         }`}
                       >
