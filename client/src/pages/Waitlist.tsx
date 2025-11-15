@@ -15,8 +15,8 @@ import {
 } from "@/components/ui/accordion";
 import { motion } from "framer-motion";
 
-// Draggable Betslip Component
-function DraggableBetslip({ 
+// Static Betslip Component
+function StaticBetslip({ 
   initialX, 
   initialY, 
   rotation,
@@ -33,16 +33,15 @@ function DraggableBetslip({
   }
 }) {
   return (
-    <motion.div
-      drag
-      dragMomentum={false}
-      dragElastic={0.1}
-      initial={{ x: initialX, y: initialY, rotate: rotation }}
-      className="absolute cursor-grab active:cursor-grabbing"
-      style={{ zIndex: 1 }}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95, cursor: "grabbing" }}
-      data-testid={`draggable-betslip`}
+    <div
+      className="absolute"
+      style={{ 
+        left: initialX, 
+        top: initialY, 
+        transform: `rotate(${rotation}deg)`,
+        zIndex: 1 
+      }}
+      data-testid={`static-betslip`}
     >
       <Card className="w-56 shadow-lg bg-card/95 backdrop-blur-sm border-border/60">
         <CardContent className="p-4 space-y-3">
@@ -71,7 +70,7 @@ function DraggableBetslip({
           </div>
         </CardContent>
       </Card>
-    </motion.div>
+    </div>
   );
 }
 
@@ -261,13 +260,13 @@ export default function Waitlist() {
 
       {/* Hero Section */}
       <section id="get-started" className="relative min-h-screen flex items-center justify-center bg-white scroll-mt-20 overflow-hidden">
-        {/* Draggable Betslips Background */}
-        <div className="absolute inset-0 pointer-events-auto">
+        {/* Static Betslips Background */}
+        <div className="absolute inset-0 pointer-events-none">
           {sampleBetslips.map((betslip, idx) => (
-            <DraggableBetslip
+            <StaticBetslip
               key={idx}
-              initialX={-600 + (idx % 4) * 400 + Math.random() * 100}
-              initialY={-200 + Math.floor(idx / 4) * 300 + Math.random() * 100}
+              initialX={50 + (idx % 4) * 300 + Math.random() * 150}
+              initialY={50 + Math.floor(idx / 4) * 250 + Math.random() * 100}
               rotation={-15 + Math.random() * 30}
               betslip={betslip}
             />
