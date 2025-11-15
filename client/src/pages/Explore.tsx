@@ -732,7 +732,8 @@ const weeklyLeaderboard = [
   { rank: 14, username: "ParleyPro", winRate: 64, avgOdds: 5.6, totalSlips: 10, profit: 290 },
   { rank: 15, username: "OddsKing", winRate: 63, avgOdds: 6.2, totalSlips: 8, profit: 270 },
   { rank: 16, username: "GoldenPick", winRate: 62, avgOdds: 5.4, totalSlips: 12, profit: 250 },
-  { rank: 17, username: "HOHoopsExpert", winRate: 73, avgOdds: 5.8, totalSlips: 0, profit: 0 },
+  { rank: 17, username: "IceKing", winRate: 70, avgOdds: 4.6, totalSlips: 8, profit: 230 },
+  { rank: 18, username: "HOHoopsExpert", winRate: 73, avgOdds: 5.8, totalSlips: 0, profit: 0 },
 ];
 
 const monthlyLeaderboard = [
