@@ -214,22 +214,17 @@ export default function Landing() {
   return (
     <div className="flex flex-col min-h-screen">
       <Header />
-      <section className="relative min-h-[90vh] flex items-center justify-center overflow-hidden">
-        <div
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url(${heroImage})` }}
-        />
-        
-        <div className="relative container mx-auto px-4 py-20 text-center space-y-8">
-          <Badge className="mx-auto bg-primary/20 text-primary-foreground border-primary/30">
+      <section className="relative min-h-[90vh] flex items-center justify-center bg-background">
+        <div className="container mx-auto px-4 py-20 text-center space-y-8">
+          <Badge className="mx-auto bg-primary/20 text-primary border-primary/30">
             Risk-Free Betting Tips
           </Badge>
           
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-white max-w-4xl mx-auto leading-tight" data-testid="text-hero-title">
+          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold text-foreground max-w-4xl mx-auto leading-tight" data-testid="text-hero-title">
             Never Pay for a Losing Bet Slip Again
           </h1>
           
-          <p className="text-lg md:text-xl text-white/90 max-w-2xl mx-auto">
+          <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto">
             Buy expert predictions with auto-refund on losses, or earn by sharing your winning tips.
           </p>
           
@@ -244,7 +239,7 @@ export default function Landing() {
               <Button
                 size="lg"
                 variant="outline"
-                className="text-lg px-8 w-56 bg-white/20 backdrop-blur border-white/50 text-white hover:bg-white/30"
+                className="text-lg px-8 w-56"
                 data-testid="button-create-slip"
               >
                 Create Bet Slip
@@ -253,18 +248,18 @@ export default function Landing() {
             </Link>
           </div>
           
-          <div className="flex flex-wrap gap-8 justify-center pt-8 text-white">
+          <div className="flex flex-wrap gap-8 justify-center pt-8">
             <div>
-              <p className="text-3xl font-bold">10,000+</p>
-              <p className="text-sm text-white/80">Successful Slips</p>
+              <p className="text-3xl font-bold text-foreground">10,000+</p>
+              <p className="text-sm text-muted-foreground">Successful Slips</p>
             </div>
             <div>
-              <p className="text-3xl font-bold">₾250K+</p>
-              <p className="text-sm text-white/80">Total Payouts</p>
+              <p className="text-3xl font-bold text-foreground">₾250K+</p>
+              <p className="text-sm text-muted-foreground">Total Payouts</p>
             </div>
             <div>
-              <p className="text-3xl font-bold">500+</p>
-              <p className="text-sm text-white/80">Active Tipsters</p>
+              <p className="text-3xl font-bold text-foreground">500+</p>
+              <p className="text-sm text-muted-foreground">Active Tipsters</p>
             </div>
           </div>
         </div>
