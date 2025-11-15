@@ -221,10 +221,10 @@ export default function Waitlist() {
                   {[...Array(9)].map((_, i) => (
                     <div 
                       key={i}
-                      className="h-12 w-12 rounded-lg bg-primary/10 flex items-center justify-center animate-pulse"
+                      className="h-12 w-12 rounded-lg bg-primary flex items-center justify-center animate-pulse"
                       style={{ animationDelay: `${i * 0.2}s` }}
                     >
-                      <Shield className="h-6 w-6 text-primary" />
+                      <Shield className="h-6 w-6 text-primary-foreground" />
                     </div>
                   ))}
                 </div>
