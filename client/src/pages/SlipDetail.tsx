@@ -228,7 +228,7 @@ export default function SlipDetail() {
                       </div>
                       {(isPurchased || isOwnSlip) && (
                         <div className="text-right">
-                          <p className="text-lg font-bold text-primary" data-testid={`text-leg-odds-${idx}`}>
+                          <p className="text-lg font-bold text-foreground" data-testid={`text-leg-odds-${idx}`}>
                             {leg.odds}x
                           </p>
                         </div>
@@ -239,7 +239,7 @@ export default function SlipDetail() {
                 
                 <div className="border-t pt-4 flex justify-between items-center">
                   <span className="font-semibold">Combined Odds:</span>
-                  <span className="text-2xl font-bold text-primary" data-testid="text-combined-odds">
+                  <span className="text-2xl font-bold text-foreground" data-testid="text-combined-odds">
                     {mockSlipDetails.odds}x
                   </span>
                 </div>
@@ -262,7 +262,7 @@ export default function SlipDetail() {
                   </div>
                   <div className="flex justify-between items-center">
                     <span className="text-muted-foreground">Combined Odds:</span>
-                    <span className="text-xl font-bold text-primary">
+                    <span className="text-xl font-bold text-foreground">
                       {mockSlipDetails.odds}x
                     </span>
                   </div>
@@ -422,7 +422,7 @@ export default function SlipDetail() {
                     <Card>
                       <CardContent className="p-4 text-center">
                         <p className="text-sm text-muted-foreground mb-1">Avg Odds</p>
-                        <p className="text-2xl font-bold text-primary">{mockSlipDetails.creator.avgOdds}x</p>
+                        <p className="text-2xl font-bold text-foreground">{mockSlipDetails.creator.avgOdds}x</p>
                       </CardContent>
                     </Card>
                     <Card>

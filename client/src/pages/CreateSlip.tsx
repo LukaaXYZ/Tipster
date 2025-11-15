@@ -1193,7 +1193,7 @@ export default function CreateSlip() {
                     {/* Fixed Price Display */}
                     <div className="flex items-center justify-between pt-2 border-t">
                       <span className="text-sm font-medium">Listing Price</span>
-                      <span className="text-lg font-bold text-primary">₾10</span>
+                      <span className="text-lg font-bold text-foreground">₾10</span>
                     </div>
                   </CardContent>
                 </Card>
@@ -1264,7 +1264,7 @@ export default function CreateSlip() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="font-semibold">Listing Price:</span>
-                  <span className="text-lg font-bold text-primary">₾10</span>
+                  <span className="text-lg font-bold text-foreground">₾10</span>
                 </div>
               </div>
             </div>
@@ -1478,7 +1478,7 @@ export default function CreateSlip() {
                 {/* Fixed Price Display */}
                 <div className="flex items-center justify-between pt-2 border-t">
                   <span className="text-sm font-medium">Listing Price</span>
-                  <span className="text-lg font-bold text-primary">₾10</span>
+                  <span className="text-lg font-bold text-foreground">₾10</span>
                 </div>
               </CardContent>
             </Card>

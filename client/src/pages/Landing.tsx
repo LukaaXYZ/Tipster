@@ -343,7 +343,7 @@ export default function Landing() {
                     </div>
                     <div>
                       <p className="text-xs text-muted-foreground mb-1">Avg</p>
-                      <p className="text-lg font-bold text-primary">{tipster.avgOdds}x</p>
+                      <p className="text-lg font-bold text-foreground">{tipster.avgOdds}x</p>
                     </div>
                   </div>
 
@@ -431,7 +431,7 @@ export default function Landing() {
                       <Card>
                         <CardContent className="p-4 text-center">
                           <p className="text-sm text-muted-foreground mb-1">Avg Odds</p>
-                          <p className="text-2xl font-bold text-primary">{selectedTipster.avgOdds}x</p>
+                          <p className="text-2xl font-bold text-foreground">{selectedTipster.avgOdds}x</p>
                         </CardContent>
                       </Card>
                       <Card>
