@@ -104,7 +104,7 @@ function CompactSlipCard({ slip }: { slip: BetSlip }) {
 
   return (
     <Card 
-      className="hover-elevate border-orange-500/50 h-full flex flex-col"
+      className="hover-elevate border-primary h-full flex flex-col"
       data-testid={`card-slip-${slip.id}`}
     >
       <CardContent className="p-4 flex flex-col flex-1 gap-3">

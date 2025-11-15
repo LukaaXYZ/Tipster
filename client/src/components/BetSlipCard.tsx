@@ -50,7 +50,7 @@ export default function BetSlipCard({ slip, variant = "default", onClick }: BetS
   if (isCompact) {
     return (
       <Card 
-        className="hover-elevate cursor-pointer border-orange-500/50"
+        className="hover-elevate cursor-pointer border-primary"
         onClick={onClick}
         data-testid={`card-slip-${slip.id}`}
       >
@@ -118,7 +118,7 @@ export default function BetSlipCard({ slip, variant = "default", onClick }: BetS
 
   return (
     <Card 
-      className={`hover-elevate ${isTrending ? 'border-orange-500/50' : ''}`}
+      className={`hover-elevate ${isTrending ? 'border-primary' : ''}`}
       data-testid={`card-slip-${slip.id}`}
     >
       <CardHeader className="space-y-3 pb-3">
