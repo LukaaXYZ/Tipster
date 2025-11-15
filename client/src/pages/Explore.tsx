@@ -915,7 +915,7 @@ export default function Explore() {
       
       <main className="flex-1">
         {/* Value Proposition Section */}
-        <section className="bg-gradient-to-b from-background to-orange-50/50 dark:to-orange-950/10 py-16">
+        <section className="bg-background py-16">
           <div className="container mx-auto px-4 text-center">
             <Badge className="mx-auto bg-primary/20 text-primary border-primary/30 mb-6">
               Risk-Free Betting Tips
