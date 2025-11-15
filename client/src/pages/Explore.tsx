@@ -947,7 +947,7 @@ export default function Explore() {
         </section>
 
         {/* Trending Slips Section */}
-        <section className="bg-gradient-to-b from-primary/10 to-background dark:from-primary/5 dark:to-background border-b">
+        <section className="bg-background border-b">
           <div className="container mx-auto px-4 py-12">
             <div className="flex items-center gap-3 mb-6">
               <div className="rounded-full bg-primary p-2">
