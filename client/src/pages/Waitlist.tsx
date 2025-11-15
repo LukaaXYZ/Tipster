@@ -38,8 +38,18 @@ export default function Waitlist() {
       const randomIndex = Math.floor(Math.random() * 3);
       setOdds(prev => prev.map((item, i) => {
         if (i === randomIndex) {
-          const increase = (Math.random() * 0.3 + 0.1).toFixed(1);
-          return { ...item, odds: parseFloat((item.odds + parseFloat(increase)).toFixed(1)) };
+          const change = (Math.random() * 0.3 + 0.1).toFixed(1);
+          const shouldIncrease = Math.random() > 0.5;
+          const minOdds = 1.1;
+          const maxOdds = 10.0;
+          
+          let newOdds = shouldIncrease 
+            ? item.odds + parseFloat(change)
+            : item.odds - parseFloat(change);
+          
+          newOdds = Math.max(minOdds, Math.min(maxOdds, newOdds));
+          
+          return { ...item, odds: parseFloat(newOdds.toFixed(1)) };
         }
         return item;
       }));
