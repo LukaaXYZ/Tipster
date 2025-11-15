@@ -1329,7 +1329,7 @@ export default function Explore() {
                     </AvatarFallback>
                   </Avatar>
                   <div className="flex-1 min-w-0">
-                    <DialogTitle className="text-3xl mb-2 text-left">{selectedTipster.username}</DialogTitle>
+                    <DialogTitle className="text-xl sm:text-3xl mb-2 text-left">{selectedTipster.username}</DialogTitle>
                     <div className="flex items-center gap-2 flex-wrap">
                       <Badge variant="secondary" className="gap-1">
                         <Trophy className="h-3 w-3" />
