@@ -260,17 +260,38 @@ export default function Waitlist() {
 
       {/* Hero Section */}
       <section id="get-started" className="relative min-h-screen flex items-center justify-center bg-white scroll-mt-20 overflow-hidden">
-        {/* Static Betslips Background */}
+        {/* Arc of Betslips Above Headline */}
         <div className="absolute inset-0 pointer-events-none">
-          {sampleBetslips.map((betslip, idx) => (
-            <StaticBetslip
-              key={idx}
-              initialX={50 + (idx % 4) * 300 + Math.random() * 150}
-              initialY={50 + Math.floor(idx / 4) * 250 + Math.random() * 100}
-              rotation={-15 + Math.random() * 30}
-              betslip={betslip}
-            />
-          ))}
+          {sampleBetslips.slice(0, 7).map((betslip, idx) => {
+            // Create an arc pattern above the center
+            const totalSlips = 7;
+            const arcSpan = 180; // degrees of arc
+            const startAngle = 180 - arcSpan / 2; // Start angle
+            const angleStep = arcSpan / (totalSlips - 1);
+            const angle = (startAngle + idx * angleStep) * (Math.PI / 180);
+            
+            // Arc radius and center position
+            const radiusX = 600; // horizontal radius
+            const radiusY = 300; // vertical radius (smaller for flatter arc)
+            const centerX = typeof window !== 'undefined' ? window.innerWidth / 2 : 800;
+            const centerY = 200; // Position above center
+            
+            const x = centerX + radiusX * Math.cos(angle) - 112; // subtract half card width
+            const y = centerY + radiusY * Math.sin(angle);
+            
+            // Rotation to follow the arc curve
+            const rotation = ((angle * 180 / Math.PI) - 90) * 0.5;
+            
+            return (
+              <StaticBetslip
+                key={idx}
+                initialX={x}
+                initialY={y}
+                rotation={rotation}
+                betslip={betslip}
+              />
+            );
+          })}
         </div>
         
         <div className="container mx-auto px-4 py-20 text-center space-y-8 max-w-4xl relative z-10">
