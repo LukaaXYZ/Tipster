@@ -310,9 +310,9 @@ export default function Landing() {
               >
                 <CardContent className="p-6 text-center">
                   {/* Rank Badge - Top Left */}
-                  <div className="absolute top-3 left-3">
-                    <div className={`${getRankBadgeColor(tipster.rank)} text-gray-900 rounded-full w-10 h-10 flex items-center justify-center font-bold shadow-lg text-sm`}>
-                      {tipster.rank}<sup className="text-[10px]">{getRankSuffix(tipster.rank)}</sup>
+                  <div className="absolute top-1 left-1 md:top-3 md:left-3">
+                    <div className={`${getRankBadgeColor(tipster.rank)} text-gray-900 rounded-full w-6 h-6 md:w-10 md:h-10 flex items-center justify-center font-bold shadow-lg text-[9px] md:text-sm`}>
+                      {tipster.rank}<sup className="text-[7px] md:text-[10px]">{getRankSuffix(tipster.rank)}</sup>
                     </div>
                   </div>
 
