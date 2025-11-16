@@ -198,9 +198,9 @@ export default function Landing() {
   ];
   
   const getRankBadgeColor = (rank: number) => {
-    if (rank === 1) return "bg-gradient-to-br from-yellow-400 to-yellow-600";
-    if (rank === 2) return "bg-gradient-to-br from-gray-300 to-gray-500";
-    if (rank === 3) return "bg-gradient-to-br from-amber-600 to-amber-800";
+    if (rank === 1) return "bg-gradient-to-br from-[#E1F33F] to-[#C5D935]";
+    if (rank === 2) return "bg-gradient-to-br from-[#E1F33F] to-[#C5D935]";
+    if (rank === 3) return "bg-gradient-to-br from-[#E1F33F] to-[#C5D935]";
     return "bg-primary";
   };
 
