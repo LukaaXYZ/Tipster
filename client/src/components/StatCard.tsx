@@ -31,8 +31,8 @@ export default function StatCard({ title, value, icon: Icon, description, trend 
               </p>
             )}
           </div>
-          <div className="rounded-lg bg-primary/10 p-3">
-            <Icon className="h-6 w-6 text-primary" />
+          <div className="rounded-lg bg-primary p-3">
+            <Icon className="h-6 w-6" style={{ color: 'rgba(24, 24, 27, 0.8)' }} />
           </div>
         </div>
       </CardContent>
