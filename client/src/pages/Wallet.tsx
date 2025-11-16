@@ -120,7 +120,7 @@ export default function Wallet() {
                       id="amount"
                       type="number"
                       placeholder="Enter amount"
-                      className="pl-9"
+                      className="pl-9 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                       value={addAmount}
                       onChange={(e) => setAddAmount(e.target.value)}
                       data-testid="input-amount"
