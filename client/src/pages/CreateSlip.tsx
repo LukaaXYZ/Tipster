@@ -348,11 +348,7 @@ export default function CreateSlip() {
     };
 
     setLegs([...legs, leg]);
-    toast({ 
-      title: "Bet Added", 
-      description: `${selectionText} (${odds}x)`,
-      duration: 2000
-    });
+    // Removed toast notification for adding bets
   };
 
   const removeLeg = (id: string) => {
