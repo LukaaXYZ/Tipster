@@ -956,11 +956,19 @@ export default function Explore() {
             <div className="flex justify-center mb-8">
               <Tabs value={bottomView} onValueChange={(value) => setBottomView(value as "trending" | "leaderboard")}>
                 <TabsList className="grid grid-cols-2 w-full sm:w-[400px]">
-                  <TabsTrigger value="trending" data-testid="tab-trending">
+                  <TabsTrigger 
+                    value="trending" 
+                    data-testid="tab-trending"
+                    className="data-[state=active]:bg-[#E1F33F] data-[state=active]:text-[rgba(24,24,27,0.8)]"
+                  >
                     <Flame className="h-4 w-4 mr-1 sm:mr-2" />
                     <span className="text-sm sm:text-base">Trending Slips</span>
                   </TabsTrigger>
-                  <TabsTrigger value="leaderboard" data-testid="tab-leaderboard">
+                  <TabsTrigger 
+                    value="leaderboard" 
+                    data-testid="tab-leaderboard"
+                    className="data-[state=active]:bg-[#E1F33F] data-[state=active]:text-[rgba(24,24,27,0.8)]"
+                  >
                     <Trophy className="h-4 w-4 mr-1 sm:mr-2" />
                     <span className="text-sm sm:text-base">Leaderboard</span>
                   </TabsTrigger>
