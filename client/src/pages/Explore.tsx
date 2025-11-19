@@ -955,22 +955,22 @@ export default function Explore() {
             {/* View Toggle */}
             <div className="flex justify-center mb-8">
               <Tabs value={bottomView} onValueChange={(value) => setBottomView(value as "trending" | "leaderboard")}>
-                <TabsList className="grid grid-cols-2 w-full sm:w-[400px]">
+                <TabsList className="grid grid-cols-2 w-full sm:w-[400px] p-1 gap-0">
                   <TabsTrigger 
                     value="trending" 
                     data-testid="tab-trending"
-                    className="data-[state=active]:bg-[#E1F33F] data-[state=active]:text-[rgba(24,24,27,0.8)]"
+                    className="data-[state=active]:bg-[#E1F33F] data-[state=active]:text-[rgba(24,24,27,0.8)] rounded-sm m-0"
                   >
                     <Flame className="h-4 w-4 mr-1 sm:mr-2" />
-                    <span className="text-sm sm:text-base">Trending Slips</span>
+                    <span className="text-sm sm:text-base font-medium">Trending Slips</span>
                   </TabsTrigger>
                   <TabsTrigger 
                     value="leaderboard" 
                     data-testid="tab-leaderboard"
-                    className="data-[state=active]:bg-[#E1F33F] data-[state=active]:text-[rgba(24,24,27,0.8)]"
+                    className="data-[state=active]:bg-[#E1F33F] data-[state=active]:text-[rgba(24,24,27,0.8)] rounded-sm m-0"
                   >
                     <Trophy className="h-4 w-4 mr-1 sm:mr-2" />
-                    <span className="text-sm sm:text-base">Leaderboard</span>
+                    <span className="text-sm sm:text-base font-medium">Leaderboard</span>
                   </TabsTrigger>
                 </TabsList>
               </Tabs>
