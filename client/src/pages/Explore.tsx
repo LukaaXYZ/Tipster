@@ -877,6 +877,7 @@ export default function Explore() {
   const [isProfileDialogOpen, setIsProfileDialogOpen] = useState(false);
   const [slipBeforeProfile, setSlipBeforeProfile] = useState<BetSlip | null>(null);
   const [timePeriod, setTimePeriod] = useState<"weekly" | "monthly" | "ytd" | "all">("weekly");
+  const [bottomView, setBottomView] = useState<"trending" | "leaderboard">("trending");
   
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -948,20 +949,39 @@ export default function Explore() {
           </div>
         </section>
 
-        {/* Trending Slips Section */}
+        {/* Toggle Switch for Trending/Leaderboard */}
         <section className="bg-background border-b">
           <div className="container mx-auto px-4 py-12">
-            <div className="flex items-center gap-3 mb-6">
-              <div className="rounded-full bg-primary p-2">
-                <Flame className="h-6 w-6 text-primary-foreground" />
-              </div>
-              <div>
-                <h2 className="text-3xl font-bold">Trending Bet Slips</h2>
-                <p className="text-muted-foreground">
-                  Hot picks with the most purchases today
-                </p>
-              </div>
+            {/* View Toggle */}
+            <div className="flex justify-center mb-8">
+              <Tabs value={bottomView} onValueChange={(value) => setBottomView(value as "trending" | "leaderboard")}>
+                <TabsList className="grid grid-cols-2 w-full sm:w-[400px]">
+                  <TabsTrigger value="trending" data-testid="tab-trending">
+                    <Flame className="h-4 w-4 mr-1 sm:mr-2" />
+                    <span className="text-sm sm:text-base">Trending Slips</span>
+                  </TabsTrigger>
+                  <TabsTrigger value="leaderboard" data-testid="tab-leaderboard">
+                    <Trophy className="h-4 w-4 mr-1 sm:mr-2" />
+                    <span className="text-sm sm:text-base">Leaderboard</span>
+                  </TabsTrigger>
+                </TabsList>
+              </Tabs>
             </div>
+
+            {/* Trending Slips View */}
+            {bottomView === "trending" && (
+              <>
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="rounded-full bg-primary p-2">
+                    <Flame className="h-6 w-6 text-primary-foreground" />
+                  </div>
+                  <div>
+                    <h2 className="text-3xl font-bold">Trending Bet Slips</h2>
+                    <p className="text-muted-foreground">
+                      Hot picks with the most purchases today
+                    </p>
+                  </div>
+                </div>
             
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
               {displayedSlips.map((slip) => (
@@ -1087,70 +1107,70 @@ export default function Explore() {
               ))}
             </div>
 
-            <div className="flex items-center justify-center gap-3 mt-6">
-              {hasMoreSlips && (
-                <Button 
-                  variant="outline" 
-                  size="lg" 
-                  onClick={() => setVisibleSlipRows(prev => prev + 1)}
-                  data-testid="button-see-more-slips"
-                >
-                  See More Hot Slips
-                  <Plus className="ml-2 h-5 w-5" />
-                </Button>
-              )}
-              {visibleSlipRows > 1 && (
-                <Button 
-                  variant="outline" 
-                  size="lg"
-                  onClick={() => setVisibleSlipRows(1)}
-                  data-testid="button-show-less-slips"
-                >
-                  <Minus className="h-5 w-5" />
-                </Button>
-              )}
-            </div>
-          </div>
-        </section>
-
-        {/* Leaderboard Section */}
-        <section className="py-12 bg-background">
-          <div className="container mx-auto px-4">
-            <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
-              <div className="flex items-center gap-3">
-                <div className="rounded-full bg-primary p-2">
-                  <Trophy className="h-6 w-6 text-primary-foreground" />
+                <div className="flex items-center justify-center gap-3 mt-6">
+                  {hasMoreSlips && (
+                    <Button 
+                      variant="outline" 
+                      size="lg" 
+                      onClick={() => setVisibleSlipRows(prev => prev + 1)}
+                      data-testid="button-see-more-slips"
+                    >
+                      See More Hot Slips
+                      <Plus className="ml-2 h-5 w-5" />
+                    </Button>
+                  )}
+                  {visibleSlipRows > 1 && (
+                    <Button 
+                      variant="outline" 
+                      size="lg"
+                      onClick={() => setVisibleSlipRows(1)}
+                      data-testid="button-show-less-slips"
+                    >
+                      <Minus className="h-5 w-5" />
+                    </Button>
+                  )}
                 </div>
-                <div>
-                  <h2 className="text-3xl font-bold">Top Tipsters</h2>
-                  <p className="text-muted-foreground">
-                    Ranked by win rate and average odds
-                  </p>
-                </div>
-              </div>
+              </>
+            )}
 
-              {/* Time Period Filter */}
-              <Tabs value={timePeriod} onValueChange={(value) => setTimePeriod(value as "weekly" | "monthly" | "ytd" | "all")}>
-                <TabsList data-testid="tabs-time-period">
-                  <TabsTrigger value="weekly" data-testid="tab-weekly">
-                    <Calendar className="h-4 w-4 mr-2" />
-                    Weekly
-                  </TabsTrigger>
-                  <TabsTrigger value="monthly" data-testid="tab-monthly">
-                    <CalendarDays className="h-4 w-4 mr-2" />
-                    Monthly
-                  </TabsTrigger>
-                  <TabsTrigger value="ytd" data-testid="tab-ytd">
-                    <Clock className="h-4 w-4 mr-2" />
-                    Year to Date
-                  </TabsTrigger>
-                  <TabsTrigger value="all" data-testid="tab-all">
-                    <Infinity className="h-4 w-4 mr-2" />
-                    All Time
-                  </TabsTrigger>
-                </TabsList>
-              </Tabs>
-            </div>
+            {/* Leaderboard View */}
+            {bottomView === "leaderboard" && (
+              <>
+                <div className="flex items-center justify-between mb-6 flex-wrap gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="rounded-full bg-primary p-2">
+                      <Trophy className="h-6 w-6 text-primary-foreground" />
+                    </div>
+                    <div>
+                      <h2 className="text-3xl font-bold">Top Tipsters</h2>
+                      <p className="text-muted-foreground">
+                        Ranked by win rate and average odds
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Time Period Filter */}
+                  <Tabs value={timePeriod} onValueChange={(value) => setTimePeriod(value as "weekly" | "monthly" | "ytd" | "all")}>
+                    <TabsList data-testid="tabs-time-period">
+                      <TabsTrigger value="weekly" data-testid="tab-weekly">
+                        <Calendar className="h-4 w-4 mr-2" />
+                        Weekly
+                      </TabsTrigger>
+                      <TabsTrigger value="monthly" data-testid="tab-monthly">
+                        <CalendarDays className="h-4 w-4 mr-2" />
+                        Monthly
+                      </TabsTrigger>
+                      <TabsTrigger value="ytd" data-testid="tab-ytd">
+                        <Clock className="h-4 w-4 mr-2" />
+                        Year to Date
+                      </TabsTrigger>
+                      <TabsTrigger value="all" data-testid="tab-all">
+                        <Infinity className="h-4 w-4 mr-2" />
+                        All Time
+                      </TabsTrigger>
+                    </TabsList>
+                  </Tabs>
+                </div>
 
             {/* Top 3 Champions */}
             <div className="grid grid-cols-3 gap-2 md:gap-4 mb-8">
@@ -1297,20 +1317,22 @@ export default function Explore() {
               ))}
             </div>
 
-            <div className="text-center mt-8">
-              <Button 
-                variant="outline" 
-                size="lg" 
-                onClick={() => setShowAllLeaders(!showAllLeaders)}
-                data-testid="button-view-full-leaderboard"
-              >
-                {showAllLeaders ? (
-                  <ChevronUp className="h-5 w-5" />
-                ) : (
-                  <ChevronDown className="h-5 w-5" />
-                )}
-              </Button>
-            </div>
+                <div className="text-center mt-8">
+                  <Button 
+                    variant="outline" 
+                    size="lg" 
+                    onClick={() => setShowAllLeaders(!showAllLeaders)}
+                    data-testid="button-view-full-leaderboard"
+                  >
+                    {showAllLeaders ? (
+                      <ChevronUp className="h-5 w-5" />
+                    ) : (
+                      <ChevronDown className="h-5 w-5" />
+                    )}
+                  </Button>
+                </div>
+              </>
+            )}
           </div>
         </section>
       </main>
